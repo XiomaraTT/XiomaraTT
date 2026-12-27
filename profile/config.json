@@ -10,24 +10,6 @@
     "bgThreshold": 36,
     "contrast": 1.2
   },
-  "about": [
-    {
-      "message": "construyendo soluciones full-stack y mi perfil animado con tarjetas SVG en Node.js",
-      "date": "hoy"
-    },
-    {
-      "message": "profundizando en Machine Learning, análisis de datos y arquitecturas con TypeScript",
-      "date": "esta semana"
-    },
-    {
-      "message": "desarrollo de soluciones técnicas para retos de hackathon y aplicaciones web con IA",
-      "date": "el mes pasado"
-    },
-    {
-      "message": "inicio en Ingeniería de Software, estructuras de datos y desarrollo web",
-      "date": "2024"
-    }
-  ],
   "stack": [
     { "name": "TypeScript", "icon": "typescript" },
     { "name": "JavaScript", "icon": "javascript" },

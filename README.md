@@ -3,20 +3,16 @@
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg?v=2b905b6"><source media="(prefers-color-scheme: light)" srcset="profile/cards/about-light.svg?v=2db437d"><img alt="Acerca de XIOMARA en formato git log" src="profile/cards/about-light.svg?v=2db437d" width="100%"></picture>
-</p>
-
-<p align="center">
   <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stack-dark.svg?v=8cebab8"><source media="(prefers-color-scheme: light)" srcset="profile/cards/stack-light.svg?v=cde800d"><img alt="Stack tecnológico de XIOMARA" src="profile/cards/stack-light.svg?v=cde800d" width="100%"></picture>
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg?v=af5e26f"><source media="(prefers-color-scheme: light)" srcset="profile/cards/stats-light.svg?v=653f3c9"><img alt="Estadísticas de GitHub de XiomaraTT" src="profile/cards/stats-light.svg?v=653f3c9" width="49%"></picture>&nbsp;
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg?v=ca0c63c"><source media="(prefers-color-scheme: light)" srcset="profile/cards/languages-light.svg?v=9396c23"><img alt="Lenguajes más usados por XiomaraTT" src="profile/cards/languages-light.svg?v=9396c23" width="49%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg?v=a76aeb9"><source media="(prefers-color-scheme: light)" srcset="profile/cards/stats-light.svg?v=ffe12ca"><img alt="Estadísticas de GitHub de XiomaraTT" src="profile/cards/stats-light.svg?v=ffe12ca" width="49%"></picture>&nbsp;
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg?v=3e82bde"><source media="(prefers-color-scheme: light)" srcset="profile/cards/languages-light.svg?v=690eb7e"><img alt="Lenguajes más usados por XiomaraTT" src="profile/cards/languages-light.svg?v=690eb7e" width="49%"></picture>
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg?v=1df5b2e"><source media="(prefers-color-scheme: light)" srcset="profile/cards/streak-light.svg?v=512e12a"><img alt="Calendario anual de contribuciones y racha más larga de XiomaraTT" src="profile/cards/streak-light.svg?v=512e12a" width="100%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg?v=c741755"><source media="(prefers-color-scheme: light)" srcset="profile/cards/streak-light.svg?v=cbdf13f"><img alt="Calendario anual de contribuciones y racha más larga de XiomaraTT" src="profile/cards/streak-light.svg?v=cbdf13f" width="100%"></picture>
 </p>
 
 <p align="center">

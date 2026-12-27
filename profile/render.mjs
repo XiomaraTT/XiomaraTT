@@ -1705,15 +1705,20 @@ function buildReadme(config, versions) {
     )
     .join('&nbsp;\n  ');
 
+  const hasAbout = Array.isArray(config.about) && config.about.length > 0;
   return [
     `<p align="center">`,
     `  ${pictureTag('header', `${config.headerName} — ${config.role} (${config.location})`, '100%', versions)}`,
     `</p>`,
     ``,
-    `<p align="center">`,
-    `  ${pictureTag('about', `Acerca de ${config.headerName} en formato git log`, '100%', versions)}`,
-    `</p>`,
-    ``,
+    ...(hasAbout
+      ? [
+          `<p align="center">`,
+          `  ${pictureTag('about', `Acerca de ${config.headerName} en formato git log`, '100%', versions)}`,
+          `</p>`,
+          ``,
+        ]
+      : []),
     `<p align="center">`,
     `  ${pictureTag('stack', `Stack tecnológico de ${config.headerName}`, '100%', versions)}`,
     `</p>`,
@@ -1763,10 +1768,13 @@ async function main() {
 
   await mkdir(CARDS_DIR, { recursive: true });
 
+  const hasAbout = Array.isArray(config.about) && config.about.length > 0;
   const jobs = [];
   for (const mode of ['light', 'dark']) {
     jobs.push(['header', mode, () => renderHeaderCard(config, portraitGrid, mode)]);
-    jobs.push(['about', mode, () => renderAboutCard(config, mode)]);
+    if (hasAbout) {
+      jobs.push(['about', mode, () => renderAboutCard(config, mode)]);
+    }
     jobs.push(['stack', mode, () => renderStackCard(config, mode)]);
     jobs.push(['stats', mode, () => renderStatsCard(config, ghData, mode)]);
     jobs.push(['languages', mode, () => renderLanguagesCard(config, ghData, mode)]);
