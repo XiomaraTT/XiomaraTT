@@ -257,7 +257,7 @@ async function wrapSvg({ width, height, title, desc, css, body, includeBold = tr
 
 function cardFrame(width, height, theme) {
   return (
-    `<rect x="1" y="1" width="${width - 2}" height="${height - 2}" rx="16" fill="${theme.card}" stroke="${theme.border}" stroke-width="2"/>`
+    `<rect x="0.6" y="0.6" width="${width - 1.2}" height="${height - 1.2}" rx="14" fill="${theme.card}" stroke="${theme.border}" stroke-width="1.2"/>`
   );
 }
 
@@ -670,7 +670,7 @@ async function renderHeaderCard(config, portraitGrid, mode) {
   }
 
   let portraitSvg =
-    `<rect x="30" y="30" width="359" height="359" rx="12" fill="${theme.surface}" stroke="${theme.border}" stroke-width="1.5"/>`;
+    `<rect x="30" y="30" width="359" height="359" rx="10" fill="${theme.surface}" stroke="${theme.border}" stroke-width="1"/>`;
 
   const avatarMode = config.avatar?.mode || 'photo';
   for (let y = 0; y < 40; y++) {
@@ -762,7 +762,7 @@ async function renderHeaderCard(config, portraitGrid, mode) {
   );
 
   let nameGridSvg =
-    `<rect x="426" y="${nY0 - 12}" width="${availW}" height="${gridH + 24}" rx="12" fill="${theme.surface}" stroke="${theme.border}" stroke-width="1.5"/>`;
+    `<rect x="426" y="${nY0 - 12}" width="${availW}" height="${gridH + 24}" rx="10" fill="${theme.surface}" stroke="${theme.border}" stroke-width="1"/>`;
 
   for (let r = 0; r < gridRows; r++) {
     for (let c = 0; c < gridCols; c++) {
@@ -777,15 +777,18 @@ async function renderHeaderCard(config, portraitGrid, mode) {
   }
 
   // Top meta bar above name grid
+  const statusText = String(config.statusBadge || 'OPEN TO WORK');
+  const statusW = Math.max(114, Math.round(statusText.length * 7.2 + 34));
+  const statusX = 1238 - statusW;
   const topBarSvg =
     `<g>` +
-    `<rect x="426" y="42" width="12" height="12" rx="3" fill="${sq[4]}"/>` +
-    `<rect x="442" y="42" width="12" height="12" rx="3" fill="${sq[3]}"/>` +
-    `<rect x="458" y="42" width="12" height="12" rx="3" fill="${sq[2]}"/>` +
-    `<text x="482" y="53" font-size="13" font-weight="700" fill="${theme.muted}">@${esc(config.username)} / README.md</text>` +
-    `<rect x="1126" y="36" width="112" height="24" rx="6" fill="${theme.surface}" stroke="${theme.border}" stroke-width="1"/>` +
-    `<rect x="1136" y="44" width="8" height="8" rx="2" fill="${theme.accent}"/>` +
-    `<text x="1150" y="52" font-size="11" font-weight="700" fill="${theme.text}">disponible</text>` +
+    `<rect x="426" y="42" width="11" height="11" rx="2.5" fill="${sq[4]}"/>` +
+    `<rect x="441" y="42" width="11" height="11" rx="2.5" fill="${sq[3]}"/>` +
+    `<rect x="456" y="42" width="11" height="11" rx="2.5" fill="${sq[2]}"/>` +
+    `<text x="478" y="52" font-size="13" font-weight="700" fill="${theme.muted}">@${esc(config.username)} · Portfolio</text>` +
+    `<rect x="${statusX}" y="36" width="${statusW}" height="24" rx="6" fill="${theme.surface}" stroke="${theme.border}" stroke-width="1"/>` +
+    `<rect x="${statusX + 10}" y="44" width="8" height="8" rx="2" fill="${theme.accent}"/>` +
+    `<text x="${statusX + 24}" y="52" font-size="11" font-weight="700" fill="${theme.text}">${esc(statusText)}</text>` +
     `</g>`;
 
   // Role + Location below name grid
@@ -941,14 +944,13 @@ async function renderStackCard(config, mode) {
         `.st${idx}{transform-box:fill-box;transform-origin:center;animation:flip${idx} 2.6s cubic-bezier(.22,1,.36,1) 1 forwards;}`
     );
 
-    const accentDot = sq[1 + (idx % 4)];
     const iconSvg = renderIconSvg(tool.icon, x + Math.floor((tileW - 34) / 2), y + 22, 34, theme.text);
     const label = String(tool.name).length > 13 ? String(tool.name).slice(0, 12) + '.' : String(tool.name);
 
     tilesSvg +=
       `<g class="st${idx}">` +
-      `<rect x="${x}" y="${y}" width="${tileW}" height="${tileH}" rx="12" fill="${theme.surface}" stroke="${theme.border}" stroke-width="1.5"/>` +
-      `<rect x="${x + tileW - 18}" y="${y + 10}" width="8" height="8" rx="2" fill="${accentDot}"/>` +
+      `<rect x="${x}" y="${y}" width="${tileW}" height="${tileH}" rx="10" fill="${theme.surface}" stroke="${theme.border}" stroke-width="1"/>` +
+      `<rect x="${x + tileW - 15}" y="${y + 10}" width="5" height="5" rx="1.5" fill="${theme.accent}" opacity="0.55"/>` +
       iconSvg +
       `<text x="${x + tileW / 2}" y="${y + 92}" text-anchor="middle" font-size="12" font-weight="700" fill="${theme.text}">${esc(label)}</text>` +
       `</g>`;
@@ -957,7 +959,7 @@ async function renderStackCard(config, mode) {
   const headerSvg =
     `<rect x="40" y="30" width="12" height="12" rx="3" fill="${sq[4]}"/>` +
     `<text x="62" y="41" font-size="14" font-weight="700" fill="${theme.text}">STACK TECNOLÓGICO</text>` +
-    `<text x="${W - 40}" y="41" text-anchor="end" font-size="12" font-weight="400" fill="${theme.muted}">${tools.length} herramientas · 8 por fila</text>` +
+    `<text x="${W - 40}" y="41" text-anchor="end" font-size="12" font-weight="400" fill="${theme.muted}">${tools.length} tecnologías</text>` +
     `<line x1="40" y1="56" x2="${W - 40}" y2="56" stroke="${theme.border}" stroke-width="1"/>`;
 
   const body = cardFrame(W, H, theme) + headerSvg + tilesSvg;
@@ -1194,7 +1196,7 @@ async function renderLanguagesCard(config, data, mode) {
       ? sampleBadge(W - 28, 22, theme)
       : `<text x="${W - 30}" y="39" text-anchor="end" font-size="11" font-weight="400" fill="${theme.muted}">1 cuadrado = 1%</text>`) +
     `<line x1="30" y1="56" x2="${W - 30}" y2="56" stroke="${theme.border}" stroke-width="1"/>` +
-    `<text x="34" y="${H - 14}" font-size="10" font-weight="400" fill="${theme.muted}">cuadrícula 10x10 · cada cuadrado = 1%</text>`;
+    `<text x="34" y="${H - 14}" font-size="10" font-weight="400" fill="${theme.muted}">distribución de código · 1% por cuadrado</text>`;
 
   const body = cardFrame(W, H, theme) + headerSvg + gridSvg + legendSvg;
 
@@ -1437,7 +1439,7 @@ async function renderProjectsHeaderCard(config, mode) {
     `<rect x="44" y="43" width="7" height="7" rx="1.5" fill="${sq[3]}"/>` +
     `<rect x="53" y="43" width="7" height="7" rx="1.5" fill="${sq[1]}"/>` +
     `<text x="80" y="47" font-size="16" font-weight="700" fill="${theme.text}">PROYECTOS DESTACADOS</text>` +
-    `<text x="310" y="47" font-size="13" font-weight="400" fill="${theme.muted}">// haz clic en cualquier tarjeta para abrir el repositorio</text>` +
+    `<text x="310" y="47" font-size="13" font-weight="400" fill="${theme.muted}">// selección destacada · clic para abrir</text>` +
     squaresSvg;
 
   return wrapSvg({
@@ -1596,47 +1598,52 @@ async function renderProjectsMoreCard(config, mode) {
 }
 
 // ============================================================================
-// CARD 8: LINK BUTTON CARD (304 x 96, displayed at 23% in README)
+// CARD 8: LINK BUTTON CARD (248 x 86 for 5 links, 304 x 96 for <=4 links)
 // ============================================================================
-async function renderLinkCard(config, link, index, mode) {
-  const W = 304;
-  const H = 96;
+async function renderLinkCard(config, link, index, totalLinks, mode) {
+  const compact = totalLinks >= 5;
+  const W = compact ? 248 : 304;
+  const H = compact ? 86 : 96;
   const theme = config.theme[mode];
   const sq = theme.squares;
 
   const cssParts = [];
-  for (let i = 0; i < 3; i++) {
-    const tS = (12 + index * 10 + i * 12).toFixed(1);
-    const tE = Math.min(100, 32 + index * 10 + i * 12).toFixed(1);
-    cssParts.push(
-      `@keyframes lk${i}{0%,${tS}%{opacity:.15;transform:scale(.45)}${tE}%,100%{opacity:1;transform:scale(1)}}` +
-        `.lk${i}{transform-box:fill-box;transform-origin:center;animation:lk${i} 1.8s ease-out 1 forwards;}`
-    );
-  }
-
+  const tS = (10 + index * 12).toFixed(1);
+  const tE = Math.min(100, 38 + index * 12).toFixed(1);
   cssParts.push(
-    `@keyframes lBody{0%,10%{opacity:0;transform:translateX(-6px)}55%,100%{opacity:1;transform:translateX(0)}}` +
+    `@keyframes lkDot{0%,${tS}%{opacity:.15;transform:scale(.45)}${tE}%,100%{opacity:1;transform:scale(1)}}` +
+      `.lkdot{transform-box:fill-box;transform-origin:center;animation:lkDot 1.8s ease-out 1 forwards;}` +
+      `@keyframes lBody{0%,10%{opacity:0;transform:translateX(-5px)}55%,100%{opacity:1;transform:translateX(0)}}` +
       `.lbody{animation:lBody 1.8s ease-out 1 forwards;}`
   );
 
+  const badgeSize = compact ? 48 : 56;
+  const badgeX = compact ? 16 : 18;
+  const badgeY = Math.round((H - badgeSize) / 2);
+  const iconSize = compact ? 24 : 28;
+  const iconX = badgeX + Math.round((badgeSize - iconSize) / 2);
+  const iconY = badgeY + Math.round((badgeSize - iconSize) / 2);
+  const textX = badgeX + badgeSize + (compact ? 14 : 16);
+
   const iconBadge =
-    `<rect x="18" y="20" width="56" height="56" rx="12" fill="${theme.surface}" stroke="${theme.border}" stroke-width="1.4"/>` +
-    renderIconSvg(link.icon, 32, 34, 28, theme.accent);
+    `<rect x="${badgeX}" y="${badgeY}" width="${badgeSize}" height="${badgeSize}" rx="10" fill="${theme.surface}" stroke="${theme.border}" stroke-width="1"/>` +
+    renderIconSvg(link.icon, iconX, iconY, iconSize, theme.accent);
 
-  const cornerSquares =
-    `<rect class="lk0" x="${W - 46}" y="18" width="9" height="9" rx="2" fill="${sq[2]}"/>` +
-    `<rect class="lk1" x="${W - 33}" y="18" width="9" height="9" rx="2" fill="${sq[3]}"/>` +
-    `<rect class="lk2" x="${W - 33}" y="31" width="9" height="9" rx="2" fill="${sq[4]}"/>`;
+  const cornerDot =
+    `<rect class="lkdot" x="${W - 22}" y="14" width="7" height="7" rx="1.8" fill="${sq[3]}"/>`;
 
-  const handle = String(link.handle || '').length > 18 ? String(link.handle).slice(0, 17) + '.' : String(link.handle || '');
+  const maxHandle = compact ? 21 : 22;
+  const rawHandle = String(link.handle || '');
+  const handle = rawHandle.length > maxHandle ? rawHandle.slice(0, maxHandle - 1) + '.' : rawHandle;
+  const handleFontSize = compact && handle.length > 16 ? 10.5 : compact ? 11.5 : 12;
 
   const body =
     cardFrame(W, H, theme) +
     iconBadge +
-    cornerSquares +
+    cornerDot +
     `<g class="lbody">` +
-    `<text x="88" y="45" font-size="16" font-weight="700" fill="${theme.text}">${esc(link.label)}</text>` +
-    `<text x="88" y="66" font-size="12" font-weight="400" fill="${theme.muted}">${esc(handle)}</text>` +
+    `<text x="${textX}" y="${compact ? 40 : 45}" font-size="${compact ? 14.5 : 16}" font-weight="700" fill="${theme.text}">${esc(link.label)}</text>` +
+    `<text x="${textX}" y="${compact ? 59 : 66}" font-size="${handleFontSize}" font-weight="400" fill="${theme.muted}">${esc(handle)}</text>` +
     `</g>`;
 
   return wrapSvg({
@@ -1742,7 +1749,8 @@ function linkedPictureTag(url, name, alt, width, versions) {
 
 function buildReadme(config, versions) {
   const projects = (config.projects || []).slice(0, 4);
-  const links = (config.links || []).slice(0, 4);
+  const links = (config.links || []).slice(0, 5);
+  const linkWidth = links.length >= 5 ? '19%' : '23%';
 
   const projectRows = [];
   for (let i = 0; i < projects.length; i += 2) {
@@ -1761,7 +1769,7 @@ function buildReadme(config, versions) {
 
   const linkRow = links
     .map((l, idx) =>
-      linkedPictureTag(l.url, `link-${idx + 1}`, `${l.label} (${l.handle})`, '23%', versions)
+      linkedPictureTag(l.url, `link-${idx + 1}`, `${l.label} (${l.handle})`, linkWidth, versions)
     )
     .join('&nbsp;\n  ');
 
@@ -1858,8 +1866,9 @@ async function main() {
       jobs.push(['projects-more', mode, () => renderProjectsMoreCard(config, mode)]);
     }
 
-    (config.links || []).slice(0, 4).forEach((link, idx) => {
-      jobs.push([`link-${idx + 1}`, mode, () => renderLinkCard(config, link, idx, mode)]);
+    const linkList = (config.links || []).slice(0, 5);
+    linkList.forEach((link, idx) => {
+      jobs.push([`link-${idx + 1}`, mode, () => renderLinkCard(config, link, idx, linkList.length, mode)]);
     });
 
     jobs.push(['footer', mode, () => renderFooterCard(config, mode)]);

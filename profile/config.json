@@ -1,6 +1,7 @@
 {
   "username": "XiomaraTT",
   "headerName": "XIOMARA",
+  "statusBadge": "OPEN TO WORK",
   "role": "Software Engineering Student | Full-Stack Developer | Machine Learning & Data Analytics",
   "location": "Lima, Perú",
   "avatar": {
@@ -32,44 +33,44 @@
     {
       "name": "SUNASS_EPS-SRT",
       "url": "https://github.com/XiomaraTT/SUNASS_EPS-SRT",
-      "description": "AquaTraza 360: trazabilidad regulatoria y transparencia hídrica para EPS de Sunass.",
+      "description": "AquaTraza 360: trazabilidad regulatoria y analítica hídrica para EPS (Hackathon Sunass).",
       "language": "TypeScript",
       "tags": ["sunass", "typescript", "python"]
     },
     {
       "name": "OradorIA",
       "url": "https://github.com/XiomaraTT/OradorIA",
-      "description": "Entrenador virtual de oratoria con IA que analiza lenguaje verbal y no verbal en tiempo real.",
+      "description": "Entrenador de oratoria con IA que evalúa lenguaje verbal y no verbal en tiempo real.",
       "language": "TypeScript",
       "tags": ["ia", "typescript", "python"]
     },
     {
       "name": "Consultoria-ClinIA",
       "url": "https://github.com/XiomaraTT/Consultoria-ClinIA",
-      "description": "HealthSignal LATAM: solución de vigilancia clínica temprana con IA para la Hackathon UPADI 2026.",
+      "description": "HealthSignal LATAM: vigilancia clínica temprana con IA (Hackathon UPADI 2026).",
       "language": "Jupyter Notebook",
       "tags": ["ia", "salud", "data"]
     },
     {
       "name": "Cangreburger_CrustaceoCascarudo",
       "url": "https://github.com/XiomaraTT/Cangreburger_CrustaceoCascarudo",
-      "description": "Sistema de gestión de restaurante en Java con árboles, colas, listas, pilas y MVC.",
+      "description": "Sistema de gestión en Java y Spring Boot con árboles, colas, listas, pilas y MVC.",
       "language": "Java",
       "tags": ["java", "spring-boot", "mvc"]
     }
   ],
   "projectsMore": {
     "label": "Todos los repositorios",
-    "sublabel": "Explorar el portafolio completo en @XiomaraTT",
+    "sublabel": "github.com/XiomaraTT",
     "buttonText": "Ver más",
     "url": "https://github.com/XiomaraTT?tab=repositories"
   },
   "links": [
     {
-      "label": "Instagram",
-      "handle": "@xiomaratt",
-      "url": "https://instagram.com/xiomaratt",
-      "icon": "instagram"
+      "label": "LinkedIn",
+      "handle": "xiomara-torres",
+      "url": "https://www.linkedin.com/in/xiomara-victoria-torres-tupia",
+      "icon": "linkedin"
     },
     {
       "label": "GitHub",
@@ -78,16 +79,22 @@
       "icon": "github"
     },
     {
-      "label": "LinkedIn",
-      "handle": "xiomara-torres",
-      "url": "https://www.linkedin.com/in/xiomara-victoria-torres-tupia",
-      "icon": "linkedin"
-    },
-    {
       "label": "Email",
       "handle": "xiomara.vtt@gmail.com",
       "url": "mailto:xiomara.vtt@gmail.com",
       "icon": "mail"
+    },
+    {
+      "label": "Instagram",
+      "handle": "@kio_saurus",
+      "url": "https://www.instagram.com/kio_saurus/",
+      "icon": "instagram"
+    },
+    {
+      "label": "Comunidad",
+      "handle": "@kokono.world",
+      "url": "https://www.instagram.com/kokono.world/",
+      "icon": "instagram"
     }
   ],
   "footer": {
