@@ -7,12 +7,12 @@
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg?v=cd89b00"><source media="(prefers-color-scheme: light)" srcset="profile/cards/stats-light.svg?v=910f608"><img alt="Estadísticas de GitHub de XiomaraTT" src="profile/cards/stats-light.svg?v=910f608" width="49%"></picture>&nbsp;
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg?v=ca0c63c"><source media="(prefers-color-scheme: light)" srcset="profile/cards/languages-light.svg?v=9396c23"><img alt="Lenguajes más usados por XiomaraTT" src="profile/cards/languages-light.svg?v=9396c23" width="49%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg?v=1707ead"><source media="(prefers-color-scheme: light)" srcset="profile/cards/stats-light.svg?v=5c523f1"><img alt="Estadísticas de GitHub de XiomaraTT" src="profile/cards/stats-light.svg?v=5c523f1" width="49%"></picture>&nbsp;
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg?v=3e82bde"><source media="(prefers-color-scheme: light)" srcset="profile/cards/languages-light.svg?v=690eb7e"><img alt="Lenguajes más usados por XiomaraTT" src="profile/cards/languages-light.svg?v=690eb7e" width="49%"></picture>
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg?v=85fd081"><source media="(prefers-color-scheme: light)" srcset="profile/cards/streak-light.svg?v=6445ac7"><img alt="Calendario anual de contribuciones y racha más larga de XiomaraTT" src="profile/cards/streak-light.svg?v=6445ac7" width="100%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg?v=c4d2ac1"><source media="(prefers-color-scheme: light)" srcset="profile/cards/streak-light.svg?v=be4d809"><img alt="Calendario anual de contribuciones y racha más larga de XiomaraTT" src="profile/cards/streak-light.svg?v=be4d809" width="100%"></picture>
 </p>
 
 <p align="center">
@@ -20,13 +20,17 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/XiomaraTT/BBVA-Hackaton-2026"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-1-dark.svg?v=d9f48f3"><source media="(prefers-color-scheme: light)" srcset="profile/cards/project-1-light.svg?v=496105c"><img alt="Proyecto BBVA-Hackaton-2026 (Python): Solución técnica desarrollada en Python para el reto de la Hackathon BBVA 2026." src="profile/cards/project-1-light.svg?v=496105c" width="49%"></picture></a>&nbsp;
-  <a href="https://github.com/XiomaraTT/OradorIA"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-2-dark.svg?v=5563e42"><source media="(prefers-color-scheme: light)" srcset="profile/cards/project-2-light.svg?v=52b70c3"><img alt="Proyecto OradorIA (TypeScript): Aplicación web en TypeScript diseñada para potenciar la oratoria con inteligencia artificial." src="profile/cards/project-2-light.svg?v=52b70c3" width="49%"></picture></a>
+  <a href="https://github.com/XiomaraTT/SUNASS_EPS-SRT"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-1-dark.svg?v=5de540d"><source media="(prefers-color-scheme: light)" srcset="profile/cards/project-1-light.svg?v=63707a7"><img alt="Proyecto SUNASS_EPS-SRT (TypeScript): AquaTraza 360: trazabilidad regulatoria y transparencia hídrica para EPS de Sunass." src="profile/cards/project-1-light.svg?v=63707a7" width="49%"></picture></a>&nbsp;
+  <a href="https://github.com/XiomaraTT/OradorIA"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-2-dark.svg?v=8942735"><source media="(prefers-color-scheme: light)" srcset="profile/cards/project-2-light.svg?v=ba640e6"><img alt="Proyecto OradorIA (TypeScript): Entrenador virtual de oratoria con IA que analiza lenguaje verbal y no verbal en tiempo real." src="profile/cards/project-2-light.svg?v=ba640e6" width="49%"></picture></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/XiomaraTT/Cangreburger_CrustaceoCascarudo"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-3-dark.svg?v=c5f86c0"><source media="(prefers-color-scheme: light)" srcset="profile/cards/project-3-light.svg?v=c2be58b"><img alt="Proyecto Cangreburger_CrustaceoCascarudo (Java): Sistema de gestión de restaurante en Java usando árboles, colas, listas, pilas y MVC." src="profile/cards/project-3-light.svg?v=c2be58b" width="49%"></picture></a>&nbsp;
-  <a href="https://github.com/XiomaraTT/KINESTAR"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-4-dark.svg?v=e96b12a"><source media="(prefers-color-scheme: light)" srcset="profile/cards/project-4-light.svg?v=b308a88"><img alt="Proyecto KINESTAR (HTML): Plataforma web de cine en HTML, CSS y JavaScript con cartelera flexible y experiencia al aire libre." src="profile/cards/project-4-light.svg?v=b308a88" width="49%"></picture></a>
+  <a href="https://github.com/XiomaraTT/Consultoria-ClinIA"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-3-dark.svg?v=00cf104"><source media="(prefers-color-scheme: light)" srcset="profile/cards/project-3-light.svg?v=cf4cdeb"><img alt="Proyecto Consultoria-ClinIA (Jupyter Notebook): HealthSignal LATAM: solución de vigilancia clínica temprana con IA para la Hackathon UPADI 2026." src="profile/cards/project-3-light.svg?v=cf4cdeb" width="49%"></picture></a>&nbsp;
+  <a href="https://github.com/XiomaraTT/Cangreburger_CrustaceoCascarudo"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-4-dark.svg?v=caf74cd"><source media="(prefers-color-scheme: light)" srcset="profile/cards/project-4-light.svg?v=c5d00d1"><img alt="Proyecto Cangreburger_CrustaceoCascarudo (Java): Sistema de gestión de restaurante en Java con árboles, colas, listas, pilas y MVC." src="profile/cards/project-4-light.svg?v=c5d00d1" width="49%"></picture></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/XiomaraTT?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/projects-more-dark.svg?v=a8a6822"><source media="(prefers-color-scheme: light)" srcset="profile/cards/projects-more-light.svg?v=c0b8501"><img alt="Ver más proyectos en GitHub" src="profile/cards/projects-more-light.svg?v=c0b8501" width="100%"></picture></a>
 </p>
 
 <p align="center">

@@ -30,34 +30,39 @@
   ],
   "projects": [
     {
-      "name": "BBVA-Hackaton-2026",
-      "url": "https://github.com/XiomaraTT/BBVA-Hackaton-2026",
-      "description": "Solución técnica desarrollada en Python para el reto de la Hackathon BBVA 2026.",
-      "language": "Python",
-      "tags": ["python", "hackathon", "bbva"]
+      "name": "SUNASS_EPS-SRT",
+      "url": "https://github.com/XiomaraTT/SUNASS_EPS-SRT",
+      "description": "AquaTraza 360: trazabilidad regulatoria y transparencia hídrica para EPS de Sunass.",
+      "language": "TypeScript",
+      "tags": ["sunass", "typescript", "python"]
     },
     {
       "name": "OradorIA",
       "url": "https://github.com/XiomaraTT/OradorIA",
-      "description": "Aplicación web en TypeScript diseñada para potenciar la oratoria con inteligencia artificial.",
+      "description": "Entrenador virtual de oratoria con IA que analiza lenguaje verbal y no verbal en tiempo real.",
       "language": "TypeScript",
-      "tags": ["typescript", "ia", "fullstack"]
+      "tags": ["ia", "typescript", "python"]
+    },
+    {
+      "name": "Consultoria-ClinIA",
+      "url": "https://github.com/XiomaraTT/Consultoria-ClinIA",
+      "description": "HealthSignal LATAM: solución de vigilancia clínica temprana con IA para la Hackathon UPADI 2026.",
+      "language": "Jupyter Notebook",
+      "tags": ["ia", "salud", "data"]
     },
     {
       "name": "Cangreburger_CrustaceoCascarudo",
       "url": "https://github.com/XiomaraTT/Cangreburger_CrustaceoCascarudo",
-      "description": "Sistema de gestión de restaurante en Java usando árboles, colas, listas, pilas y MVC.",
+      "description": "Sistema de gestión de restaurante en Java con árboles, colas, listas, pilas y MVC.",
       "language": "Java",
       "tags": ["java", "spring-boot", "mvc"]
-    },
-    {
-      "name": "KINESTAR",
-      "url": "https://github.com/XiomaraTT/KINESTAR",
-      "description": "Plataforma web de cine en HTML, CSS y JavaScript con cartelera flexible y experiencia al aire libre.",
-      "language": "HTML",
-      "tags": ["html", "css", "javascript"]
     }
   ],
+  "projectsMore": {
+    "label": "Ver más proyectos",
+    "sublabel": "Explorar todos los repositorios en @XiomaraTT",
+    "url": "https://github.com/XiomaraTT?tab=repositories"
+  },
   "links": [
     {
       "label": "Instagram",

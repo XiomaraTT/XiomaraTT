@@ -102,6 +102,7 @@ const PROJECT_LANG_COLORS = {
   Python: { light: '#2E7D32', dark: '#4ADE80' },
   Rust: { light: '#C2410C', dark: '#FB923C' },
   Java: { light: '#B45309', dark: '#F59E0B' },
+  'Jupyter Notebook': { light: '#C2410C', dark: '#FB923C' },
   Dart: { light: '#0369A1', dark: '#38BDF8' },
   CSS: { light: '#7C3AED', dark: '#A78BFA' },
   HTML: { light: '#DC2626', dark: '#F87171' },
@@ -1535,6 +1536,65 @@ async function renderProjectCard(config, project, index, mode) {
 }
 
 // ============================================================================
+// CARD 7C: PROJECTS "VER MÁS" CTA BUTTON (1280 x 72)
+// ============================================================================
+async function renderProjectsMoreCard(config, mode) {
+  const W = 1280;
+  const H = 72;
+  const theme = config.theme[mode];
+  const sq = theme.squares;
+  const more = config.projectsMore || {};
+  const label = more.label || 'Ver más proyectos';
+  const sublabel = more.sublabel || `Explorar todos los repositorios en @${config.username}`;
+
+  const cssParts = [];
+  const dots = 8;
+  for (let i = 0; i < dots; i++) {
+    const tS = (8 + i * 7).toFixed(1);
+    const tE = Math.min(100, 26 + i * 7).toFixed(1);
+    cssParts.push(
+      `@keyframes pmr${i}{0%,${tS}%{opacity:.15;transform:scale(.5)}${tE}%,100%{opacity:1;transform:scale(1)}}` +
+        `.pmr${i}{transform-box:fill-box;transform-origin:center;animation:pmr${i} 2.0s ease-out 1 forwards;}`
+    );
+  }
+  cssParts.push(
+    `@keyframes pmrIn{0%,12%{opacity:0;transform:translateX(-6px)}60%,100%{opacity:1;transform:translateX(0)}}` +
+      `.pmrin{animation:pmrIn 2.0s ease-out 1 forwards;}`
+  );
+
+  let trailSvg = '';
+  for (let i = 0; i < dots; i++) {
+    trailSvg += `<rect class="pmr${i}" x="${W - 310 + i * 16}" y="30" width="11" height="11" rx="2.5" fill="${sq[1 + (i % 4)]}"/>`;
+  }
+
+  const ctaX = W - 166;
+  const body =
+    cardFrame(W, H, theme) +
+    `<g class="pmrin">` +
+    `<rect x="38" y="22" width="28" height="28" rx="7" fill="${theme.surface}" stroke="${theme.accent}" stroke-width="1.4"/>` +
+    `<line x1="52" y1="29" x2="52" y2="43" stroke="${theme.accent}" stroke-width="2" stroke-linecap="round"/>` +
+    `<line x1="45" y1="36" x2="59" y2="36" stroke="${theme.accent}" stroke-width="2" stroke-linecap="round"/>` +
+    `<text x="80" y="41" font-size="15" font-weight="700" fill="${theme.text}">${esc(label)}</text>` +
+    `<text x="260" y="41" font-size="13" font-weight="400" fill="${theme.muted}">// ${esc(sublabel)}</text>` +
+    `</g>` +
+    trailSvg +
+    `<g class="pmrin">` +
+    `<rect x="${ctaX}" y="19" width="128" height="34" rx="8" fill="${theme.surface}" stroke="${theme.accent}" stroke-width="1.4"/>` +
+    `<text x="${ctaX + 18}" y="41" font-size="13" font-weight="700" fill="${theme.accent}">Ver más</text>` +
+    `<path d="M${ctaX + 94} 36h14m-5-5l5 5-5 5" fill="none" stroke="${theme.accent}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>` +
+    `</g>`;
+
+  return wrapSvg({
+    width: W,
+    height: H,
+    title: label,
+    desc: `${label} - ${sublabel}`,
+    css: cssParts.join(''),
+    body,
+  });
+}
+
+// ============================================================================
 // CARD 8: LINK BUTTON CARD (304 x 96, displayed at 23% in README)
 // ============================================================================
 async function renderLinkCard(config, link, index, mode) {
@@ -1706,6 +1766,7 @@ function buildReadme(config, versions) {
     .join('&nbsp;\n  ');
 
   const hasAbout = Array.isArray(config.about) && config.about.length > 0;
+  const hasProjectsMore = Boolean(config.projectsMore && config.projectsMore.url);
   return [
     `<p align="center">`,
     `  ${pictureTag('header', `${config.headerName} — ${config.role} (${config.location})`, '100%', versions)}`,
@@ -1737,6 +1798,14 @@ function buildReadme(config, versions) {
     `</p>`,
     ``,
     ...projectRows.flatMap((row) => [row, ``]),
+    ...(hasProjectsMore
+      ? [
+          `<p align="center">`,
+          `  ${linkedPictureTag(config.projectsMore.url, 'projects-more', `${config.projectsMore.label || 'Ver más proyectos'} en GitHub`, '100%', versions)}`,
+          `</p>`,
+          ``,
+        ]
+      : []),
     `<p align="center">`,
     `  ${linkRow}`,
     `</p>`,
@@ -1784,6 +1853,10 @@ async function main() {
     (config.projects || []).slice(0, 4).forEach((proj, idx) => {
       jobs.push([`project-${idx + 1}`, mode, () => renderProjectCard(config, proj, idx, mode)]);
     });
+
+    if (config.projectsMore && config.projectsMore.url) {
+      jobs.push(['projects-more', mode, () => renderProjectsMoreCard(config, mode)]);
+    }
 
     (config.links || []).slice(0, 4).forEach((link, idx) => {
       jobs.push([`link-${idx + 1}`, mode, () => renderLinkCard(config, link, idx, mode)]);
