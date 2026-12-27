@@ -1,0 +1,131 @@
+{
+  "username": "XiomaraTT",
+  "headerName": "XIOMARA",
+  "role": "Software Engineering Student | Full-Stack Developer | Machine Learning & Data Analytics",
+  "location": "Lima, Perú",
+  "avatar": {
+    "path": "profile/avatar.png",
+    "bgThreshold": 28,
+    "contrast": 1.18
+  },
+  "about": [
+    {
+      "message": "construyendo soluciones full-stack y mi perfil animado con tarjetas SVG en Node.js",
+      "date": "hoy"
+    },
+    {
+      "message": "profundizando en Machine Learning, análisis de datos y arquitecturas con TypeScript",
+      "date": "esta semana"
+    },
+    {
+      "message": "desarrollo de soluciones técnicas para retos de hackathon y aplicaciones web con IA",
+      "date": "el mes pasado"
+    },
+    {
+      "message": "inicio en Ingeniería de Software, estructuras de datos y desarrollo web",
+      "date": "2024"
+    }
+  ],
+  "stack": [
+    { "name": "TypeScript", "icon": "typescript" },
+    { "name": "JavaScript", "icon": "javascript" },
+    { "name": "Python", "icon": "python" },
+    { "name": "Node.js", "icon": "nodedotjs" },
+    { "name": "React", "icon": "react" },
+    { "name": "Next.js", "icon": "nextdotjs" },
+    { "name": "Tailwind", "icon": "tailwindcss" },
+    { "name": "HTML5", "icon": "html5" },
+    { "name": "PostgreSQL", "icon": "postgresql" },
+    { "name": "Jupyter", "icon": "jupyter" },
+    { "name": "Flutter", "icon": "flutter" },
+    { "name": "Spring", "icon": "spring" },
+    { "name": "Docker", "icon": "docker" },
+    { "name": "Git", "icon": "git" },
+    { "name": "Figma", "icon": "figma" },
+    { "name": "Vercel", "icon": "vercel" }
+  ],
+  "projects": [
+    {
+      "name": "BBVA-Hackaton-2026",
+      "url": "https://github.com/XiomaraTT/BBVA-Hackaton-2026",
+      "description": "Solución técnica desarrollada en Python para el reto de la Hackathon BBVA 2026.",
+      "language": "Python",
+      "tags": ["python", "hackathon", "bbva"]
+    },
+    {
+      "name": "OradorIA",
+      "url": "https://github.com/XiomaraTT/OradorIA",
+      "description": "Aplicación web en TypeScript diseñada para potenciar la oratoria con inteligencia artificial.",
+      "language": "TypeScript",
+      "tags": ["typescript", "ia", "fullstack"]
+    },
+    {
+      "name": "Cangreburger_CrustaceoCascarudo",
+      "url": "https://github.com/XiomaraTT/Cangreburger_CrustaceoCascarudo",
+      "description": "Sistema de gestión de restaurante en Java usando árboles, colas, listas, pilas y MVC.",
+      "language": "Java",
+      "tags": ["java", "spring-boot", "mvc"]
+    },
+    {
+      "name": "KINESTAR",
+      "url": "https://github.com/XiomaraTT/KINESTAR",
+      "description": "Plataforma web de cine en HTML, CSS y JavaScript con cartelera flexible y experiencia al aire libre.",
+      "language": "HTML",
+      "tags": ["html", "css", "javascript"]
+    }
+  ],
+  "links": [
+    {
+      "label": "Instagram",
+      "handle": "@xiomaratt",
+      "url": "https://instagram.com/xiomaratt",
+      "icon": "instagram"
+    },
+    {
+      "label": "GitHub",
+      "handle": "@XiomaraTT",
+      "url": "https://github.com/XiomaraTT",
+      "icon": "github"
+    },
+    {
+      "label": "LinkedIn",
+      "handle": "xiomara-torres",
+      "url": "https://www.linkedin.com/in/xiomara-victoria-torres-tupia",
+      "icon": "linkedin"
+    },
+    {
+      "label": "Email",
+      "handle": "xiomara.vtt@gmail.com",
+      "url": "mailto:xiomara.vtt@gmail.com",
+      "icon": "mail"
+    }
+  ],
+  "footer": {
+    "command": "git push origin main",
+    "doneText": "Todo actualizado"
+  },
+  "theme": {
+    "light": {
+      "card": "#F2FBF4",
+      "border": "#CBE6D2",
+      "text": "#0D1F14",
+      "muted": "#4C6A56",
+      "surface": "#E6F4E9",
+      "squares": ["#E1EFE4", "#9BE9A8", "#40C463", "#30A14E", "#216E39"],
+      "portraitShades": ["#E1EFE4", "#C4F1CC", "#8EE09C", "#4CC66C", "#2DA04C", "#1F6E38", "#0E391D"],
+      "accent": "#2DA44E",
+      "accentGlow": "#40C463"
+    },
+    "dark": {
+      "card": "#0B120E",
+      "border": "#1C2E22",
+      "text": "#EEFBF1",
+      "muted": "#83A58E",
+      "surface": "#121E16",
+      "squares": ["#16241B", "#0E4429", "#006D32", "#26A641", "#39D353"],
+      "portraitShades": ["#16241B", "#0C2D1B", "#0E482A", "#057236", "#23A240", "#39D353", "#8BF59B"],
+      "accent": "#39D353",
+      "accentGlow": "#69E87D"
+    }
+  }
+}
