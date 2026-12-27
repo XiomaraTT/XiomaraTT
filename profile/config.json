@@ -59,8 +59,9 @@
     }
   ],
   "projectsMore": {
-    "label": "Ver más proyectos",
-    "sublabel": "Explorar todos los repositorios en @XiomaraTT",
+    "label": "Todos los repositorios",
+    "sublabel": "Explorar el portafolio completo en @XiomaraTT",
+    "buttonText": "Ver más",
     "url": "https://github.com/XiomaraTT?tab=repositories"
   },
   "links": [

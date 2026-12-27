@@ -21,9 +21,11 @@ function renderModeHtml(readmeRaw, mode) {
   // Replace <picture> with a direct <img> pointing to the selected theme SVG
   // so the preview can force Light or Dark regardless of OS theme
   return readmeRaw.replace(
-    /<picture>[\s\S]*?<img\s+alt="([^"]*)"\s+src="profile\/cards\/([^"]+)-light\.svg(?:\?[^"]*)?"\s+width="([^"]+)">[\s\S]*?<\/picture>/g,
-    (_, alt, baseName, width) =>
-      `<img alt="${alt}" src="/profile/cards/${baseName}-${mode}.svg?t=${Date.now()}" width="${width}" class="card-img">`
+    /<picture><source media="\(prefers-color-scheme: dark\)" srcset="([^"]+)"><source media="\(prefers-color-scheme: light\)" srcset="([^"]+)"><img alt="([^"]*)" src="[^"]+" width="([^"]+)"><\/picture>/g,
+    (_, darkSrc, lightSrc, alt, width) => {
+      const target = mode === 'dark' ? darkSrc : lightSrc;
+      return `<img alt="${alt}" src="/${target}" width="${width}" class="card-img">`;
+    }
   );
 }
 

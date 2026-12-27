@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import { existsSync } from 'node:fs';
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readdir, readFile, unlink, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
@@ -1544,8 +1544,9 @@ async function renderProjectsMoreCard(config, mode) {
   const theme = config.theme[mode];
   const sq = theme.squares;
   const more = config.projectsMore || {};
-  const label = more.label || 'Ver más proyectos';
-  const sublabel = more.sublabel || `Explorar todos los repositorios en @${config.username}`;
+  const label = more.label || 'Todos los repositorios';
+  const sublabel = more.sublabel || `Explorar el portafolio completo en @${config.username}`;
+  const buttonText = more.buttonText || 'Ver más';
 
   const cssParts = [];
   const dots = 8;
@@ -1575,19 +1576,19 @@ async function renderProjectsMoreCard(config, mode) {
     `<line x1="52" y1="29" x2="52" y2="43" stroke="${theme.accent}" stroke-width="2" stroke-linecap="round"/>` +
     `<line x1="45" y1="36" x2="59" y2="36" stroke="${theme.accent}" stroke-width="2" stroke-linecap="round"/>` +
     `<text x="80" y="41" font-size="15" font-weight="700" fill="${theme.text}">${esc(label)}</text>` +
-    `<text x="260" y="41" font-size="13" font-weight="400" fill="${theme.muted}">// ${esc(sublabel)}</text>` +
+    `<text x="308" y="41" font-size="13" font-weight="400" fill="${theme.muted}">// ${esc(sublabel)}</text>` +
     `</g>` +
     trailSvg +
     `<g class="pmrin">` +
     `<rect x="${ctaX}" y="19" width="128" height="34" rx="8" fill="${theme.surface}" stroke="${theme.accent}" stroke-width="1.4"/>` +
-    `<text x="${ctaX + 18}" y="41" font-size="13" font-weight="700" fill="${theme.accent}">Ver más</text>` +
+    `<text x="${ctaX + 18}" y="41" font-size="13" font-weight="700" fill="${theme.accent}">${esc(buttonText)}</text>` +
     `<path d="M${ctaX + 94} 36h14m-5-5l5 5-5 5" fill="none" stroke="${theme.accent}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>` +
     `</g>`;
 
   return wrapSvg({
     width: W,
     height: H,
-    title: label,
+    title: `${label} - ${buttonText}`,
     desc: `${label} - ${sublabel}`,
     css: cssParts.join(''),
     body,
@@ -1721,17 +1722,16 @@ async function renderFooterCard(config, mode) {
 
 // ============================================================================
 // README.md GENERATOR (<picture> with prefers-color-scheme, 100% / 49% / 23%)
+// Uses content-hashed filenames so GitHub CDN/Camo updates immediately on change
 // ============================================================================
-function pictureTag(name, alt, width, versions) {
-  const darkV = versions.get(`${name}-dark`) || '';
-  const lightV = versions.get(`${name}-light`) || '';
-  const darkQ = darkV ? `?v=${darkV}` : '';
-  const lightQ = lightV ? `?v=${lightV}` : '';
+function pictureTag(name, alt, width, filesMap) {
+  const darkFile = filesMap.get(`${name}-dark`) || `${name}-dark.svg`;
+  const lightFile = filesMap.get(`${name}-light`) || `${name}-light.svg`;
   return (
     `<picture>` +
-    `<source media="(prefers-color-scheme: dark)" srcset="profile/cards/${name}-dark.svg${darkQ}">` +
-    `<source media="(prefers-color-scheme: light)" srcset="profile/cards/${name}-light.svg${lightQ}">` +
-    `<img alt="${alt.replace(/"/g, '&quot;')}" src="profile/cards/${name}-light.svg${lightQ}" width="${width}">` +
+    `<source media="(prefers-color-scheme: dark)" srcset="profile/cards/${darkFile}">` +
+    `<source media="(prefers-color-scheme: light)" srcset="profile/cards/${lightFile}">` +
+    `<img alt="${alt.replace(/"/g, '&quot;')}" src="profile/cards/${lightFile}" width="${width}">` +
     `</picture>`
   );
 }
@@ -1866,16 +1866,27 @@ async function main() {
   }
 
   let totalBytes = 0;
-  const versions = new Map();
+  const filesMap = new Map();
+  const writtenFiles = new Set();
   for (const [name, mode, renderFn] of jobs) {
     const svg = await renderFn();
-    const outPath = resolve(CARDS_DIR, `${name}-${mode}.svg`);
+    const hash = shortHash(svg);
+    const filename = `${name}-${hash}-${mode}.svg`;
+    const outPath = resolve(CARDS_DIR, filename);
     await writeFile(outPath, svg, 'utf8');
     totalBytes += Buffer.byteLength(svg, 'utf8');
-    versions.set(`${name}-${mode}`, shortHash(svg));
+    filesMap.set(`${name}-${mode}`, filename);
+    writtenFiles.add(filename);
   }
 
-  const readme = buildReadme(config, versions);
+  // Remove stale SVG files from previous builds so profile/cards/ stays clean
+  for (const existing of await readdir(CARDS_DIR)) {
+    if (existing.endsWith('.svg') && !writtenFiles.has(existing)) {
+      await unlink(resolve(CARDS_DIR, existing));
+    }
+  }
+
+  const readme = buildReadme(config, filesMap);
   await writeFile(README_PATH, readme, 'utf8');
 
   console.log(
