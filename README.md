@@ -11,12 +11,12 @@
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg?v=4d4ee35"><source media="(prefers-color-scheme: light)" srcset="profile/cards/stats-light.svg?v=9444fe1"><img alt="Estadísticas de GitHub de XiomaraTT" src="profile/cards/stats-light.svg?v=9444fe1" width="49%"></picture>&nbsp;
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg?v=dd50848"><source media="(prefers-color-scheme: light)" srcset="profile/cards/languages-light.svg?v=a85531d"><img alt="Lenguajes más usados por XiomaraTT" src="profile/cards/languages-light.svg?v=a85531d" width="49%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg?v=f1bde5b"><source media="(prefers-color-scheme: light)" srcset="profile/cards/stats-light.svg?v=7a94465"><img alt="Estadísticas de GitHub de XiomaraTT" src="profile/cards/stats-light.svg?v=7a94465" width="49%"></picture>&nbsp;
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg?v=049e13b"><source media="(prefers-color-scheme: light)" srcset="profile/cards/languages-light.svg?v=522f8f9"><img alt="Lenguajes más usados por XiomaraTT" src="profile/cards/languages-light.svg?v=522f8f9" width="49%"></picture>
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg?v=46d4f52"><source media="(prefers-color-scheme: light)" srcset="profile/cards/streak-light.svg?v=c1808ce"><img alt="Calendario anual de contribuciones y racha más larga de XiomaraTT" src="profile/cards/streak-light.svg?v=c1808ce" width="100%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg?v=5941253"><source media="(prefers-color-scheme: light)" srcset="profile/cards/streak-light.svg?v=55378ac"><img alt="Calendario anual de contribuciones y racha más larga de XiomaraTT" src="profile/cards/streak-light.svg?v=55378ac" width="100%"></picture>
 </p>
 
 <p align="center">
