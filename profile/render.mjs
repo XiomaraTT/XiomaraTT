@@ -1685,21 +1685,25 @@ async function renderFooterCard(config, mode) {
 // ============================================================================
 // README.md GENERATOR (<picture> with prefers-color-scheme, 100% / 49% / 23%)
 // ============================================================================
-function pictureTag(name, alt, width) {
+function pictureTag(name, alt, width, versions) {
+  const darkV = versions.get(`${name}-dark`) || '';
+  const lightV = versions.get(`${name}-light`) || '';
+  const darkQ = darkV ? `?v=${darkV}` : '';
+  const lightQ = lightV ? `?v=${lightV}` : '';
   return (
     `<picture>` +
-    `<source media="(prefers-color-scheme: dark)" srcset="profile/cards/${name}-dark.svg">` +
-    `<source media="(prefers-color-scheme: light)" srcset="profile/cards/${name}-light.svg">` +
-    `<img alt="${alt.replace(/"/g, '&quot;')}" src="profile/cards/${name}-light.svg" width="${width}">` +
+    `<source media="(prefers-color-scheme: dark)" srcset="profile/cards/${name}-dark.svg${darkQ}">` +
+    `<source media="(prefers-color-scheme: light)" srcset="profile/cards/${name}-light.svg${lightQ}">` +
+    `<img alt="${alt.replace(/"/g, '&quot;')}" src="profile/cards/${name}-light.svg${lightQ}" width="${width}">` +
     `</picture>`
   );
 }
 
-function linkedPictureTag(url, name, alt, width) {
-  return `<a href="${url}">${pictureTag(name, alt, width)}</a>`;
+function linkedPictureTag(url, name, alt, width, versions) {
+  return `<a href="${url}">${pictureTag(name, alt, width, versions)}</a>`;
 }
 
-function buildReadme(config) {
+function buildReadme(config, versions) {
   const projects = (config.projects || []).slice(0, 4);
   const links = (config.links || []).slice(0, 4);
 
@@ -1711,7 +1715,8 @@ function buildReadme(config) {
         p.url,
         `project-${idx}`,
         `Proyecto ${p.name} (${p.language}): ${p.description}`,
-        '49%'
+        '49%',
+        versions
       );
     });
     projectRows.push(`<p align="center">\n  ${pair.join('&nbsp;\n  ')}\n</p>`);
@@ -1719,34 +1724,34 @@ function buildReadme(config) {
 
   const linkRow = links
     .map((l, idx) =>
-      linkedPictureTag(l.url, `link-${idx + 1}`, `${l.label} (${l.handle})`, '23%')
+      linkedPictureTag(l.url, `link-${idx + 1}`, `${l.label} (${l.handle})`, '23%', versions)
     )
     .join('&nbsp;\n  ');
 
   return [
     `<p align="center">`,
-    `  ${pictureTag('header', `${config.headerName} — ${config.role} (${config.location})`, '100%')}`,
+    `  ${pictureTag('header', `${config.headerName} — ${config.role} (${config.location})`, '100%', versions)}`,
     `</p>`,
     ``,
     `<p align="center">`,
-    `  ${pictureTag('about', `Acerca de ${config.headerName} en formato git log`, '100%')}`,
+    `  ${pictureTag('about', `Acerca de ${config.headerName} en formato git log`, '100%', versions)}`,
     `</p>`,
     ``,
     `<p align="center">`,
-    `  ${pictureTag('stack', `Stack tecnológico de ${config.headerName}`, '100%')}`,
+    `  ${pictureTag('stack', `Stack tecnológico de ${config.headerName}`, '100%', versions)}`,
     `</p>`,
     ``,
     `<p align="center">`,
-    `  ${pictureTag('stats', `Estadísticas de GitHub de ${config.username}`, '49%')}&nbsp;`,
-    `  ${pictureTag('languages', `Lenguajes más usados por ${config.username}`, '49%')}`,
+    `  ${pictureTag('stats', `Estadísticas de GitHub de ${config.username}`, '49%', versions)}&nbsp;`,
+    `  ${pictureTag('languages', `Lenguajes más usados por ${config.username}`, '49%', versions)}`,
     `</p>`,
     ``,
     `<p align="center">`,
-    `  ${pictureTag('streak', `Calendario anual de contribuciones y racha más larga de ${config.username}`, '100%')}`,
+    `  ${pictureTag('streak', `Calendario anual de contribuciones y racha más larga de ${config.username}`, '100%', versions)}`,
     `</p>`,
     ``,
     `<p align="center">`,
-    `  ${pictureTag('projects-header', `Proyectos destacados de ${config.headerName}`, '100%')}`,
+    `  ${pictureTag('projects-header', `Proyectos destacados de ${config.headerName}`, '100%', versions)}`,
     `</p>`,
     ``,
     ...projectRows.flatMap((row) => [row, ``]),
@@ -1755,7 +1760,7 @@ function buildReadme(config) {
     `</p>`,
     ``,
     `<p align="center">`,
-    `  ${pictureTag('footer', `${config.footer?.command || 'git push origin main'} — ${config.footer?.doneText || 'Todo actualizado'}`, '100%')}`,
+    `  ${pictureTag('footer', `${config.footer?.command || 'git push origin main'} — ${config.footer?.doneText || 'Todo actualizado'}`, '100%', versions)}`,
     `</p>`,
     ``,
   ].join('\n');
@@ -1803,14 +1808,16 @@ async function main() {
   }
 
   let totalBytes = 0;
+  const versions = new Map();
   for (const [name, mode, renderFn] of jobs) {
     const svg = await renderFn();
     const outPath = resolve(CARDS_DIR, `${name}-${mode}.svg`);
     await writeFile(outPath, svg, 'utf8');
     totalBytes += Buffer.byteLength(svg, 'utf8');
+    versions.set(`${name}-${mode}`, shortHash(svg));
   }
 
-  const readme = buildReadme(config);
+  const readme = buildReadme(config, versions);
   await writeFile(README_PATH, readme, 'utf8');
 
   console.log(
