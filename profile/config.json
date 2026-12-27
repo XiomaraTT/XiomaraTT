@@ -5,8 +5,10 @@
   "location": "Lima, Perú",
   "avatar": {
     "path": "profile/avatar.png",
-    "bgThreshold": 28,
-    "contrast": 1.18
+    "fit": "contain",
+    "mode": "silhouette",
+    "bgThreshold": 36,
+    "contrast": 1.2
   },
   "about": [
     {

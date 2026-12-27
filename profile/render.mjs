@@ -304,21 +304,47 @@ async function loadPortraitGrid(config) {
     return grid;
   }
 
-  // Crop closely onto the face using sharp attention strategy
-  const img = sharp(avatarPath);
-  const meta = await img.metadata();
-  const minDim = Math.min(meta.width || 512, meta.height || 512);
-  // Subtle tighter face framing (center-top crop 84% of square)
-  const cropSize = Math.round(minDim * 0.84);
-  const left = Math.max(0, Math.round(((meta.width || minDim) - cropSize) / 2));
-  const top = Math.max(0, Math.round(((meta.height || minDim) - cropSize) * 0.22));
+  const fitMode = config.avatar?.fit || 'face';
+  const avatarMode = config.avatar?.mode || 'photo';
 
-  const { data } = await sharp(avatarPath)
-    .extract({ left, top, width: cropSize, height: cropSize })
-    .resize(SIZE, SIZE, { fit: 'cover', kernel: sharp.kernel.lanczos3 })
-    .removeAlpha()
-    .raw()
-    .toBuffer({ resolveWithObject: true });
+  let data;
+  if (fitMode === 'contain') {
+    const res = await sharp(avatarPath)
+      .flatten({ background: { r: 255, g: 255, b: 255 } })
+      .resize(SIZE - 2, SIZE - 2, {
+        fit: 'contain',
+        background: { r: 255, g: 255, b: 255 },
+        kernel: sharp.kernel.lanczos3,
+      })
+      .extend({
+        top: 1,
+        bottom: 1,
+        left: 1,
+        right: 1,
+        background: { r: 255, g: 255, b: 255 },
+      })
+      .removeAlpha()
+      .raw()
+      .toBuffer({ resolveWithObject: true });
+    data = res.data;
+  } else {
+    // Crop closely onto the face
+    const img = sharp(avatarPath);
+    const meta = await img.metadata();
+    const minDim = Math.min(meta.width || 512, meta.height || 512);
+    const cropSize = Math.round(minDim * 0.84);
+    const left = Math.max(0, Math.round(((meta.width || minDim) - cropSize) / 2));
+    const top = Math.max(0, Math.round(((meta.height || minDim) - cropSize) * 0.22));
+
+    const res = await sharp(avatarPath)
+      .flatten({ background: { r: 255, g: 255, b: 255 } })
+      .extract({ left, top, width: cropSize, height: cropSize })
+      .resize(SIZE, SIZE, { fit: 'cover', kernel: sharp.kernel.lanczos3 })
+      .removeAlpha()
+      .raw()
+      .toBuffer({ resolveWithObject: true });
+    data = res.data;
+  }
 
   // Estimate plain background RGB from the top corners
   const cornerCoords = [
@@ -451,6 +477,8 @@ async function loadPortraitGrid(config) {
       const pos = y * SIZE + x;
       if (isBg[pos]) {
         row.push({ isBg: true, lum: 1 });
+      } else if (avatarMode === 'silhouette') {
+        row.push({ isBg: false, lum: rawLums[pos] });
       } else {
         let norm = (cleanLums[pos] - lo) / span;
         norm = (norm - 0.5) * contrastBoost + 0.5;
@@ -464,10 +492,18 @@ async function loadPortraitGrid(config) {
 }
 
 // Map normalized luminance (0=darkest, 1=brightest) to shade index 1..6 (0=empty bg)
-function portraitShadeIndex(cell, mode) {
+function portraitShadeIndex(cell, mode, avatarMode = 'photo') {
   if (cell.isBg) return 0;
-  // In light mode: darker face features -> darker green shade (index 6); bright skin -> light green (index 1)
-  // In dark mode: darker face features -> deep green shade (index 1); bright skin -> glowing bright green (index 6)
+  if (avatarMode === 'silhouette') {
+    const ink = 1 - cell.lum;
+    if (ink < 0.16) return 0;
+    if (mode === 'light') {
+      return Math.min(6, Math.max(2, Math.round(1 + ink * 5)));
+    }
+    // Dark mode: dark silhouette ink renders as vivid glowing GitHub green (shades 2..5)
+    return Math.min(5, Math.max(2, Math.round(1.5 + ink * 3.8)));
+  }
+  // Photo mode: light mode maps dark->6, bright->1; dark mode maps dark->1, bright->6
   const bucket = Math.min(5, Math.max(0, Math.floor(cell.lum * 6)));
   return mode === 'light' ? 6 - bucket : 1 + bucket;
 }
@@ -637,9 +673,10 @@ async function renderHeaderCard(config, portraitGrid, mode) {
   let portraitSvg =
     `<rect x="30" y="30" width="359" height="359" rx="12" fill="${theme.surface}" stroke="${theme.border}" stroke-width="1.5"/>`;
 
+  const avatarMode = config.avatar?.mode || 'photo';
   for (let y = 0; y < 40; y++) {
     for (let x = 0; x < 40; x++) {
-      const shadeIdx = portraitShadeIndex(portraitGrid[y][x], mode);
+      const shadeIdx = portraitShadeIndex(portraitGrid[y][x], mode, avatarMode);
       const fill = shades[shadeIdx];
       const rx = (pX0 + x * pStep).toFixed(1);
       const ry = (pY0 + y * pStep).toFixed(1);
