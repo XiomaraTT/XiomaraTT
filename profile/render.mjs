@@ -91,8 +91,8 @@ const PIXEL_FONT_5X7 = {
 };
 
 const LANG_PALETTES = {
-  light: ['#216E39', '#30A14E', '#40C463', '#0F766E', '#65A30D', '#9BE9A8'],
-  dark: ['#39D353', '#26A641', '#14B8A6', '#84CC16', '#006D32', '#6EE7B7'],
+  light: ['#084145', '#10676C', '#249FA6', '#56C4CA', '#2563EB', '#9AD8DC'],
+  dark: ['#34D1D9', '#1CA1A8', '#10676C', '#5EEAD4', '#38BDF8', '#99F6E4'],
 };
 
 const PROJECT_LANG_COLORS = {
@@ -658,15 +658,13 @@ async function renderHeaderCard(config, portraitGrid, mode) {
   const pBuckets = 24;
 
   const cssParts = [];
-  // Portrait square wave keyframes (12s loop: build 0..22%, hold 22..86%, clear 86..94%)
+  // Portrait square wave keyframes (one-shot build, stays permanently visible)
   for (let b = 0; b < pBuckets; b++) {
-    const s = (b * 0.8).toFixed(1);
-    const e = (b * 0.8 + 3.6).toFixed(1);
-    const cs = (86 + b * 0.25).toFixed(1);
-    const ce = (89 + b * 0.25).toFixed(1);
+    const s = (b * 2.8).toFixed(1);
+    const e = Math.min(100, b * 2.8 + 16).toFixed(1);
     cssParts.push(
-      `@keyframes pb${b}{0%,${s}%{opacity:.12;transform:scale(.45)}${e}%,${cs}%{opacity:1;transform:scale(1)}${ce}%,100%{opacity:.12;transform:scale(.45)}}` +
-        `.pb${b}{transform-box:fill-box;transform-origin:center;animation:pb${b} 12s cubic-bezier(.22,1,.36,1) infinite;}`
+      `@keyframes pb${b}{0%,${s}%{opacity:.08;transform:scale(.45)}${e}%,100%{opacity:1;transform:scale(1)}}` +
+        `.pb${b}{transform-box:fill-box;transform-origin:center;animation:pb${b} 2.6s cubic-bezier(.22,1,.36,1) 1 forwards;}`
     );
   }
 
@@ -724,48 +722,42 @@ async function renderHeaderCard(config, portraitGrid, mode) {
 
   // Deterministic initial random contribution graph levels
   const rand = seededRandom(`header-grid:${rawName}`);
-  const sheenColor = mode === 'dark' ? '#B9FBC0' : '#7BF18E';
-  const letterFinalFill = mode === 'dark' ? sq[4] : sq[4];
+  const sheenColor = mode === 'dark' ? '#B2F7FA' : '#56D4DC';
+  const letterFinalFill = mode === 'dark' ? sq[4] : sq[3];
   const letterBgFill = sq[0];
 
-  // Column-based animations for random graph -> left-to-right name light-up -> soft sheen sweep -> clear
+  // Column-based one-shot animation: random graph -> left-to-right name light-up -> soft sheen -> stays forever
   for (let c = 0; c < gridCols; c++) {
     const frac = c / Math.max(1, gridCols - 1);
-    const litStart = (8 + frac * 14).toFixed(1);
-    const litEnd = (11 + frac * 14).toFixed(1);
-    const sheenIn = (43 + frac * 14).toFixed(1);
-    const sheenPeak = (46 + frac * 14).toFixed(1);
-    const sheenOut = (50 + frac * 14).toFixed(1);
-    const clearStart = (85 + frac * 5).toFixed(1);
-    const clearEnd = (89 + frac * 5).toFixed(1);
+    const litStart = (16 + frac * 34).toFixed(1);
+    const litEnd = (24 + frac * 34).toFixed(1);
+    const sheenIn = (60 + frac * 24).toFixed(1);
+    const sheenPeak = (66 + frac * 24).toFixed(1);
+    const sheenOut = Math.min(99, 73 + frac * 24).toFixed(1);
 
-    // Letter squares: start as random contrib (initial fill via inline custom property --init), light up L->R, sheen sweeps across, clear back
     cssParts.push(
       `@keyframes nl${c}{` +
         `0%,${litStart}%{fill:var(--i);opacity:.9}` +
         `${litEnd}%,${sheenIn}%{fill:${letterFinalFill};opacity:1}` +
         `${sheenPeak}%{fill:${sheenColor};opacity:1}` +
-        `${sheenOut}%,${clearStart}%{fill:${letterFinalFill};opacity:1}` +
-        `${clearEnd}%,100%{fill:var(--i);opacity:.85}` +
+        `${sheenOut}%,100%{fill:${letterFinalFill};opacity:1}` +
         `}` +
-        `.nl${c}{fill:${letterFinalFill};animation:nl${c} 12s ease-in-out infinite;}`
+        `.nl${c}{fill:${letterFinalFill};animation:nl${c} 3.2s ease-in-out 1 forwards;}`
     );
 
-    // Background squares: start as random contrib graph, fade quietly to empty square L->R as name reveals, then restore at cycle end
     cssParts.push(
       `@keyframes nb${c}{` +
         `0%,${litStart}%{fill:var(--i);opacity:.9}` +
-        `${litEnd}%,${clearStart}%{fill:${letterBgFill};opacity:.55}` +
-        `${clearEnd}%,100%{fill:var(--i);opacity:.85}` +
+        `${litEnd}%,100%{fill:${letterBgFill};opacity:.55}` +
         `}` +
-        `.nb${c}{fill:${letterBgFill};opacity:.55;animation:nb${c} 12s ease-in-out infinite;}`
+        `.nb${c}{fill:${letterBgFill};opacity:.55;animation:nb${c} 3.2s ease-in-out 1 forwards;}`
     );
   }
 
-  // Subtle fade-in for role & location
+  // Subtle one-shot fade-in for role & location
   cssParts.push(
-    `@keyframes hMeta{0%,16%{opacity:0;transform:translateY(6px)}24%,86%{opacity:1;transform:translateY(0)}92%,100%{opacity:0;transform:translateY(4px)}}` +
-      `.hmeta{animation:hMeta 12s ease-out infinite;}`
+    `@keyframes hMeta{0%,35%{opacity:0;transform:translateY(6px)}75%,100%{opacity:1;transform:translateY(0)}}` +
+      `.hmeta{animation:hMeta 2.4s ease-out 1 forwards;}`
   );
 
   let nameGridSvg =
@@ -848,8 +840,8 @@ async function renderAboutCard(config, mode) {
   const lineLen = Math.max(1, lineBottom - lineTop);
 
   const cssParts = [
-    `@keyframes drawBranch{0%,2%{stroke-dashoffset:${lineLen}}24%,86%{stroke-dashoffset:0}92%,100%{stroke-dashoffset:${lineLen}}}`,
-    `.branch-line{stroke-dasharray:${lineLen};stroke-dashoffset:0;animation:drawBranch 12s cubic-bezier(.22,1,.36,1) infinite;}`,
+    `@keyframes drawBranch{0%,5%{stroke-dashoffset:${lineLen}}85%,100%{stroke-dashoffset:0}}`,
+    `.branch-line{stroke-dasharray:${lineLen};stroke-dashoffset:0;animation:drawBranch 2.2s cubic-bezier(.22,1,.36,1) 1 forwards;}`,
   ];
 
   let rowsSvg = '';
@@ -859,14 +851,12 @@ async function renderAboutCard(config, mode) {
   items.forEach((item, idx) => {
     const y = topY + idx * rowH;
     const hash = shortHash(`${item.message}|${item.date}`);
-    const s = (4 + idx * 5).toFixed(1);
-    const e = (8 + idx * 5).toFixed(1);
-    const cs = (86 + idx * 1.4).toFixed(1);
-    const ce = (90 + idx * 1.4).toFixed(1);
+    const s = (10 + idx * 18).toFixed(1);
+    const e = Math.min(100, 32 + idx * 18).toFixed(1);
 
     cssParts.push(
-      `@keyframes cRow${idx}{0%,${s}%{opacity:0;transform:translateX(-8px)}${e}%,${cs}%{opacity:1;transform:translateX(0)}${ce}%,100%{opacity:0;transform:translateX(-6px)}}` +
-        `.crow${idx}{animation:cRow${idx} 12s cubic-bezier(.22,1,.36,1) infinite;}`
+      `@keyframes cRow${idx}{0%,${s}%{opacity:0;transform:translateX(-8px)}${e}%,100%{opacity:1;transform:translateX(0)}}` +
+        `.crow${idx}{animation:cRow${idx} 2.2s cubic-bezier(.22,1,.36,1) 1 forwards;}`
     );
 
     const nodeColor = idx === 0 ? sq[4] : idx === 1 ? sq[3] : idx === 2 ? sq[2] : sq[1];
@@ -939,18 +929,15 @@ async function renderStackCard(config, mode) {
     const x = padX + c * (tileW + gap);
     const y = startY + r * (tileH + gap);
 
-    const s = (2 + idx * 1.5).toFixed(1);
-    const mid = (5 + idx * 1.5).toFixed(1);
-    const cs = (85 + idx * 0.45).toFixed(1);
-    const ce = (88 + idx * 0.45).toFixed(1);
+    const s = (4 + idx * 4.8).toFixed(1);
+    const mid = Math.min(100, 18 + idx * 4.8).toFixed(1);
 
     cssParts.push(
       `@keyframes flip${idx}{` +
         `0%,${s}%{opacity:0;transform:scaleX(0)}` +
-        `${mid}%,${cs}%{opacity:1;transform:scaleX(1)}` +
-        `${ce}%,100%{opacity:0;transform:scaleX(0)}` +
+        `${mid}%,100%{opacity:1;transform:scaleX(1)}` +
         `}` +
-        `.st${idx}{transform-box:fill-box;transform-origin:center;animation:flip${idx} 12s cubic-bezier(.22,1,.36,1) infinite;}`
+        `.st${idx}{transform-box:fill-box;transform-origin:center;animation:flip${idx} 2.6s cubic-bezier(.22,1,.36,1) 1 forwards;}`
     );
 
     const accentDot = sq[1 + (idx % 4)];
@@ -1040,14 +1027,12 @@ async function renderStatsCard(config, data, mode) {
       const lvl = 1 + Math.min(3, Math.floor((r / Math.max(1, maxBlocks - 1)) * 4));
       const fill = sq[lvl];
       const key = `sb_${colIdx}_${r}`;
-      const tStart = (3 + colIdx * 3.0 + r * 1.1).toFixed(1);
-      const tEnd = (6 + colIdx * 3.0 + r * 1.1).toFixed(1);
-      const cStart = (86 + colIdx * 0.9).toFixed(1);
-      const cEnd = (90 + colIdx * 0.9).toFixed(1);
+      const tStart = (6 + colIdx * 9.5 + r * 3.8).toFixed(1);
+      const tEnd = Math.min(100, 18 + colIdx * 9.5 + r * 3.8).toFixed(1);
 
       cssParts.push(
-        `@keyframes ${key}{0%,${tStart}%{opacity:0;transform:scale(.3)}${tEnd}%,${cStart}%{opacity:1;transform:scale(1)}${cEnd}%,100%{opacity:0;transform:scale(.3)}}` +
-          `.${key}{transform-box:fill-box;transform-origin:center;animation:${key} 12s cubic-bezier(.22,1,.36,1) infinite;}`
+        `@keyframes ${key}{0%,${tStart}%{opacity:0;transform:scale(.3)}${tEnd}%,100%{opacity:1;transform:scale(1)}}` +
+          `.${key}{transform-box:fill-box;transform-origin:center;animation:${key} 2.6s cubic-bezier(.22,1,.36,1) 1 forwards;}`
       );
 
       for (let sc = 0; sc < barCols; sc++) {
@@ -1058,11 +1043,11 @@ async function renderStatsCard(config, data, mode) {
 
     // Numeric value sitting directly on top of the active stack
     const valY = baseBottomY - activeRows * step - 10;
-    const vStart = (6 + colIdx * 3.0 + activeRows * 1.1).toFixed(1);
-    const vEnd = (10 + colIdx * 3.0 + activeRows * 1.1).toFixed(1);
+    const vStart = Math.min(82, 18 + colIdx * 9.5 + activeRows * 3.8).toFixed(1);
+    const vEnd = Math.min(100, Number(vStart) + 16).toFixed(1);
     cssParts.push(
-      `@keyframes sv${colIdx}{0%,${vStart}%{opacity:0;transform:translateY(5px)}${vEnd}%,86%{opacity:1;transform:translateY(0)}91%,100%{opacity:0;transform:translateY(5px)}}` +
-        `.sv${colIdx}{animation:sv${colIdx} 12s ease-out infinite;}`
+      `@keyframes sv${colIdx}{0%,${vStart}%{opacity:0;transform:translateY(5px)}${vEnd}%,100%{opacity:1;transform:translateY(0)}}` +
+        `.sv${colIdx}{animation:sv${colIdx} 2.6s ease-out 1 forwards;}`
     );
 
     barsSvg += `<text class="sv${colIdx}" x="${barCenterX}" y="${valY}" text-anchor="middle" font-size="14" font-weight="700" fill="${theme.text}">${esc(formatNumber(m.value))}</text>`;
@@ -1145,16 +1130,14 @@ async function renderLanguagesCard(config, data, mode) {
   const gap = 4;
   const step = sqSize + gap; // 24px -> 10*24 - 4 = 236px
 
-  // 25 staggered animation buckets across the 100 squares (4 squares per beat)
+  // 25 staggered one-shot animation buckets across the 100 squares
   const buckets = 25;
   for (let b = 0; b < buckets; b++) {
-    const tS = (2 + b * 0.95).toFixed(1);
-    const tE = (5.2 + b * 0.95).toFixed(1);
-    const cS = (86 + b * 0.2).toFixed(1);
-    const cE = (89 + b * 0.2).toFixed(1);
+    const tS = (4 + b * 3.1).toFixed(1);
+    const tE = Math.min(100, 18 + b * 3.1).toFixed(1);
     cssParts.push(
-      `@keyframes lg${b}{0%,${tS}%{opacity:.15;transform:scale(.45)}${tE}%,${cS}%{opacity:1;transform:scale(1)}${cE}%,100%{opacity:.15;transform:scale(.45)}}` +
-        `.lg${b}{transform-box:fill-box;transform-origin:center;animation:lg${b} 12s cubic-bezier(.22,1,.36,1) infinite;}`
+      `@keyframes lg${b}{0%,${tS}%{opacity:.12;transform:scale(.45)}${tE}%,100%{opacity:1;transform:scale(1)}}` +
+        `.lg${b}{transform-box:fill-box;transform-origin:center;animation:lg${b} 2.6s cubic-bezier(.22,1,.36,1) 1 forwards;}`
     );
   }
 
@@ -1180,11 +1163,11 @@ async function renderLanguagesCard(config, data, mode) {
   alloc.forEach((lang, idx) => {
     const y = legY0 + idx * legRowH;
     const color = langColors[idx % langColors.length];
-    const tS = (8 + idx * 3.2).toFixed(1);
-    const tE = (13 + idx * 3.2).toFixed(1);
+    const tS = (18 + idx * 10).toFixed(1);
+    const tE = Math.min(100, 38 + idx * 10).toFixed(1);
     cssParts.push(
-      `@keyframes ll${idx}{0%,${tS}%{opacity:0;transform:translateX(8px)}${tE}%,86%{opacity:1;transform:translateX(0)}91%,100%{opacity:0;transform:translateX(6px)}}` +
-        `.ll${idx}{animation:ll${idx} 12s ease-out infinite;}`
+      `@keyframes ll${idx}{0%,${tS}%{opacity:0;transform:translateX(8px)}${tE}%,100%{opacity:1;transform:translateX(0)}}` +
+        `.ll${idx}{animation:ll${idx} 2.6s ease-out 1 forwards;}`
     );
 
     const miniTotal = 10;
@@ -1268,37 +1251,34 @@ async function renderStreakCard(config, data, mode) {
   const y0 = 92;
 
   const cssParts = [];
-  // Stage 1: Full-year graph builds week-by-week in 18 buckets (0% -> 18%)
+  // Stage 1: Full-year graph builds week-by-week in 18 buckets (0% -> 42% of 3.4s)
   const weekBuckets = 18;
   for (let b = 0; b < weekBuckets; b++) {
-    const tS = (b * 0.9).toFixed(1);
-    const tE = (b * 0.9 + 3.2).toFixed(1);
-    const cS = (86 + b * 0.22).toFixed(1);
-    const cE = (89.5 + b * 0.22).toFixed(1);
+    const tS = (b * 2.0).toFixed(1);
+    const tE = (b * 2.0 + 10).toFixed(1);
     cssParts.push(
-      `@keyframes wk${b}{0%,${tS}%{opacity:0;transform:scale(.4)}${tE}%,${cS}%{opacity:1;transform:scale(1)}${cE}%,100%{opacity:0;transform:scale(.4)}}` +
-        `.wk${b}{transform-box:fill-box;transform-origin:center;animation:wk${b} 13s cubic-bezier(.22,1,.36,1) infinite;}`
+      `@keyframes wk${b}{0%,${tS}%{opacity:0;transform:scale(.4)}${tE}%,100%{opacity:1;transform:scale(1)}}` +
+        `.wk${b}{transform-box:fill-box;transform-origin:center;animation:wk${b} 3.4s cubic-bezier(.22,1,.36,1) 1 forwards;}`
     );
   }
 
-  // Stage 2: Longest streak squares light up day-by-day (22% -> 46%), hold luminous until 86%, clear 86..93%
-  const streakFill = mode === 'dark' ? '#79F28B' : '#14532D';
-  const streakStroke = mode === 'dark' ? '#FFFFFF' : '#40C463';
+  // Stage 2: Longest streak squares light up day-by-day (46% -> 94%) and remain highlighted permanently
+  const streakFill = mode === 'dark' ? '#7EF0F5' : '#062B2E';
+  const streakStroke = mode === 'dark' ? '#FFFFFF' : '#249FA6';
   const maxAnimDays = Math.min(longestLen, 36);
   for (let i = 0; i < maxAnimDays; i++) {
     const frac = i / Math.max(1, maxAnimDays - 1);
-    const litStart = (22 + frac * 22).toFixed(1);
-    const litPeak = (24.5 + frac * 22).toFixed(1);
-    const litHold = (27 + frac * 22).toFixed(1);
+    const litStart = (46 + frac * 42).toFixed(1);
+    const litPeak = Math.min(96, 51 + frac * 42).toFixed(1);
+    const litHold = Math.min(100, 56 + frac * 42).toFixed(1);
     cssParts.push(
       `@keyframes sr${i}{` +
-        `0%,12%{opacity:0;transform:scale(.4);fill:var(--base);stroke:none}` +
-        `15%,${litStart}%{opacity:1;transform:scale(1);fill:var(--base);stroke:none}` +
+        `0%,24%{opacity:0;transform:scale(.4);fill:var(--base);stroke:none}` +
+        `34%,${litStart}%{opacity:1;transform:scale(1);fill:var(--base);stroke:none}` +
         `${litPeak}%{opacity:1;transform:scale(1.18);fill:${streakFill};stroke:${streakStroke};stroke-width:1.6}` +
-        `${litHold}%,86%{opacity:1;transform:scale(1);fill:${streakFill};stroke:${streakStroke};stroke-width:1.4}` +
-        `91%,100%{opacity:0;transform:scale(.4);fill:var(--base);stroke:none}` +
+        `${litHold}%,100%{opacity:1;transform:scale(1);fill:${streakFill};stroke:${streakStroke};stroke-width:1.4}` +
         `}` +
-        `.sr${i}{fill:${streakFill};stroke:${streakStroke};stroke-width:1.4;transform-box:fill-box;transform-origin:center;animation:sr${i} 13s ease-in-out infinite;}`
+        `.sr${i}{fill:${streakFill};stroke:${streakStroke};stroke-width:1.4;transform-box:fill-box;transform-origin:center;animation:sr${i} 3.4s ease-in-out 1 forwards;}`
     );
   }
 
@@ -1381,11 +1361,11 @@ async function renderStreakCard(config, data, mode) {
     const px = 40 + idx * (panelW + panelGap);
     const stroke = item.highlight ? theme.accent : theme.border;
     const valColor = item.highlight ? theme.accent : theme.text;
-    const tS = (18 + idx * 4).toFixed(1);
-    const tE = (24 + idx * 4).toFixed(1);
+    const tS = (38 + idx * 14).toFixed(1);
+    const tE = Math.min(100, 62 + idx * 14).toFixed(1);
     cssParts.push(
-      `@keyframes sp${idx}{0%,${tS}%{opacity:0;transform:translateY(6px)}${tE}%,86%{opacity:1;transform:translateY(0)}91%,100%{opacity:0;transform:translateY(6px)}}` +
-        `.sp${idx}{animation:sp${idx} 13s ease-out infinite;}`
+      `@keyframes sp${idx}{0%,${tS}%{opacity:0;transform:translateY(6px)}${tE}%,100%{opacity:1;transform:translateY(0)}}` +
+        `.sp${idx}{animation:sp${idx} 3.4s ease-out 1 forwards;}`
     );
 
     summarySvg +=
@@ -1438,11 +1418,11 @@ async function renderProjectsHeaderCard(config, mode) {
   let squaresSvg = '';
   const count = 16;
   for (let i = 0; i < count; i++) {
-    const tS = (2 + i * 1.1).toFixed(1);
-    const tE = (5.5 + i * 1.1).toFixed(1);
+    const tS = (5 + i * 4.5).toFixed(1);
+    const tE = Math.min(100, 22 + i * 4.5).toFixed(1);
     cssParts.push(
-      `@keyframes ph${i}{0%,${tS}%{opacity:.2;transform:scale(.5)}${tE}%,86%{opacity:1;transform:scale(1)}91%,100%{opacity:.2;transform:scale(.5)}}` +
-        `.ph${i}{transform-box:fill-box;transform-origin:center;animation:ph${i} 11s ease-out infinite;}`
+      `@keyframes ph${i}{0%,${tS}%{opacity:.15;transform:scale(.5)}${tE}%,100%{opacity:1;transform:scale(1)}}` +
+        `.ph${i}{transform-box:fill-box;transform-origin:center;animation:ph${i} 2.0s ease-out 1 forwards;}`
     );
     const fill = sq[1 + (i % 4)];
     squaresSvg += `<rect class="ph${i}" x="${W - 40 - (count - i) * 18}" y="35" width="13" height="13" rx="3" fill="${fill}"/>`;
@@ -1485,11 +1465,11 @@ async function renderProjectCard(config, project, index, mode) {
   for (let r = 0; r < 2; r++) {
     for (let c = 0; c < 4; c++) {
       const idx = r * 4 + c;
-      const tS = (2 + idx * 1.8).toFixed(1);
-      const tE = (6 + idx * 1.8).toFixed(1);
+      const tS = (8 + idx * 9).toFixed(1);
+      const tE = Math.min(100, 28 + idx * 9).toFixed(1);
       cssParts.push(
-        `@keyframes pm${idx}{0%,${tS}%{opacity:.15;transform:scale(.4)}${tE}%,86%{opacity:1;transform:scale(1)}91%,100%{opacity:.15;transform:scale(.4)}}` +
-          `.pm${idx}{transform-box:fill-box;transform-origin:center;animation:pm${idx} 11.5s cubic-bezier(.22,1,.36,1) infinite;}`
+        `@keyframes pm${idx}{0%,${tS}%{opacity:.12;transform:scale(.4)}${tE}%,100%{opacity:1;transform:scale(1)}}` +
+          `.pm${idx}{transform-box:fill-box;transform-origin:center;animation:pm${idx} 2.0s cubic-bezier(.22,1,.36,1) 1 forwards;}`
       );
       const lvl = 1 + Math.floor(rand() * 4);
       matrixSvg += `<rect class="pm${idx}" x="${W - 102 + c * 17}" y="${28 + r * 17}" width="13" height="13" rx="3" fill="${sq[lvl]}"/>`;
@@ -1497,8 +1477,8 @@ async function renderProjectCard(config, project, index, mode) {
   }
 
   cssParts.push(
-    `@keyframes pcIn{0%,4%{opacity:0;transform:translateY(6px)}14%,86%{opacity:1;transform:translateY(0)}91%,100%{opacity:0;transform:translateY(6px)}}` +
-      `.pcin{animation:pcIn 11.5s ease-out infinite;}`
+    `@keyframes pcIn{0%,10%{opacity:0;transform:translateY(6px)}55%,100%{opacity:1;transform:translateY(0)}}` +
+      `.pcin{animation:pcIn 2.0s ease-out 1 forwards;}`
   );
 
   // Repo icon (square-styled folder/book glyph)
@@ -1565,17 +1545,17 @@ async function renderLinkCard(config, link, index, mode) {
 
   const cssParts = [];
   for (let i = 0; i < 3; i++) {
-    const tS = (3 + index * 2.5 + i * 2).toFixed(1);
-    const tE = (7 + index * 2.5 + i * 2).toFixed(1);
+    const tS = (12 + index * 10 + i * 12).toFixed(1);
+    const tE = Math.min(100, 32 + index * 10 + i * 12).toFixed(1);
     cssParts.push(
-      `@keyframes lk${i}{0%,${tS}%{opacity:.2;transform:scale(.45)}${tE}%,86%{opacity:1;transform:scale(1)}91%,100%{opacity:.2;transform:scale(.45)}}` +
-        `.lk${i}{transform-box:fill-box;transform-origin:center;animation:lk${i} 10.5s ease-out infinite;}`
+      `@keyframes lk${i}{0%,${tS}%{opacity:.15;transform:scale(.45)}${tE}%,100%{opacity:1;transform:scale(1)}}` +
+        `.lk${i}{transform-box:fill-box;transform-origin:center;animation:lk${i} 1.8s ease-out 1 forwards;}`
     );
   }
 
   cssParts.push(
-    `@keyframes lBody{0%,3%{opacity:0;transform:translateX(-6px)}14%,86%{opacity:1;transform:translateX(0)}91%,100%{opacity:0;transform:translateX(-4px)}}` +
-      `.lbody{animation:lBody 10.5s ease-out infinite;}`
+    `@keyframes lBody{0%,10%{opacity:0;transform:translateX(-6px)}55%,100%{opacity:1;transform:translateX(0)}}` +
+      `.lbody{animation:lBody 1.8s ease-out 1 forwards;}`
   );
 
   const iconBadge =
@@ -1629,25 +1609,22 @@ async function renderFooterCard(config, mode) {
   const cssParts = [];
   for (let i = 0; i < barCount; i++) {
     const frac = i / (barCount - 1);
-    const tS = (4 + frac * 28).toFixed(1);
-    const tE = (7 + frac * 28).toFixed(1);
-    const cS = (87 + frac * 4).toFixed(1);
-    const cE = (90 + frac * 4).toFixed(1);
+    const tS = (6 + frac * 68).toFixed(1);
+    const tE = Math.min(82, 14 + frac * 68).toFixed(1);
     const activeFill = sq[1 + Math.min(3, Math.floor(frac * 4))];
     cssParts.push(
       `@keyframes fb${i}{` +
         `0%,${tS}%{fill:${sq[0]};transform:scale(.85)}` +
-        `${tE}%,${cS}%{fill:${activeFill};transform:scale(1)}` +
-        `${cE}%,100%{fill:${sq[0]};transform:scale(.85)}` +
+        `${tE}%,100%{fill:${activeFill};transform:scale(1)}` +
         `}` +
-        `.fb${i}{fill:${activeFill};transform-box:fill-box;transform-origin:center;animation:fb${i} 12s ease-out infinite;}`
+        `.fb${i}{fill:${activeFill};transform-box:fill-box;transform-origin:center;animation:fb${i} 2.8s ease-out 1 forwards;}`
     );
   }
 
-  // "Todo actualizado" pops in right as the progress bar finishes (35%) and stays visible until 88%
+  // "Todo actualizado" pops in right as the progress bar finishes and stays permanently
   cssParts.push(
-    `@keyframes fDone{0%,33%{opacity:0;transform:translateX(-6px)}38%,88%{opacity:1;transform:translateX(0)}93%,100%{opacity:0;transform:translateX(-4px)}}` +
-      `.fdone{animation:fDone 12s ease-out infinite;}`
+    `@keyframes fDone{0%,78%{opacity:0;transform:translateX(-6px)}96%,100%{opacity:1;transform:translateX(0)}}` +
+      `.fdone{animation:fDone 2.8s ease-out 1 forwards;}`
   );
 
   let barSvg = '';
