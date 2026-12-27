@@ -7,12 +7,12 @@
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-9f6641f-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/stats-ecfd551-light.svg"><img alt="Estadísticas de GitHub de XiomaraTT" src="profile/cards/stats-ecfd551-light.svg" width="49%"></picture>&nbsp;
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-d655f3f-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/languages-180ce4d-light.svg"><img alt="Lenguajes más usados por XiomaraTT" src="profile/cards/languages-180ce4d-light.svg" width="49%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-9e1dd3b-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/stats-4c2e8db-light.svg"><img alt="Estadísticas de GitHub de XiomaraTT" src="profile/cards/stats-4c2e8db-light.svg" width="49%"></picture>&nbsp;
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-ca0c63c-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/languages-9396c23-light.svg"><img alt="Lenguajes más usados por XiomaraTT" src="profile/cards/languages-9396c23-light.svg" width="49%"></picture>
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-c0fb3df-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/streak-56739e3-light.svg"><img alt="Calendario anual de contribuciones y racha más larga de XiomaraTT" src="profile/cards/streak-56739e3-light.svg" width="100%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-6a7e71b-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/streak-6cb4e9b-light.svg"><img alt="Calendario anual de contribuciones y racha más larga de XiomaraTT" src="profile/cards/streak-6cb4e9b-light.svg" width="100%"></picture>
 </p>
 
 <p align="center">
