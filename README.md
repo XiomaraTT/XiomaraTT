@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-56a2781-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/languages-3244add-light.svg"><img alt="Lenguajes principales de XiomaraTT" src="profile/cards/languages-3244add-light.svg" width="49%"></picture>&nbsp;
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-6fddcff-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/languages-04578ea-light.svg"><img alt="Lenguajes principales de XiomaraTT" src="profile/cards/languages-04578ea-light.svg" width="49%"></picture>&nbsp;
   <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/focus-ad4854d-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/focus-160ed3b-light.svg"><img alt="Enfoque técnico de Xiomara Victoria Torres Tupia" src="profile/cards/focus-160ed3b-light.svg" width="49%"></picture>
 </p>
 
