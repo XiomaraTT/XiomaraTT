@@ -30,14 +30,13 @@
 </p>
 
 <p align="center">
-  <a href="https://www.linkedin.com/in/xiomara-victoria-torres-tupia"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/contact-1-cb7ecf7-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/contact-1-2bd7d50-light.svg"><img alt="LinkedIn (xiomara-victoria-torres-tupia)" src="profile/cards/contact-1-2bd7d50-light.svg" width="32%"></picture></a>&nbsp;
-  <a href="https://github.com/XiomaraTT"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/contact-2-b91a0a4-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/contact-2-854739e-light.svg"><img alt="GitHub (@XiomaraTT)" src="profile/cards/contact-2-854739e-light.svg" width="32%"></picture></a>&nbsp;
-  <a href="mailto:xiomara.vtt@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/contact-3-997fb8e-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/contact-3-5570716-light.svg"><img alt="Email (xiomara.vtt@gmail.com)" src="profile/cards/contact-3-5570716-light.svg" width="32%"></picture></a>
+  <a href="https://www.linkedin.com/in/xiomara-victoria-torres-tupia"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/contact-1-51d2835-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/contact-1-98b66df-light.svg"><img alt="LinkedIn (xiomara-victoria-torres-tupia)" src="profile/cards/contact-1-98b66df-light.svg" width="49%"></picture></a>&nbsp;
+  <a href="mailto:xiomara.vtt@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/contact-2-b1dd5bc-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/contact-2-293c168-light.svg"><img alt="Email (xiomara.vtt@gmail.com)" src="profile/cards/contact-2-293c168-light.svg" width="49%"></picture></a>
 </p>
 
 <p align="center">
-  <a href="https://www.instagram.com/kio_saurus/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/social-1-91eefaa-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/social-1-c655e9e-light.svg"><img alt="Instagram (@kio_saurus)" src="profile/cards/social-1-c655e9e-light.svg" width="49%"></picture></a>&nbsp;
-  <a href="https://www.instagram.com/kokono.world/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/social-2-aa31a76-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/social-2-e49cc64-light.svg"><img alt="Comunidad (@kokono.world)" src="profile/cards/social-2-e49cc64-light.svg" width="49%"></picture></a>
+  <a href="https://www.instagram.com/kio_saurus/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/social-1-98a1855-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/social-1-19f0b00-light.svg"><img alt="Instagram (@kio_saurus)" src="profile/cards/social-1-19f0b00-light.svg" width="49%"></picture></a>&nbsp;
+  <a href="https://www.instagram.com/kokono.world/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/social-2-2187f4f-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/social-2-097b1fd-light.svg"><img alt="Comunidad (@kokono.world)" src="profile/cards/social-2-097b1fd-light.svg" width="49%"></picture></a>
 </p>
 
 <p align="center">

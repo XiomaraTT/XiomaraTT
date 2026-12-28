@@ -103,18 +103,14 @@
     {
       "label": "LinkedIn",
       "handle": "xiomara-victoria-torres-tupia",
+      "tag": "Connect",
       "url": "https://www.linkedin.com/in/xiomara-victoria-torres-tupia",
       "icon": "linkedin"
     },
     {
-      "label": "GitHub",
-      "handle": "@XiomaraTT",
-      "url": "https://github.com/XiomaraTT",
-      "icon": "github"
-    },
-    {
       "label": "Email",
       "handle": "xiomara.vtt@gmail.com",
+      "tag": "Direct",
       "url": "mailto:xiomara.vtt@gmail.com",
       "icon": "mail"
     }

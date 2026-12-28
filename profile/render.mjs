@@ -1029,9 +1029,10 @@ function buildReadme(config, filesMap) {
     projectRows.push(`<p align="center">\n  ${pair.join('&nbsp;\n  ')}\n</p>`);
   }
 
+  const primaryWidth = primaryLinks.length <= 2 ? '49%' : '32%';
   const primaryLinkRow = primaryLinks
     .map((l, idx) =>
-      linkedPictureTag(l.url, `contact-${idx + 1}`, `${l.label} (${l.handle})`, '32%', filesMap)
+      linkedPictureTag(l.url, `contact-${idx + 1}`, `${l.label} (${l.handle})`, primaryWidth, filesMap)
     )
     .join('&nbsp;\n  ');
 
@@ -1141,11 +1142,13 @@ async function main() {
       jobs.push(['projects-more', mode, () => renderProjectsMoreCard(config, mode)]);
     }
 
+    const primaryCardW = primaryLinks.length <= 2 ? 630 : 416;
+    const primaryCardH = primaryLinks.length <= 2 ? 74 : 82;
     primaryLinks.forEach((link, idx) => {
       jobs.push([
         `contact-${idx + 1}`,
         mode,
-        () => renderLinkCard(config, link, { width: 416, height: 82, index: idx, mode }),
+        () => renderLinkCard(config, link, { width: primaryCardW, height: primaryCardH, index: idx, mode }),
       ]);
     });
 
