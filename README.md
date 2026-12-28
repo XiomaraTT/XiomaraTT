@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-3e17425-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/languages-7d89be0-light.svg"><img alt="Lenguajes principales de XiomaraTT" src="profile/cards/languages-7d89be0-light.svg" width="100%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-576e281-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/languages-b8f123f-light.svg"><img alt="Lenguajes principales de XiomaraTT" src="profile/cards/languages-b8f123f-light.svg" width="100%"></picture>
 </p>
 
 <p align="center">
