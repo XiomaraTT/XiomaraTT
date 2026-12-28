@@ -13,8 +13,31 @@
   "sections": {
     "stats": false,
     "streak": false,
-    "languages": true
+    "languages": true,
+    "focus": true
   },
+  "technicalFocus": [
+    {
+      "area": "Full-Stack Development",
+      "tools": "TypeScript · React · Next.js · Node.js",
+      "level": 90
+    },
+    {
+      "area": "Machine Learning & Data",
+      "tools": "Python · Jupyter · Data Analytics · AI",
+      "level": 85
+    },
+    {
+      "area": "Backend & Architecture",
+      "tools": "Java · Spring Boot · PostgreSQL · MVC",
+      "level": 80
+    },
+    {
+      "area": "Cloud, Tools & UI",
+      "tools": "Docker · Git · Vercel · Figma",
+      "level": 75
+    }
+  ],
   "avatar": {
     "path": "profile/avatar.png",
     "fit": "contain",

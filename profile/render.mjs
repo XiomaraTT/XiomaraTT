@@ -572,73 +572,177 @@ async function renderStackCard(config, mode) {
 }
 
 // ============================================================================
-// CARD 3: CORE LANGUAGES BAR (1280 x 134, Linear-style segmented bar)
+// CARD 3A: CORE LANGUAGES DONUT CHART (Half width 630 x 304)
 // ============================================================================
 async function renderLanguagesCard(config, data, mode) {
-  const W = 1280;
-  const H = 134;
+  const W = 630;
+  const H = 304;
   const theme = config.theme[mode];
   const palette = LANG_BAR_PALETTES[mode];
   const alloc = allocatePercentages(data.languages);
 
-  const barX = 36;
-  const barY = 58;
-  const barW = W - 72;
-  const barH = 12;
-  const gap = 3;
+  const cx = 142;
+  const cy = 180;
+  const r = 74;
+  const strokeW = 22;
+  const C = 2 * Math.PI * r; // ~464.96
 
   const cssParts = [
-    `@keyframes barGrow{0%{transform:scaleX(0);opacity:.4}100%{transform:scaleX(1);opacity:1}}`,
-    `.lbar{transform-box:fill-box;transform-origin:left center;animation:barGrow 1.1s cubic-bezier(.22,1,.36,1) 1 forwards;}`,
-    `@keyframes legIn{0%{opacity:0;transform:translateY(4px)}100%{opacity:1;transform:translateY(0)}}`,
-    `.lleg{animation:legIn 0.7s ease-out 0.35s 1 both;}`,
+    `@keyframes arcIn{0%{opacity:0;transform:scale(.94)}100%{opacity:1;transform:scale(1)}}`,
+    `@keyframes legIn{0%{opacity:0;transform:translateX(6px)}100%{opacity:1;transform:translateX(0)}}`,
+    `.donut-ring{transform-box:fill-box;transform-origin:center;animation:arcIn 0.9s cubic-bezier(.22,1,.36,1) 1 both;}`,
   ];
 
-  // Segmented horizontal bar
-  const usableW = barW - Math.max(0, alloc.length - 1) * gap;
-  let cx = barX;
-  let segsSvg = '';
+  // Build crisp segmented donut arcs starting cleanly at 12 o'clock (-90deg)
+  let offset = 0;
+  let arcsSvg = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${theme.surfaceAlt}" stroke-width="${strokeW}"/>`;
   alloc.forEach((lang, idx) => {
-    const sw = idx === alloc.length - 1 ? Math.max(6, barX + barW - cx) : Math.max(6, Math.round((lang.pct / 100) * usableW));
+    const rawLen = (lang.pct / 100) * C;
+    const gap = alloc.length > 1 ? Math.min(3.2, rawLen * 0.35) : 0;
+    const segLen = Math.max(1.5, rawLen - gap);
+    const dashArray = `${segLen.toFixed(2)} ${(C - segLen).toFixed(2)}`;
+    const dashOffset = (-offset).toFixed(2);
     const color = palette[idx % palette.length];
-    segsSvg += `<rect x="${cx}" y="${barY}" width="${sw}" height="${barH}" rx="4" fill="${color}"/>`;
-    cx += sw + gap;
+    const delay = (0.08 + idx * 0.08).toFixed(2);
+    cssParts.push(
+      `@keyframes seg${idx}{0%{stroke-dasharray:0 ${C.toFixed(2)};opacity:.4}100%{stroke-dasharray:${dashArray};opacity:1}}` +
+        `.seg${idx}{animation:seg${idx} 0.95s cubic-bezier(.22,1,.36,1) ${delay}s 1 both;}`
+    );
+    arcsSvg += `<circle class="seg${idx}" cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${color}" stroke-width="${strokeW}" stroke-dasharray="${dashArray}" stroke-dashoffset="${dashOffset}" transform="rotate(-90 ${cx} ${cy})"/>`;
+    offset += rawLen;
   });
 
-  // Clean horizontal legend below bar
-  let lx = barX;
-  const ly = 102;
+  // Center focus stat (top language percentage + name)
+  const topLang = alloc[0] || { name: 'Code', pct: 100 };
+  const centerSvg =
+    `<g class="donut-ring">` +
+    `<text x="${cx}" y="${cy + 2}" text-anchor="middle" font-size="28" font-weight="700" letter-spacing="-0.8" fill="${theme.text}">${topLang.pct}%</text>` +
+    `<text class="mono" x="${cx}" y="${cy + 22}" text-anchor="middle" font-size="11" font-weight="400" fill="${theme.muted}">${esc(topLang.name)}</text>` +
+    `</g>`;
+
+  // Clean vertical legend on the right
+  const legX = 264;
+  const legRight = W - 28;
+  const rowCount = alloc.length;
+  const rowStep = rowCount <= 5 ? 36 : 31;
+  const legStartY = Math.round(cy - ((rowCount - 1) * rowStep) / 2 + 4);
   let legendSvg = '';
+
   alloc.forEach((lang, idx) => {
+    const y = legStartY + idx * rowStep;
     const color = palette[idx % palette.length];
-    const nameText = lang.name;
-    const pctText = `${lang.pct}%`;
-    const nameW = Math.round(nameText.length * 6.9);
+    const delay = (0.14 + idx * 0.06).toFixed(2);
+    cssParts.push(`.ll${idx}{animation:legIn 0.55s ease-out ${delay}s 1 both;}`);
+
     legendSvg +=
-      `<rect x="${lx}" y="${ly - 9}" width="9" height="9" rx="2.5" fill="${color}"/>` +
-      `<text x="${lx + 16}" y="${ly}" font-size="13" font-weight="600" fill="${theme.text}">${esc(nameText)}</text>` +
-      `<text class="mono" x="${lx + 16 + nameW + 10}" y="${ly}" font-size="12" font-weight="400" fill="${theme.muted}">${pctText}</text>`;
-    lx += nameW + Math.round(pctText.length * 7.5) + 58;
+      `<g class="ll${idx}">` +
+      `<rect x="${legX}" y="${y - 9.5}" width="10" height="10" rx="3" fill="${color}"/>` +
+      `<text x="${legX + 18}" y="${y}" font-size="13.5" font-weight="600" fill="${theme.text}">${esc(lang.name)}</text>` +
+      `<text class="mono" x="${legRight}" y="${y}" text-anchor="end" font-size="12.5" font-weight="400" fill="${theme.muted}">${lang.pct}%</text>` +
+      (idx < rowCount - 1
+        ? `<line x1="${legX}" y1="${y + Math.round(rowStep * 0.48)}" x2="${legRight}" y2="${y + Math.round(rowStep * 0.48)}" stroke="${theme.border}" stroke-width="1" opacity="0.55"/>`
+        : '') +
+      `</g>`;
   });
 
   const rightLabel = data.isSample ? 'Datos de muestra' : 'Repositorios públicos';
   const headerSvg =
-    `<rect x="36" y="25" width="8" height="8" rx="2" fill="${theme.accent}"/>` +
-    `<text x="54" y="34" font-size="15" font-weight="700" fill="${theme.text}">Lenguajes Principales</text>` +
-    `<text class="mono" x="${W - 36}" y="33" text-anchor="end" font-size="12" font-weight="400" fill="${theme.muted}">${esc(rightLabel)}</text>`;
+    `<rect x="28" y="25" width="8" height="8" rx="2" fill="${theme.accent}"/>` +
+    `<text x="44" y="34" font-size="15" font-weight="700" fill="${theme.text}">Lenguajes Principales</text>` +
+    `<text class="mono" x="${W - 28}" y="33" text-anchor="end" font-size="11.5" font-weight="400" fill="${theme.muted}">${esc(rightLabel)}</text>` +
+    `<line x1="28" y1="52" x2="${W - 28}" y2="52" stroke="${theme.border}" stroke-width="1"/>`;
 
-  const body =
-    cardFrame(W, H, theme) +
-    headerSvg +
-    `<rect x="${barX}" y="${barY}" width="${barW}" height="${barH}" rx="4" fill="${theme.surface}"/>` +
-    `<g class="lbar">${segsSvg}</g>` +
-    `<g class="lleg">${legendSvg}</g>`;
+  const body = cardFrame(W, H, theme) + headerSvg + arcsSvg + centerSvg + legendSvg;
 
   return wrapSvg({
     width: W,
     height: H,
-    title: 'Lenguajes principales',
+    title: 'Lenguajes Principales',
     desc: alloc.map((l) => `${l.name} ${l.pct}%`).join(', '),
+    css: cssParts.join(''),
+    body,
+  });
+}
+
+// ============================================================================
+// CARD 3B: TECHNICAL FOCUS CARD (Half width 630 x 304)
+// ============================================================================
+async function renderFocusCard(config, mode) {
+  const W = 630;
+  const H = 304;
+  const theme = config.theme[mode];
+  const areas = (config.technicalFocus || []).slice(0, 4);
+
+  const cssParts = [
+    `@keyframes rowIn{0%{opacity:0;transform:translateY(5px)}100%{opacity:1;transform:translateY(0)}}`,
+    `@keyframes barFill{0%{transform:scaleX(0);opacity:.4}100%{transform:scaleX(1);opacity:1}}`,
+  ];
+
+  const startY = 82;
+  const rowStep = 55;
+  const x0 = 28;
+  const rightX = W - 28;
+  const barW = rightX - x0; // 574px
+  const segCount = 24;
+  const segGap = 4;
+  const segW = (barW - segGap * (segCount - 1)) / segCount;
+
+  let rowsSvg = '';
+  areas.forEach((item, idx) => {
+    const y = startY + idx * rowStep;
+    const delay = (0.08 + idx * 0.09).toFixed(2);
+    const barDelay = (0.16 + idx * 0.09).toFixed(2);
+    cssParts.push(
+      `.fr${idx}{animation:rowIn 0.55s ease-out ${delay}s 1 both;}` +
+        `.fb${idx}{transform-box:fill-box;transform-origin:left center;animation:barFill 0.85s cubic-bezier(.22,1,.36,1) ${barDelay}s 1 both;}`
+    );
+
+    const pct = Math.max(10, Math.min(100, Number(item.level) || 80));
+    const filledSegs = Math.round((pct / 100) * segCount);
+    const barY = y + 14;
+
+    let trackSvg = '';
+    let fillSvg = '';
+    for (let s = 0; s < segCount; s++) {
+      const sx = (x0 + s * (segW + segGap)).toFixed(1);
+      const sw = segW.toFixed(1);
+      trackSvg += `<rect x="${sx}" y="${barY}" width="${sw}" height="8" rx="2" fill="${theme.surfaceAlt}"/>`;
+      if (s < filledSegs) {
+        // Subtle restrained depth gradient across blocks: deep teal to accent
+        const fill =
+          mode === 'dark'
+            ? s < filledSegs * 0.45
+              ? theme.accentDeep || '#10676C'
+              : theme.accent
+            : s < filledSegs * 0.5
+              ? '#2B8A90'
+              : theme.accent;
+        fillSvg += `<rect x="${sx}" y="${barY}" width="${sw}" height="8" rx="2" fill="${fill}"/>`;
+      }
+    }
+
+    rowsSvg +=
+      `<g class="fr${idx}">` +
+      `<text x="${x0}" y="${y}" font-size="13.5" font-weight="600" fill="${theme.text}">${esc(item.area)}</text>` +
+      `<text class="mono" x="${rightX}" y="${y}" text-anchor="end" font-size="11" font-weight="400" fill="${theme.muted}">${esc(item.tools)}</text>` +
+      trackSvg +
+      `<g class="fb${idx}">${fillSvg}</g>` +
+      `</g>`;
+  });
+
+  const headerSvg =
+    `<rect x="28" y="25" width="8" height="8" rx="2" fill="${theme.accent}"/>` +
+    `<text x="44" y="34" font-size="15" font-weight="700" fill="${theme.text}">Enfoque Técnico</text>` +
+    `<text class="mono" x="${W - 28}" y="33" text-anchor="end" font-size="11.5" font-weight="400" fill="${theme.muted}">Core Engineering</text>` +
+    `<line x1="28" y1="52" x2="${W - 28}" y2="52" stroke="${theme.border}" stroke-width="1"/>`;
+
+  const body = cardFrame(W, H, theme) + headerSvg + rowsSvg;
+
+  return wrapSvg({
+    width: W,
+    height: H,
+    title: 'Enfoque Técnico',
+    desc: areas.map((a) => `${a.area}: ${a.tools}`).join(' | '),
     css: cssParts.join(''),
     body,
   });
@@ -907,6 +1011,7 @@ function buildReadme(config, filesMap) {
   const primaryLinks = (config.primaryLinks || []).slice(0, 3);
   const socialLinks = (config.socialLinks || []).slice(0, 2);
   const showLanguages = config.sections?.languages !== false;
+  const showFocus = config.sections?.focus !== false && Array.isArray(config.technicalFocus) && config.technicalFocus.length > 0;
   const hasProjectsMore = Boolean(config.projectsMore && config.projectsMore.url);
 
   const projectRows = [];
@@ -945,14 +1050,22 @@ function buildReadme(config, filesMap) {
     `  ${pictureTag('stack', `Tech Stack de ${config.fullName || config.headerName}`, '100%', filesMap)}`,
     `</p>`,
     ``,
-    ...(showLanguages
+    ...(showLanguages && showFocus
       ? [
           `<p align="center">`,
-          `  ${pictureTag('languages', `Lenguajes principales de ${config.username}`, '100%', filesMap)}`,
+          `  ${pictureTag('languages', `Lenguajes principales de ${config.username}`, '49%', filesMap)}&nbsp;`,
+          `  ${pictureTag('focus', `Enfoque técnico de ${config.fullName || config.headerName}`, '49%', filesMap)}`,
           `</p>`,
           ``,
         ]
-      : []),
+      : showLanguages
+        ? [
+            `<p align="center">`,
+            `  ${pictureTag('languages', `Lenguajes principales de ${config.username}`, '100%', filesMap)}`,
+            `</p>`,
+            ``,
+          ]
+        : []),
     `<p align="center">`,
     `  ${pictureTag('projects-header', `Proyectos destacados de ${config.fullName || config.headerName}`, '100%', filesMap)}`,
     `</p>`,
@@ -1003,6 +1116,7 @@ async function main() {
   await mkdir(CARDS_DIR, { recursive: true });
 
   const showLanguages = config.sections?.languages !== false;
+  const showFocus = config.sections?.focus !== false && Array.isArray(config.technicalFocus) && config.technicalFocus.length > 0;
   const projects = (config.projects || []).slice(0, 4);
   const primaryLinks = (config.primaryLinks || []).slice(0, 3);
   const socialLinks = (config.socialLinks || []).slice(0, 2);
@@ -1013,6 +1127,9 @@ async function main() {
     jobs.push(['stack', mode, () => renderStackCard(config, mode)]);
     if (showLanguages) {
       jobs.push(['languages', mode, () => renderLanguagesCard(config, ghData, mode)]);
+    }
+    if (showFocus) {
+      jobs.push(['focus', mode, () => renderFocusCard(config, mode)]);
     }
     jobs.push(['projects-header', mode, () => renderProjectsHeaderCard(config, mode)]);
 
