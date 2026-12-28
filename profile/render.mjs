@@ -14,16 +14,18 @@ const DATA_PATH = resolve(ROOT, 'profile/data/github.json');
 const CARDS_DIR = resolve(ROOT, 'profile/cards');
 const README_PATH = resolve(ROOT, 'README.md');
 
-const FONT_REGULAR_PATH = resolve(
+const INTER_400_PATH = resolve(ROOT, 'node_modules/@fontsource/inter/files/inter-latin-400-normal.woff2');
+const INTER_600_PATH = resolve(ROOT, 'node_modules/@fontsource/inter/files/inter-latin-600-normal.woff2');
+const INTER_700_PATH = resolve(ROOT, 'node_modules/@fontsource/inter/files/inter-latin-700-normal.woff2');
+const MONO_400_PATH = resolve(
   ROOT,
   'node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2'
 );
-const FONT_BOLD_PATH = resolve(
+const MONO_700_PATH = resolve(
   ROOT,
   'node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-700-normal.woff2'
 );
 
-// Build lookup map from simple-icons slug -> icon object
 const SIMPLE_ICONS_BY_SLUG = new Map();
 for (const icon of Object.values(simpleIcons)) {
   if (icon && typeof icon === 'object' && icon.slug && icon.path) {
@@ -31,84 +33,37 @@ for (const icon of Object.values(simpleIcons)) {
   }
 }
 
-// Minimalist 24x24 stroke/line icon fallbacks when simple-icons does not have a logo
 const FALLBACK_LINE_ICONS = {
   linkedin:
-    '<rect x="3.5" y="3.5" width="17" height="17" rx="3" fill="none" stroke="currentColor" stroke-width="1.9"/>' +
-    '<line x1="8" y1="10.5" x2="8" y2="16.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>' +
+    '<rect x="3.5" y="3.5" width="17" height="17" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/>' +
+    '<line x1="8" y1="10.5" x2="8" y2="16.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>' +
     '<circle cx="8" cy="7.5" r="1.1" fill="currentColor"/>' +
-    '<path d="M12 16.5v-3.5a2.2 2.2 0 0 1 4.4 0v3.5M12 10.5v6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>',
+    '<path d="M12 16.5v-3.5a2.2 2.2 0 0 1 4.4 0v3.5M12 10.5v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
   mail:
-    '<rect x="2.5" y="4.5" width="19" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.9"/>' +
-    '<path d="M3.5 6.5L12 13l8.5-6.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>',
+    '<rect x="2.5" y="4.5" width="19" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/>' +
+    '<path d="M3.5 6.5L12 13l8.5-6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
   default:
-    '<rect x="3" y="4" width="18" height="16" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.9"/>' +
-    '<path d="M8.5 10l-2.5 2 2.5 2M15.5 10l2.5 2-2.5 2M13 8.5l-2 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+    '<rect x="3" y="4" width="18" height="16" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/>' +
+    '<path d="M8.5 10l-2.5 2 2.5 2M15.5 10l2.5 2-2.5 2M13 8.5l-2 7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>',
 };
 
-// 5x7 Pixel Font (A-Z, 0-9, -, _, ., space)
-const PIXEL_FONT_5X7 = {
-  A: ['01110', '10001', '10001', '11111', '10001', '10001', '10001'],
-  B: ['11110', '10001', '10001', '11110', '10001', '10001', '11110'],
-  C: ['01111', '10000', '10000', '10000', '10000', '10000', '01111'],
-  D: ['11110', '10001', '10001', '10001', '10001', '10001', '11110'],
-  E: ['11111', '10000', '10000', '11110', '10000', '10000', '11111'],
-  F: ['11111', '10000', '10000', '11110', '10000', '10000', '10000'],
-  G: ['01111', '10000', '10000', '10111', '10001', '10001', '01110'],
-  H: ['10001', '10001', '10001', '11111', '10001', '10001', '10001'],
-  I: ['11111', '00100', '00100', '00100', '00100', '00100', '11111'],
-  J: ['00111', '00010', '00010', '00010', '10010', '10010', '01100'],
-  K: ['10001', '10010', '10100', '11000', '10100', '10010', '10001'],
-  L: ['10000', '10000', '10000', '10000', '10000', '10000', '11111'],
-  M: ['10001', '11011', '10101', '10101', '10001', '10001', '10001'],
-  N: ['10001', '11001', '10101', '10011', '10001', '10001', '10001'],
-  O: ['01110', '10001', '10001', '10001', '10001', '10001', '01110'],
-  P: ['11110', '10001', '10001', '11110', '10000', '10000', '10000'],
-  Q: ['01110', '10001', '10001', '10001', '10101', '10010', '01101'],
-  R: ['11110', '10001', '10001', '11110', '10100', '10010', '10001'],
-  S: ['01111', '10000', '10000', '01110', '00001', '00001', '11110'],
-  T: ['11111', '00100', '00100', '00100', '00100', '00100', '00100'],
-  U: ['10001', '10001', '10001', '10001', '10001', '10001', '01110'],
-  V: ['10001', '10001', '10001', '10001', '10001', '01010', '00100'],
-  W: ['10001', '10001', '10001', '10101', '10101', '11011', '10001'],
-  X: ['10001', '10001', '01010', '00100', '01010', '10001', '10001'],
-  Y: ['10001', '10001', '01010', '00100', '00100', '00100', '00100'],
-  Z: ['11111', '00001', '00010', '00100', '01000', '10000', '11111'],
-  '0': ['01110', '10011', '10101', '10101', '11001', '10001', '01110'],
-  '1': ['00100', '01100', '00100', '00100', '00100', '00100', '01110'],
-  '2': ['01110', '10001', '00001', '00110', '01000', '10000', '11111'],
-  '3': ['11110', '00001', '00001', '01110', '00001', '00001', '11110'],
-  '4': ['00010', '00110', '01010', '10010', '11111', '00010', '00010'],
-  '5': ['11111', '10000', '11110', '00001', '00001', '10001', '01110'],
-  '6': ['01110', '10000', '11110', '10001', '10001', '10001', '01110'],
-  '7': ['11111', '00001', '00010', '00100', '01000', '01000', '01000'],
-  '8': ['01110', '10001', '10001', '01110', '10001', '10001', '01110'],
-  '9': ['01110', '10001', '10001', '01111', '00001', '00010', '01100'],
-  '-': ['00000', '00000', '00000', '11111', '00000', '00000', '00000'],
-  '_': ['00000', '00000', '00000', '00000', '00000', '00000', '11111'],
-  '.': ['00000', '00000', '00000', '00000', '00000', '01100', '01100'],
-  ' ': ['00000', '00000', '00000', '00000', '00000', '00000', '00000'],
-};
-
-const LANG_PALETTES = {
-  light: ['#084145', '#10676C', '#249FA6', '#56C4CA', '#2563EB', '#9AD8DC'],
-  dark: ['#34D1D9', '#1CA1A8', '#10676C', '#5EEAD4', '#38BDF8', '#99F6E4'],
+// Restrained, editorial language bar colors anchored on #10676C + clean neutrals
+const LANG_BAR_PALETTES = {
+  light: ['#10676C', '#2B8A90', '#4F6D7A', '#64748B', '#94A3B8', '#CBD5E1'],
+  dark: ['#1B8A90', '#10676C', '#4A7C82', '#6E8898', '#52606D', '#3B4552'],
 };
 
 const PROJECT_LANG_COLORS = {
-  JavaScript: { light: '#C79200', dark: '#F1E05A' },
   TypeScript: { light: '#2563EB', dark: '#60A5FA' },
-  Go: { light: '#0284C7', dark: '#38BDF8' },
-  Python: { light: '#2E7D32', dark: '#4ADE80' },
-  Rust: { light: '#C2410C', dark: '#FB923C' },
+  JavaScript: { light: '#B45309', dark: '#FBBF24' },
+  Python: { light: '#15803D', dark: '#4ADE80' },
   Java: { light: '#B45309', dark: '#F59E0B' },
   'Jupyter Notebook': { light: '#C2410C', dark: '#FB923C' },
-  Dart: { light: '#0369A1', dark: '#38BDF8' },
-  CSS: { light: '#7C3AED', dark: '#A78BFA' },
+  Dart: { light: '#0284C7', dark: '#38BDF8' },
+  Go: { light: '#0284C7', dark: '#38BDF8' },
   HTML: { light: '#DC2626', dark: '#F87171' },
+  CSS: { light: '#7C3AED', dark: '#A78BFA' },
 };
-
-const MONTHS_ES = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
 
 function esc(str) {
   return String(str)
@@ -117,20 +72,6 @@ function esc(str) {
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#39;');
-}
-
-function seededRandom(seed) {
-  let h = 2166136261 >>> 0;
-  for (let i = 0; i < seed.length; i++) {
-    h ^= seed.charCodeAt(i);
-    h = Math.imul(h, 16777619);
-  }
-  return () => {
-    h += 0x6d2b79f5;
-    let t = Math.imul(h ^ (h >>> 15), 1 | h);
-    t ^= t + Math.imul(t ^ (t >>> 7), 61 | t);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
 }
 
 function shortHash(text) {
@@ -169,28 +110,6 @@ function wrapText(text, maxChars, maxLines = 2) {
   return lines;
 }
 
-function formatDateEs(isoDate) {
-  if (!isoDate) return '-';
-  const [y, m, d] = isoDate.split('-').map(Number);
-  if (!y || !m || !d) return isoDate;
-  return `${String(d).padStart(2, '0')} ${MONTHS_ES[m - 1]}`;
-}
-
-function formatDateRangeEs(start, end) {
-  if (!start || !end) return 'Sin racha';
-  if (start === end) return formatDateEs(start);
-  const [sy] = start.split('-');
-  const [ey] = end.split('-');
-  if (sy !== ey) {
-    return `${formatDateEs(start)} ${sy} - ${formatDateEs(end)} ${ey}`;
-  }
-  return `${formatDateEs(start)} - ${formatDateEs(end)}`;
-}
-
-function formatNumber(n) {
-  return new Intl.NumberFormat('es-ES').format(Math.round(n));
-}
-
 function renderIconSvg(slug, x, y, size, color) {
   const key = String(slug || '').toLowerCase();
   const si = SIMPLE_ICONS_BY_SLUG.get(key);
@@ -202,11 +121,9 @@ function renderIconSvg(slug, x, y, size, color) {
   return `<g transform="translate(${x}, ${y}) scale(${scale})" style="color:${color}">${fallback}</g>`;
 }
 
-// Extract unique characters present in SVG <text>/<tspan> nodes for tight font subsetting
 function extractUsedChars(svgBody) {
   const chars = new Set([' ']);
   const textRegex = /<(?:text|tspan)\b[^>]*>([\s\S]*?)<\/(?:text|tspan)>/g;
-  // Strip nested tags inside text blocks and unescape entities
   let match;
   while ((match = textRegex.exec(svgBody)) !== null) {
     const raw = match[1]
@@ -223,26 +140,39 @@ function extractUsedChars(svgBody) {
   return [...chars].sort().join('');
 }
 
-let fontRegularBuf;
-let fontBoldBuf;
+let fonts = {};
 
-async function buildFontFaceCss(chars, includeBold = true) {
-  const subsetReg = await subsetFont(fontRegularBuf, chars, { targetFormat: 'woff2' });
-  let css =
-    `@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;src:url('data:font/woff2;base64,${subsetReg.toString('base64')}') format('woff2');}`;
-  if (includeBold) {
-    const subsetBold = await subsetFont(fontBoldBuf, chars, { targetFormat: 'woff2' });
+async function buildFontFaceCss(chars, { useInter = true, useMono = true } = {}) {
+  let css = '';
+  if (useInter) {
+    const [i400, i600, i700] = await Promise.all([
+      subsetFont(fonts.inter400, chars, { targetFormat: 'woff2' }),
+      subsetFont(fonts.inter600, chars, { targetFormat: 'woff2' }),
+      subsetFont(fonts.inter700, chars, { targetFormat: 'woff2' }),
+    ]);
     css +=
-      `@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:700;src:url('data:font/woff2;base64,${subsetBold.toString('base64')}') format('woff2');}`;
+      `@font-face{font-family:'Inter';font-style:normal;font-weight:400;src:url('data:font/woff2;base64,${i400.toString('base64')}') format('woff2');}` +
+      `@font-face{font-family:'Inter';font-style:normal;font-weight:600;src:url('data:font/woff2;base64,${i600.toString('base64')}') format('woff2');}` +
+      `@font-face{font-family:'Inter';font-style:normal;font-weight:700;src:url('data:font/woff2;base64,${i700.toString('base64')}') format('woff2');}`;
+  }
+  if (useMono) {
+    const [m400, m700] = await Promise.all([
+      subsetFont(fonts.mono400, chars, { targetFormat: 'woff2' }),
+      subsetFont(fonts.mono700, chars, { targetFormat: 'woff2' }),
+    ]);
+    css +=
+      `@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;src:url('data:font/woff2;base64,${m400.toString('base64')}') format('woff2');}` +
+      `@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:700;src:url('data:font/woff2;base64,${m700.toString('base64')}') format('woff2');}`;
   }
   return css;
 }
 
-async function wrapSvg({ width, height, title, desc, css, body, includeBold = true }) {
+async function wrapSvg({ width, height, title, desc, css, body, useInter = true, useMono = true }) {
   const chars = extractUsedChars(body);
-  const fontCss = await buildFontFaceCss(chars, includeBold);
+  const fontCss = await buildFontFaceCss(chars, { useInter, useMono });
   const baseCss =
-    `text{font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;}` +
+    `text{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;}` +
+    `.mono{font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;}` +
     `@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;}}`;
 
   return (
@@ -255,58 +185,23 @@ async function wrapSvg({ width, height, title, desc, css, body, includeBold = tr
   );
 }
 
-function cardFrame(width, height, theme) {
-  return (
-    `<rect x="0.6" y="0.6" width="${width - 1.2}" height="${height - 1.2}" rx="14" fill="${theme.card}" stroke="${theme.border}" stroke-width="1.2"/>`
-  );
-}
-
-function sampleBadge(x, y, theme) {
-  const w = 136;
-  const h = 24;
-  return (
-    `<g transform="translate(${x - w}, ${y})">` +
-    `<rect x="0" y="0" width="${w}" height="${h}" rx="6" fill="${theme.surface}" stroke="${theme.border}" stroke-width="1"/>` +
-    `<rect x="8" y="8" width="8" height="8" rx="2" fill="${theme.accent}"/>` +
-    `<text x="22" y="16" font-size="11" font-weight="700" fill="${theme.muted}">Datos de muestra</text>` +
-    `</g>`
-  );
+function cardFrame(width, height, theme, radius = 12) {
+  return `<rect x="0.5" y="0.5" width="${width - 1}" height="${height - 1}" rx="${radius}" fill="${theme.card}" stroke="${theme.border}" stroke-width="1"/>`;
 }
 
 // ============================================================================
-// PORTRAIT PROCESSING (40x40 grid of 7 shades, plain background = empty square)
+// AVATAR / PIXEL SILHOUETTE GRID (40x40 rounded squares in restrained tones)
 // ============================================================================
 async function loadPortraitGrid(config) {
   const SIZE = 40;
   const avatarRel = config.avatar?.path || 'profile/avatar.png';
   const avatarPath = resolve(ROOT, avatarRel);
-  const bgThreshold = config.avatar?.bgThreshold ?? 28;
-  const contrastBoost = config.avatar?.contrast ?? 1.18;
+  const bgThreshold = config.avatar?.bgThreshold ?? 36;
+  const fitMode = config.avatar?.fit || 'contain';
 
   if (!existsSync(avatarPath)) {
-    // Graceful geometric fallback if user hasn't placed an avatar yet
-    const grid = [];
-    for (let y = 0; y < SIZE; y++) {
-      const row = [];
-      for (let x = 0; x < SIZE; x++) {
-        const dx = (x - 19.5) / 11;
-        const dy = (y - 16.5) / 13.5;
-        const head = dx * dx + dy * dy;
-        const body = Math.abs(x - 19.5) < 16 && y > 30 && ((x - 19.5) / 16) ** 2 + ((y - 42) / 13) ** 2 < 1;
-        if (head < 1 || body) {
-          const val = Math.max(0.08, Math.min(0.95, 0.72 - Math.abs(dx) * 0.25 - (y > 30 ? 0.35 : 0)));
-          row.push({ isBg: false, lum: val });
-        } else {
-          row.push({ isBg: true, lum: 1 });
-        }
-      }
-      grid.push(row);
-    }
-    return grid;
+    return Array.from({ length: SIZE }, () => Array.from({ length: SIZE }, () => ({ isBg: true, lum: 1 })));
   }
-
-  const fitMode = config.avatar?.fit || 'face';
-  const avatarMode = config.avatar?.mode || 'photo';
 
   let data;
   if (fitMode === 'contain') {
@@ -329,14 +224,12 @@ async function loadPortraitGrid(config) {
       .toBuffer({ resolveWithObject: true });
     data = res.data;
   } else {
-    // Crop closely onto the face
     const img = sharp(avatarPath);
     const meta = await img.metadata();
     const minDim = Math.min(meta.width || 512, meta.height || 512);
     const cropSize = Math.round(minDim * 0.84);
     const left = Math.max(0, Math.round(((meta.width || minDim) - cropSize) / 2));
     const top = Math.max(0, Math.round(((meta.height || minDim) - cropSize) * 0.22));
-
     const res = await sharp(avatarPath)
       .flatten({ background: { r: 255, g: 255, b: 255 } })
       .extract({ left, top, width: cropSize, height: cropSize })
@@ -347,7 +240,6 @@ async function loadPortraitGrid(config) {
     data = res.data;
   }
 
-  // Estimate plain background RGB from the top corners
   const cornerCoords = [
     [0, 0],
     [1, 0],
@@ -381,7 +273,6 @@ async function loadPortraitGrid(config) {
     return Math.sqrt(dr * dr + dg * dg + db * db);
   }
 
-  // Seed BFS flood-fill from image border pixels matching the plain background
   for (let x = 0; x < SIZE; x++) {
     for (const y of [0, SIZE - 1]) {
       const pos = y * SIZE + x;
@@ -423,207 +314,49 @@ async function loadPortraitGrid(config) {
     }
   }
 
-  // Compute foreground luminance and defringe 1px anti-aliased edge halos against plain light/dark bg
-  const bgLum = (0.299 * bgR + 0.587 * bgG + 0.114 * bgB) / 255;
-  const rawLums = new Float32Array(SIZE * SIZE);
-  for (let i = 0; i < SIZE * SIZE; i++) {
-    const idx = i * 3;
-    rawLums[i] = (0.299 * data[idx] + 0.587 * data[idx + 1] + 0.114 * data[idx + 2]) / 255;
-  }
-
-  const cleanLums = new Float32Array(rawLums);
-  for (let y = 0; y < SIZE; y++) {
-    for (let x = 0; x < SIZE; x++) {
-      const pos = y * SIZE + x;
-      if (isBg[pos]) continue;
-      let touchesBg = false;
-      let innerSum = 0;
-      let innerCount = 0;
-      for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
-        const nx = x + dx;
-        const ny = y + dy;
-        if (nx < 0 || nx >= SIZE || ny < 0 || ny >= SIZE) continue;
-        const npos = ny * SIZE + nx;
-        if (isBg[npos]) {
-          touchesBg = true;
-        } else {
-          innerSum += rawLums[npos];
-          innerCount++;
-        }
-      }
-      // If boundary pixel blends strongly toward background luminance, pull toward interior neighbor
-      if (touchesBg && innerCount > 0) {
-        const innerAvg = innerSum / innerCount;
-        if (Math.abs(rawLums[pos] - bgLum) < Math.abs(innerAvg - bgLum) * 0.75) {
-          cleanLums[pos] = innerAvg * 0.8 + rawLums[pos] * 0.2;
-        }
-      }
-    }
-  }
-
-  const fgLums = [];
-  for (let i = 0; i < SIZE * SIZE; i++) {
-    if (!isBg[i]) fgLums.push(cleanLums[i]);
-  }
-
-  fgLums.sort((a, b) => a - b);
-  const lo = fgLums[Math.floor(fgLums.length * 0.03)] ?? 0.05;
-  const hi = fgLums[Math.floor(fgLums.length * 0.97)] ?? 0.95;
-  const span = Math.max(0.15, hi - lo);
-
   const grid = [];
   for (let y = 0; y < SIZE; y++) {
     const row = [];
     for (let x = 0; x < SIZE; x++) {
       const pos = y * SIZE + x;
-      if (isBg[pos]) {
-        row.push({ isBg: true, lum: 1 });
-      } else if (avatarMode === 'silhouette') {
-        row.push({ isBg: false, lum: rawLums[pos] });
-      } else {
-        let norm = (cleanLums[pos] - lo) / span;
-        norm = (norm - 0.5) * contrastBoost + 0.5;
-        norm = Math.max(0, Math.min(1, norm));
-        row.push({ isBg: false, lum: norm });
-      }
+      const idx = pos * 3;
+      const lum = (0.299 * data[idx] + 0.587 * data[idx + 1] + 0.114 * data[idx + 2]) / 255;
+      row.push({ isBg: Boolean(isBg[pos]), lum });
     }
     grid.push(row);
   }
   return grid;
 }
 
-// Map normalized luminance (0=darkest, 1=brightest) to shade index 1..6 (0=empty bg)
-function portraitShadeIndex(cell, mode, avatarMode = 'photo') {
+function portraitShadeIndex(cell, mode, avatarMode = 'silhouette') {
   if (cell.isBg) return 0;
   if (avatarMode === 'silhouette') {
     const ink = 1 - cell.lum;
     if (ink < 0.16) return 0;
     if (mode === 'light') {
-      return Math.min(6, Math.max(2, Math.round(1 + ink * 5)));
+      return Math.min(6, Math.max(2, Math.round(1.2 + ink * 4.6)));
     }
-    // Dark mode: dark silhouette ink renders as vivid glowing GitHub green (shades 2..5)
-    return Math.min(5, Math.max(2, Math.round(1.5 + ink * 3.8)));
+    return Math.min(5, Math.max(2, Math.round(1.5 + ink * 3.6)));
   }
-  // Photo mode: light mode maps dark->6, bright->1; dark mode maps dark->1, bright->6
   const bucket = Math.min(5, Math.max(0, Math.floor(cell.lum * 6)));
   return mode === 'light' ? 6 - bucket : 1 + bucket;
 }
 
 // ============================================================================
-// SAMPLE GITHUB DATA (used only when profile/data/github.json is absent)
+// GITHUB DATA LOADER (used for Core Languages bar when github.json exists)
 // ============================================================================
 function buildSampleData(config) {
-  const rand = seededRandom(`sample-v1:${config.username}`);
-  const totalDays = 53 * 7;
-  // Use a deterministic reference end date so git diffs don't churn unnecessarily
-  const endDate = new Date('2026-12-27T00:00:00Z');
-  const startDate = new Date(endDate);
-  startDate.setUTCDate(endDate.getUTCDate() - (totalDays - 1));
-
-  // Align start to Sunday (weekday 0)
-  const offsetToSun = startDate.getUTCDay();
-  startDate.setUTCDate(startDate.getUTCDate() - offsetToSun);
-
-  const days = [];
-  // Embed a crisp 21-day longest streak around week 33..36, and a 9-day current streak at the end
-  const longestStreakStartIdx = 33 * 7 + 2;
-  const longestStreakLen = 21;
-  const currentStreakLen = 9;
-
-  for (let i = 0; i < totalDays; i++) {
-    const d = new Date(startDate);
-    d.setUTCDate(startDate.getUTCDate() + i);
-    const iso = d.toISOString().slice(0, 10);
-    const weekday = d.getUTCDay();
-
-    let count = 0;
-    if (i >= longestStreakStartIdx && i < longestStreakStartIdx + longestStreakLen) {
-      count = 3 + Math.floor(rand() * 8);
-    } else if (i >= totalDays - currentStreakLen) {
-      count = 2 + Math.floor(rand() * 6);
-    } else if (
-      i === longestStreakStartIdx - 1 ||
-      i === longestStreakStartIdx + longestStreakLen ||
-      i === totalDays - currentStreakLen - 1
-    ) {
-      count = 0;
-    } else {
-      const r = rand();
-      const weekdayBias = weekday === 0 || weekday === 6 ? 0.45 : 0.72;
-      if (r < weekdayBias) {
-        if (r < 0.28) count = 1 + Math.floor(rand() * 2);
-        else if (r < 0.5) count = 3 + Math.floor(rand() * 3);
-        else if (r < 0.65) count = 6 + Math.floor(rand() * 4);
-        else count = 9 + Math.floor(rand() * 5);
-      }
-    }
-    days.push({ date: iso, contributionCount: count, weekday });
-  }
-
-  const weeks = [];
-  for (let w = 0; w < 53; w++) {
-    weeks.push(days.slice(w * 7, w * 7 + 7));
-  }
-
-  // Recompute exact streaks & total from generated days
-  let totalContributions = 0;
-  let longest = 0;
-  let longestStart = null;
-  let longestEnd = null;
-  let run = 0;
-  let runStart = null;
-  for (const day of days) {
-    totalContributions += day.contributionCount;
-    if (day.contributionCount > 0) {
-      if (run === 0) runStart = day.date;
-      run++;
-      if (run >= longest) {
-        longest = run;
-        longestStart = runStart;
-        longestEnd = day.date;
-      }
-    } else {
-      run = 0;
-      runStart = null;
-    }
-  }
-
-  let current = 0;
-  let currentStart = null;
-  let currentEnd = null;
-  for (let i = days.length - 1; i >= 0 && days[i].contributionCount > 0; i--) {
-    if (current === 0) currentEnd = days[i].date;
-    currentStart = days[i].date;
-    current++;
-  }
-
   return {
     isSample: true,
     username: config.username,
-    stats: {
-      commits: totalContributions,
-      prs: 47,
-      issues: 23,
-      stars: 164,
-      repos: 18,
-      followers: 92,
-    },
     languages: [
-      { name: 'TypeScript', size: 420000 },
-      { name: 'JavaScript', size: 240000 },
-      { name: 'CSS', size: 140000 },
-      { name: 'Go', size: 100000 },
-      { name: 'Python', size: 60000 },
-      { name: 'Shell', size: 40000 },
+      { name: 'TypeScript', size: 380000 },
+      { name: 'Python', size: 240000 },
+      { name: 'HTML', size: 110000 },
+      { name: 'Java', size: 70000 },
+      { name: 'JavaScript', size: 60000 },
+      { name: 'Otros', size: 140000 },
     ],
-    calendar: {
-      totalContributions,
-      weeks,
-      streaks: {
-        longest: { count: longest, start: longestStart, end: longestEnd },
-        current: { count: current, start: currentStart, end: currentEnd },
-      },
-    },
   };
 }
 
@@ -631,476 +364,24 @@ async function loadGitHubData(config) {
   if (existsSync(DATA_PATH)) {
     try {
       const parsed = JSON.parse(await readFile(DATA_PATH, 'utf8'));
-      if (parsed && parsed.stats && parsed.calendar) {
+      if (parsed && Array.isArray(parsed.languages)) {
         return { ...parsed, isSample: false };
       }
-    } catch (err) {
-      console.warn('[profile/render] No se pudo leer profile/data/github.json, usando datos de muestra:', err.message);
-    }
+    } catch {}
   }
   return buildSampleData(config);
 }
 
-// ============================================================================
-// CARD 1: HEADER (1280 x 420)
-// ============================================================================
-async function renderHeaderCard(config, portraitGrid, mode) {
-  const W = 1280;
-  const H = 420;
-  const theme = config.theme[mode];
-  const shades = theme.portraitShades;
-  const sq = theme.squares;
-
-  // Left: 40x40 portrait grid
-  const pX0 = 40;
-  const pY0 = 40;
-  const pStep = 8.5;
-  const pSize = 7;
-  const pBuckets = 24;
-
-  const cssParts = [];
-  // Portrait square wave keyframes (one-shot build, stays permanently visible)
-  for (let b = 0; b < pBuckets; b++) {
-    const s = (b * 2.8).toFixed(1);
-    const e = Math.min(100, b * 2.8 + 16).toFixed(1);
-    cssParts.push(
-      `@keyframes pb${b}{0%,${s}%{opacity:.08;transform:scale(.45)}${e}%,100%{opacity:1;transform:scale(1)}}` +
-        `.pb${b}{transform-box:fill-box;transform-origin:center;animation:pb${b} 2.6s cubic-bezier(.22,1,.36,1) 1 forwards;}`
-    );
-  }
-
-  let portraitSvg =
-    `<rect x="30" y="30" width="359" height="359" rx="10" fill="${theme.surface}" stroke="${theme.border}" stroke-width="1"/>`;
-
-  const avatarMode = config.avatar?.mode || 'photo';
-  for (let y = 0; y < 40; y++) {
-    for (let x = 0; x < 40; x++) {
-      const shadeIdx = portraitShadeIndex(portraitGrid[y][x], mode, avatarMode);
-      const fill = shades[shadeIdx];
-      const rx = (pX0 + x * pStep).toFixed(1);
-      const ry = (pY0 + y * pStep).toFixed(1);
-      if (shadeIdx === 0) {
-        // Plain background empty squares stay subtle and steady
-        portraitSvg += `<rect x="${rx}" y="${ry}" width="${pSize}" height="${pSize}" rx="1.6" fill="${fill}" opacity="0.72"/>`;
-      } else {
-        const diag = Math.floor(((x + y) / 78) * (pBuckets - 1));
-        portraitSvg += `<rect class="pb${diag}" x="${rx}" y="${ry}" width="${pSize}" height="${pSize}" rx="1.6" fill="${fill}"/>`;
-      }
-    }
-  }
-
-  // Right: 5x7 Pixel Font Name Matrix on a contribution grid
-  const rawName = String(config.headerName || config.username || 'DEV')
-    .toUpperCase()
-    .slice(0, 8);
-  const letterCols = rawName.length * 5 + Math.max(0, rawName.length - 1);
-  const gridCols = Math.max(35, letterCols + 4);
-  const gridRows = 9;
-  const colOffset = Math.floor((gridCols - letterCols) / 2);
-  const rowOffset = 1;
-
-  const isLetterCell = Array.from({ length: gridRows }, () => Array(gridCols).fill(false));
-  for (let i = 0; i < rawName.length; i++) {
-    const glyph = PIXEL_FONT_5X7[rawName[i]] || PIXEL_FONT_5X7[' '];
-    const baseC = colOffset + i * 6;
-    for (let r = 0; r < 7; r++) {
-      for (let c = 0; c < 5; c++) {
-        if (glyph[r][c] === '1' && baseC + c < gridCols) {
-          isLetterCell[rowOffset + r][baseC + c] = true;
-        }
-      }
-    }
-  }
-
-  const availW = 812;
-  const nStep = Math.min(21, Math.floor(availW / gridCols));
-  const nSize = nStep - 3;
-  const nRx = Math.max(2, Math.round(nSize * 0.24));
-  const gridW = gridCols * nStep - 3;
-  const gridH = gridRows * nStep - 3;
-  const nX0 = 426 + Math.floor((availW - gridW) / 2);
-  const nY0 = 86;
-
-  // Deterministic initial random contribution graph levels
-  const rand = seededRandom(`header-grid:${rawName}`);
-  const sheenColor = mode === 'dark' ? '#B2F7FA' : '#56D4DC';
-  const letterFinalFill = mode === 'dark' ? sq[4] : sq[3];
-  const letterBgFill = sq[0];
-
-  // Column-based one-shot animation: random graph -> left-to-right name light-up -> soft sheen -> stays forever
-  for (let c = 0; c < gridCols; c++) {
-    const frac = c / Math.max(1, gridCols - 1);
-    const litStart = (16 + frac * 34).toFixed(1);
-    const litEnd = (24 + frac * 34).toFixed(1);
-    const sheenIn = (60 + frac * 24).toFixed(1);
-    const sheenPeak = (66 + frac * 24).toFixed(1);
-    const sheenOut = Math.min(99, 73 + frac * 24).toFixed(1);
-
-    cssParts.push(
-      `@keyframes nl${c}{` +
-        `0%,${litStart}%{fill:var(--i);opacity:.9}` +
-        `${litEnd}%,${sheenIn}%{fill:${letterFinalFill};opacity:1}` +
-        `${sheenPeak}%{fill:${sheenColor};opacity:1}` +
-        `${sheenOut}%,100%{fill:${letterFinalFill};opacity:1}` +
-        `}` +
-        `.nl${c}{fill:${letterFinalFill};animation:nl${c} 3.2s ease-in-out 1 forwards;}`
-    );
-
-    cssParts.push(
-      `@keyframes nb${c}{` +
-        `0%,${litStart}%{fill:var(--i);opacity:.9}` +
-        `${litEnd}%,100%{fill:${letterBgFill};opacity:.55}` +
-        `}` +
-        `.nb${c}{fill:${letterBgFill};opacity:.55;animation:nb${c} 3.2s ease-in-out 1 forwards;}`
-    );
-  }
-
-  // Subtle one-shot fade-in for role & location
-  cssParts.push(
-    `@keyframes hMeta{0%,35%{opacity:0;transform:translateY(6px)}75%,100%{opacity:1;transform:translateY(0)}}` +
-      `.hmeta{animation:hMeta 2.4s ease-out 1 forwards;}`
-  );
-
-  let nameGridSvg =
-    `<rect x="426" y="${nY0 - 12}" width="${availW}" height="${gridH + 24}" rx="10" fill="${theme.surface}" stroke="${theme.border}" stroke-width="1"/>`;
-
-  for (let r = 0; r < gridRows; r++) {
-    for (let c = 0; c < gridCols; c++) {
-      const rv = rand();
-      const lvl = rv < 0.34 ? 0 : rv < 0.58 ? 1 : rv < 0.78 ? 2 : rv < 0.92 ? 3 : 4;
-      const initColor = sq[lvl];
-      const cx = nX0 + c * nStep;
-      const cy = nY0 + r * nStep;
-      const cls = isLetterCell[r][c] ? `nl${c}` : `nb${c}`;
-      nameGridSvg += `<rect class="${cls}" style="--i:${initColor}" x="${cx}" y="${cy}" width="${nSize}" height="${nSize}" rx="${nRx}"/>`;
-    }
-  }
-
-  // Top meta bar above name grid
-  const statusText = String(config.statusBadge || 'OPEN TO WORK');
-  const statusW = Math.max(114, Math.round(statusText.length * 7.2 + 34));
-  const statusX = 1238 - statusW;
-  const topBarSvg =
-    `<g>` +
-    `<rect x="426" y="42" width="11" height="11" rx="2.5" fill="${sq[4]}"/>` +
-    `<rect x="441" y="42" width="11" height="11" rx="2.5" fill="${sq[3]}"/>` +
-    `<rect x="456" y="42" width="11" height="11" rx="2.5" fill="${sq[2]}"/>` +
-    `<text x="478" y="52" font-size="13" font-weight="700" fill="${theme.muted}">@${esc(config.username)} · Portfolio</text>` +
-    `<rect x="${statusX}" y="36" width="${statusW}" height="24" rx="6" fill="${theme.surface}" stroke="${theme.border}" stroke-width="1"/>` +
-    `<rect x="${statusX + 10}" y="44" width="8" height="8" rx="2" fill="${theme.accent}"/>` +
-    `<text x="${statusX + 24}" y="52" font-size="11" font-weight="700" fill="${theme.text}">${esc(statusText)}</text>` +
-    `</g>`;
-
-  // Role + Location below name grid
-  const roleLines = wrapText(config.role, 64, 2);
-  const roleStartY = nY0 + gridH + 46;
-  const roleSvg = roleLines
-    .map(
-      (line, idx) =>
-        `<text x="428" y="${roleStartY + idx * 24}" font-size="16" font-weight="700" fill="${theme.text}">${esc(line)}</text>`
-    )
-    .join('');
-
-  const locY = roleStartY + roleLines.length * 24 + 14;
-  // Crisp pixel-square map pin icon
-  const locationSvg =
-    `<g transform="translate(428, ${locY - 13})">` +
-    `<path d="M7 1.5C4.2 1.5 2 3.7 2 6.5c0 3.7 5 8.5 5 8.5s5-4.8 5-8.5C12 3.7 9.8 1.5 7 1.5z" fill="none" stroke="${theme.accent}" stroke-width="1.7"/>` +
-    `<rect x="5.5" y="5" width="3" height="3" rx="0.8" fill="${theme.accent}"/>` +
-    `</g>` +
-    `<text x="448" y="${locY}" font-size="14" font-weight="400" fill="${theme.muted}">${esc(config.location)}</text>`;
-
-  const body =
-    cardFrame(W, H, theme) +
-    portraitSvg +
-    topBarSvg +
-    nameGridSvg +
-    `<g class="hmeta">${roleSvg}${locationSvg}</g>`;
-
-  return wrapSvg({
-    width: W,
-    height: H,
-    title: `${config.headerName} - ${config.role}`,
-    desc: `Tarjeta de encabezado de ${config.headerName} (@${config.username}), ${config.role}, ${config.location}`,
-    css: cssParts.join(''),
-    body,
-  });
-}
-
-// ============================================================================
-// CARD 2: ABOUT (git log --graph) (1280 x dynamic height)
-// ============================================================================
-async function renderAboutCard(config, mode) {
-  const W = 1280;
-  const items = (config.about || []).slice(0, 6);
-  const rowH = 54;
-  const topY = 86;
-  const H = topY + items.length * rowH + 26;
-  const theme = config.theme[mode];
-  const sq = theme.squares;
-
-  const lineTop = topY + 12;
-  const lineBottom = topY + Math.max(0, items.length - 1) * rowH + 12;
-  const lineLen = Math.max(1, lineBottom - lineTop);
-
-  const cssParts = [
-    `@keyframes drawBranch{0%,5%{stroke-dashoffset:${lineLen}}85%,100%{stroke-dashoffset:0}}`,
-    `.branch-line{stroke-dasharray:${lineLen};stroke-dashoffset:0;animation:drawBranch 2.2s cubic-bezier(.22,1,.36,1) 1 forwards;}`,
-  ];
-
-  let rowsSvg = '';
-  // Vertical git branch line
-  rowsSvg += `<line class="branch-line" x1="56" y1="${lineTop}" x2="56" y2="${lineBottom}" stroke="${theme.accent}" stroke-width="3" stroke-linecap="round"/>`;
-
-  items.forEach((item, idx) => {
-    const y = topY + idx * rowH;
-    const hash = shortHash(`${item.message}|${item.date}`);
-    const s = (10 + idx * 18).toFixed(1);
-    const e = Math.min(100, 32 + idx * 18).toFixed(1);
-
-    cssParts.push(
-      `@keyframes cRow${idx}{0%,${s}%{opacity:0;transform:translateX(-8px)}${e}%,100%{opacity:1;transform:translateX(0)}}` +
-        `.crow${idx}{animation:cRow${idx} 2.2s cubic-bezier(.22,1,.36,1) 1 forwards;}`
-    );
-
-    const nodeColor = idx === 0 ? sq[4] : idx === 1 ? sq[3] : idx === 2 ? sq[2] : sq[1];
-    const headPill =
-      idx === 0
-        ? `<rect x="156" y="${y - 1}" width="128" height="24" rx="5" fill="${theme.accent}" opacity="0.16" stroke="${theme.accent}" stroke-width="1"/>` +
-          `<text x="166" y="${y + 15}" font-size="12" font-weight="700" fill="${theme.accent}">(HEAD -&gt; main)</text>`
-        : '';
-
-    const msgX = idx === 0 ? 298 : 158;
-    const maxChars = idx === 0 ? 74 : 90;
-    const msg = item.message.length > maxChars ? item.message.slice(0, maxChars - 3).trimEnd() + '...' : item.message;
-
-    const dateText = String(item.date || '');
-    const dateW = Math.max(76, dateText.length * 8.4 + 22);
-    const dateX = W - 40 - dateW;
-
-    rowsSvg +=
-      `<g class="crow${idx}">` +
-      `<rect x="48" y="${y + 4}" width="16" height="16" rx="4" fill="${nodeColor}" stroke="${theme.card}" stroke-width="2.5"/>` +
-      `<text x="82" y="${y + 17}" font-size="14" font-weight="700" fill="${theme.accent}">${esc(hash)}</text>` +
-      headPill +
-      `<text x="${msgX}" y="${y + 17}" font-size="14" font-weight="400" fill="${theme.text}">${esc(msg)}</text>` +
-      `<rect x="${dateX}" y="${y}" width="${dateW}" height="24" rx="6" fill="${theme.surface}" stroke="${theme.border}" stroke-width="1"/>` +
-      `<text x="${dateX + dateW / 2}" y="${y + 16}" text-anchor="middle" font-size="12" font-weight="400" fill="${theme.muted}">${esc(dateText)}</text>` +
-      `</g>`;
-  });
-
-  const headerSvg =
-    `<rect x="40" y="32" width="12" height="12" rx="3" fill="${sq[4]}"/>` +
-    `<text x="62" y="43" font-size="14" font-weight="700" fill="${theme.text}">git log --graph --oneline</text>` +
-    `<text x="${W - 40}" y="43" text-anchor="end" font-size="12" font-weight="400" fill="${theme.muted}">acerca de mí · ${items.length} commits</text>` +
-    `<line x1="40" y1="60" x2="${W - 40}" y2="60" stroke="${theme.border}" stroke-width="1"/>`;
-
-  const body = cardFrame(W, H, theme) + headerSvg + rowsSvg;
-
-  return wrapSvg({
-    width: W,
-    height: H,
-    title: 'Acerca de mí - git log --graph',
-    desc: items.map((i) => `${i.date}: ${i.message}`).join(' | '),
-    css: cssParts.join(''),
-    body,
-  });
-}
-
-// ============================================================================
-// CARD 3: STACK (1280 x 352, 8 square tiles per row, flipping one by one)
-// ============================================================================
-async function renderStackCard(config, mode) {
-  const W = 1280;
-  const tools = (config.stack || []).slice(0, 16);
-  const cols = 8;
-  const rows = Math.max(1, Math.ceil(tools.length / cols));
-  const padX = 40;
-  const gap = 16;
-  const tileW = Math.floor((W - padX * 2 - gap * (cols - 1)) / cols); // 136px
-  const tileH = 114;
-  const startY = 78;
-  const H = startY + rows * tileH + Math.max(0, rows - 1) * gap + 32;
-  const theme = config.theme[mode];
-  const sq = theme.squares;
-
-  const cssParts = [];
-  let tilesSvg = '';
-
-  tools.forEach((tool, idx) => {
-    const r = Math.floor(idx / cols);
-    const c = idx % cols;
-    const x = padX + c * (tileW + gap);
-    const y = startY + r * (tileH + gap);
-
-    const s = (4 + idx * 4.8).toFixed(1);
-    const mid = Math.min(100, 18 + idx * 4.8).toFixed(1);
-
-    cssParts.push(
-      `@keyframes flip${idx}{` +
-        `0%,${s}%{opacity:0;transform:scaleX(0)}` +
-        `${mid}%,100%{opacity:1;transform:scaleX(1)}` +
-        `}` +
-        `.st${idx}{transform-box:fill-box;transform-origin:center;animation:flip${idx} 2.6s cubic-bezier(.22,1,.36,1) 1 forwards;}`
-    );
-
-    const iconSvg = renderIconSvg(tool.icon, x + Math.floor((tileW - 34) / 2), y + 22, 34, theme.text);
-    const label = String(tool.name).length > 13 ? String(tool.name).slice(0, 12) + '.' : String(tool.name);
-
-    tilesSvg +=
-      `<g class="st${idx}">` +
-      `<rect x="${x}" y="${y}" width="${tileW}" height="${tileH}" rx="10" fill="${theme.surface}" stroke="${theme.border}" stroke-width="1"/>` +
-      `<rect x="${x + tileW - 15}" y="${y + 10}" width="5" height="5" rx="1.5" fill="${theme.accent}" opacity="0.55"/>` +
-      iconSvg +
-      `<text x="${x + tileW / 2}" y="${y + 92}" text-anchor="middle" font-size="12" font-weight="700" fill="${theme.text}">${esc(label)}</text>` +
-      `</g>`;
-  });
-
-  const headerSvg =
-    `<rect x="40" y="30" width="12" height="12" rx="3" fill="${sq[4]}"/>` +
-    `<text x="62" y="41" font-size="14" font-weight="700" fill="${theme.text}">STACK TECNOLÓGICO</text>` +
-    `<text x="${W - 40}" y="41" text-anchor="end" font-size="12" font-weight="400" fill="${theme.muted}">${tools.length} tecnologías</text>` +
-    `<line x1="40" y1="56" x2="${W - 40}" y2="56" stroke="${theme.border}" stroke-width="1"/>`;
-
-  const body = cardFrame(W, H, theme) + headerSvg + tilesSvg;
-
-  return wrapSvg({
-    width: W,
-    height: H,
-    title: 'Stack tecnológico',
-    desc: `Herramientas principales: ${tools.map((t) => t.name).join(', ')}`,
-    css: cssParts.join(''),
-    body,
-  });
-}
-
-// ============================================================================
-// CARD 4: STATS (Half width 630 x 360, stacked log-scale square bars)
-// ============================================================================
-async function renderStatsCard(config, data, mode) {
-  const W = 630;
-  const H = 360;
-  const theme = config.theme[mode];
-  const sq = theme.squares;
-  const s = data.stats;
-
-  const metrics = [
-    { label: 'Commits', value: s.commits ?? 0 },
-    { label: 'PRs', value: s.prs ?? 0 },
-    { label: 'Issues', value: s.issues ?? 0 },
-    { label: 'Estrellas', value: s.stars ?? 0 },
-    { label: 'Repos', value: s.repos ?? 0 },
-  ];
-
-  // Logarithmic scale so small numbers remain visibly represented alongside large commit counts
-  const maxBlocks = 10;
-  const logVals = metrics.map((m) => Math.log10(Math.max(0, m.value) + 1));
-  const maxLog = Math.max(...logVals, 1);
-  const blockCounts = metrics.map((m, i) =>
-    m.value <= 0 ? 0 : Math.max(1, Math.min(maxBlocks, Math.round((logVals[i] / maxLog) * maxBlocks)))
-  );
-
-  const cssParts = [];
-  const colW = 108;
-  const startX = 46;
-  const baseBottomY = 296;
-  const blockSize = 14;
-  const blockGap = 4;
-  const step = blockSize + blockGap; // 18px
-  const barCols = 3; // 3 squares wide per stacked bar (50px wide)
-
-  let barsSvg = '';
-  metrics.forEach((m, colIdx) => {
-    const bx = startX + colIdx * colW;
-    const barCenterX = bx + (barCols * step - blockGap) / 2;
-    const activeRows = blockCounts[colIdx];
-
-    // Background empty square slots (all 10 rows)
-    for (let r = 0; r < maxBlocks; r++) {
-      const cy = baseBottomY - (r + 1) * step;
-      for (let sc = 0; sc < barCols; sc++) {
-        const cx = bx + sc * step;
-        barsSvg += `<rect x="${cx}" y="${cy}" width="${blockSize}" height="${blockSize}" rx="3" fill="${sq[0]}" opacity="0.65"/>`;
-      }
-    }
-
-    // Active stacked square blocks popping in bottom-to-top
-    for (let r = 0; r < activeRows; r++) {
-      const cy = baseBottomY - (r + 1) * step;
-      const lvl = 1 + Math.min(3, Math.floor((r / Math.max(1, maxBlocks - 1)) * 4));
-      const fill = sq[lvl];
-      const key = `sb_${colIdx}_${r}`;
-      const tStart = (6 + colIdx * 9.5 + r * 3.8).toFixed(1);
-      const tEnd = Math.min(100, 18 + colIdx * 9.5 + r * 3.8).toFixed(1);
-
-      cssParts.push(
-        `@keyframes ${key}{0%,${tStart}%{opacity:0;transform:scale(.3)}${tEnd}%,100%{opacity:1;transform:scale(1)}}` +
-          `.${key}{transform-box:fill-box;transform-origin:center;animation:${key} 2.6s cubic-bezier(.22,1,.36,1) 1 forwards;}`
-      );
-
-      for (let sc = 0; sc < barCols; sc++) {
-        const cx = bx + sc * step;
-        barsSvg += `<rect class="${key}" x="${cx}" y="${cy}" width="${blockSize}" height="${blockSize}" rx="3" fill="${fill}"/>`;
-      }
-    }
-
-    // Numeric value sitting directly on top of the active stack
-    const valY = baseBottomY - activeRows * step - 10;
-    const vStart = Math.min(82, 18 + colIdx * 9.5 + activeRows * 3.8).toFixed(1);
-    const vEnd = Math.min(100, Number(vStart) + 16).toFixed(1);
-    cssParts.push(
-      `@keyframes sv${colIdx}{0%,${vStart}%{opacity:0;transform:translateY(5px)}${vEnd}%,100%{opacity:1;transform:translateY(0)}}` +
-        `.sv${colIdx}{animation:sv${colIdx} 2.6s ease-out 1 forwards;}`
-    );
-
-    barsSvg += `<text class="sv${colIdx}" x="${barCenterX}" y="${valY}" text-anchor="middle" font-size="14" font-weight="700" fill="${theme.text}">${esc(formatNumber(m.value))}</text>`;
-    barsSvg += `<text x="${barCenterX}" y="${baseBottomY + 22}" text-anchor="middle" font-size="12" font-weight="700" fill="${theme.muted}">${esc(m.label)}</text>`;
-  });
-
-  const headerSvg =
-    `<rect x="30" y="28" width="12" height="12" rx="3" fill="${sq[4]}"/>` +
-    `<text x="50" y="39" font-size="14" font-weight="700" fill="${theme.text}">ESTADÍSTICAS</text>` +
-    (data.isSample
-      ? sampleBadge(W - 28, 22, theme)
-      : `<text x="${W - 30}" y="39" text-anchor="end" font-size="11" font-weight="400" fill="${theme.muted}">escala log10</text>`) +
-    `<line x1="30" y1="56" x2="${W - 30}" y2="56" stroke="${theme.border}" stroke-width="1"/>` +
-    `<text x="30" y="${H - 14}" font-size="10" font-weight="400" fill="${theme.muted}">escala logarítmica · ${formatNumber(s.followers ?? 0)} seguidores</text>`;
-
-  const body = cardFrame(W, H, theme) + headerSvg + barsSvg;
-
-  return wrapSvg({
-    width: W,
-    height: H,
-    title: 'Estadísticas de GitHub',
-    desc: metrics.map((m) => `${m.label}: ${m.value}`).join(', '),
-    css: cssParts.join(''),
-    body,
-  });
-}
-
-// ============================================================================
-// CARD 5: LANGUAGES (Half width 630 x 360, 10x10 grid = 1% per square)
-// ============================================================================
-function allocate100Squares(languages) {
+function allocatePercentages(languages) {
   const valid = (languages || []).filter((l) => l.size > 0);
-  if (valid.length === 0) {
-    return [{ name: 'Sin datos', pct: 100 }];
-  }
+  if (valid.length === 0) return [{ name: 'TypeScript', pct: 100 }];
   const top = valid.slice(0, 5);
   const restSize = valid.slice(5).reduce((sum, l) => sum + l.size, 0);
   const combined = restSize > 0 ? [...top, { name: 'Otros', size: restSize }] : top;
   const total = combined.reduce((sum, l) => sum + l.size, 0);
 
-  // Largest-remainder method so squares always sum to exactly 100
-  const exact = combined.map((l) => ({
-    name: l.name,
-    raw: (l.size / total) * 100,
-  }));
-  const floored = exact.map((e) => ({
-    name: e.name,
-    pct: Math.floor(e.raw),
-    rem: e.raw - Math.floor(e.raw),
-  }));
+  const exact = combined.map((l) => ({ name: l.name, raw: (l.size / total) * 100 }));
+  const floored = exact.map((e) => ({ name: e.name, pct: Math.floor(e.raw), rem: e.raw - Math.floor(e.raw) }));
   let remaining = 100 - floored.reduce((s, e) => s + e.pct, 0);
   const byRem = [...floored].sort((a, b) => b.rem - a.rem);
   for (let i = 0; i < remaining; i++) {
@@ -1109,101 +390,254 @@ function allocate100Squares(languages) {
   return floored.filter((e) => e.pct > 0);
 }
 
-async function renderLanguagesCard(config, data, mode) {
-  const W = 630;
-  const H = 360;
+// ============================================================================
+// CARD 1: EXECUTIVE HERO HEADER (1280 x 304)
+// ============================================================================
+async function renderHeaderCard(config, portraitGrid, mode) {
+  const W = 1280;
+  const H = 304;
   const theme = config.theme[mode];
-  const sq = theme.squares;
-  const langColors = LANG_PALETTES[mode];
-  const alloc = allocate100Squares(data.languages);
+  const shades = theme.portraitShades;
+  const avatarMode = config.avatar?.mode || 'silhouette';
 
-  // Build 100-square flat array
-  const cells = [];
-  alloc.forEach((lang, idx) => {
-    const color = langColors[idx % langColors.length];
-    for (let k = 0; k < lang.pct; k++) {
-      cells.push({ color, langIdx: idx });
-    }
-  });
+  // Left: refined 232x232 minimalist avatar frame containing the 40x40 pixel Dino
+  const frameX = 36;
+  const frameY = 36;
+  const frameSize = 232;
+  const pX0 = frameX + 10;
+  const pY0 = frameY + 10;
+  const pStep = 5.3;
+  const pSize = 4.3;
+  const pBuckets = 16;
 
-  const cssParts = [];
-  const gridX0 = 34;
-  const gridY0 = 84;
-  const sqSize = 20;
-  const gap = 4;
-  const step = sqSize + gap; // 24px -> 10*24 - 4 = 236px
+  const cssParts = [
+    `@keyframes fadeUp{0%{opacity:0;transform:translateY(8px)}100%{opacity:1;transform:translateY(0)}}`,
+    `.h1{animation:fadeUp 0.9s cubic-bezier(.22,1,.36,1) 1 both;}`,
+    `.h2{animation:fadeUp 0.9s cubic-bezier(.22,1,.36,1) 0.14s 1 both;}`,
+    `.h3{animation:fadeUp 0.9s cubic-bezier(.22,1,.36,1) 0.28s 1 both;}`,
+  ];
 
-  // 25 staggered one-shot animation buckets across the 100 squares
-  const buckets = 25;
-  for (let b = 0; b < buckets; b++) {
-    const tS = (4 + b * 3.1).toFixed(1);
-    const tE = Math.min(100, 18 + b * 3.1).toFixed(1);
+  for (let b = 0; b < pBuckets; b++) {
+    const s = (b * 3.5).toFixed(1);
+    const e = Math.min(100, b * 3.5 + 24).toFixed(1);
     cssParts.push(
-      `@keyframes lg${b}{0%,${tS}%{opacity:.12;transform:scale(.45)}${tE}%,100%{opacity:1;transform:scale(1)}}` +
-        `.lg${b}{transform-box:fill-box;transform-origin:center;animation:lg${b} 2.6s cubic-bezier(.22,1,.36,1) 1 forwards;}`
+      `@keyframes dp${b}{0%,${s}%{opacity:.12;transform:scale(.6)}${e}%,100%{opacity:1;transform:scale(1)}}` +
+        `.dp${b}{transform-box:fill-box;transform-origin:center;animation:dp${b} 1.5s cubic-bezier(.22,1,.36,1) 1 forwards;}`
     );
   }
 
-  let gridSvg =
-    `<rect x="${gridX0 - 10}" y="${gridY0 - 10}" width="256" height="256" rx="12" fill="${theme.surface}" stroke="${theme.border}" stroke-width="1"/>`;
+  let avatarSvg =
+    `<rect x="${frameX}" y="${frameY}" width="${frameSize}" height="${frameSize}" rx="12" fill="${theme.surface}" stroke="${theme.border}" stroke-width="1"/>`;
 
-  for (let i = 0; i < 100; i++) {
-    const r = Math.floor(i / 10);
-    const c = i % 10;
-    const x = gridX0 + c * step;
-    const y = gridY0 + r * step;
-    const cell = cells[i] || { color: sq[0] };
-    const b = Math.min(buckets - 1, Math.floor((i / 100) * buckets));
-    gridSvg += `<rect class="lg${b}" x="${x}" y="${y}" width="${sqSize}" height="${sqSize}" rx="4" fill="${cell.color}"/>`;
+  for (let y = 0; y < 40; y++) {
+    for (let x = 0; x < 40; x++) {
+      const shadeIdx = portraitShadeIndex(portraitGrid[y][x], mode, avatarMode);
+      const fill = shades[shadeIdx];
+      const rx = (pX0 + x * pStep).toFixed(1);
+      const ry = (pY0 + y * pStep).toFixed(1);
+      if (shadeIdx === 0) {
+        avatarSvg += `<rect x="${rx}" y="${ry}" width="${pSize}" height="${pSize}" rx="1" fill="${fill}" opacity="0.55"/>`;
+      } else {
+        const diag = Math.floor(((x + y) / 78) * (pBuckets - 1));
+        avatarSvg += `<rect class="dp${diag}" x="${rx}" y="${ry}" width="${pSize}" height="${pSize}" rx="1" fill="${fill}"/>`;
+      }
+    }
   }
 
-  // Right-side legend
-  const legX = 308;
-  const legY0 = 92;
-  const legRowH = 40;
-  let legendSvg = '';
+  // Right: Executive typography block (Linear / Vercel aesthetic)
+  const rx0 = 312;
+  const rightEdge = W - 40;
 
-  alloc.forEach((lang, idx) => {
-    const y = legY0 + idx * legRowH;
-    const color = langColors[idx % langColors.length];
-    const tS = (18 + idx * 10).toFixed(1);
-    const tE = Math.min(100, 38 + idx * 10).toFixed(1);
-    cssParts.push(
-      `@keyframes ll${idx}{0%,${tS}%{opacity:0;transform:translateX(8px)}${tE}%,100%{opacity:1;transform:translateX(0)}}` +
-        `.ll${idx}{animation:ll${idx} 2.6s ease-out 1 forwards;}`
-    );
+  // Top-right status badge
+  const statusText = String(config.statusBadge || 'Open to Work');
+  const statusW = Math.max(118, Math.round(statusText.length * 7.6 + 34));
+  const statusX = rightEdge - statusW;
 
-    const miniTotal = 10;
-    const miniFilled = Math.max(1, Math.round((lang.pct / 100) * miniTotal));
-    let miniSquares = '';
-    for (let m = 0; m < miniTotal; m++) {
-      miniSquares += `<rect x="${legX + 24 + m * 11}" y="${y + 18}" width="8" height="6" rx="1.5" fill="${m < miniFilled ? color : sq[0]}"/>`;
-    }
+  const eyebrowSvg =
+    `<g class="h1">` +
+    `<rect x="${rx0}" y="44" width="8" height="8" rx="2" fill="${theme.accent}"/>` +
+    `<text class="mono" x="${rx0 + 18}" y="52" font-size="13" font-weight="400" fill="${theme.muted}">@${esc(config.username)}  ·  ${esc(config.location)}</text>` +
+    `<rect x="${statusX}" y="36" width="${statusW}" height="26" rx="13" fill="${theme.accentSoft}" stroke="${theme.accentBorder}" stroke-width="1"/>` +
+    `<circle cx="${statusX + 14}" cy="49" r="3.5" fill="${theme.accent}"/>` +
+    `<text x="${statusX + 25}" y="53" font-size="12" font-weight="600" fill="${theme.accent}">${esc(statusText)}</text>` +
+    `</g>`;
 
-    legendSvg +=
-      `<g class="ll${idx}">` +
-      `<rect x="${legX}" y="${y}" width="16" height="16" rx="4" fill="${color}"/>` +
-      `<text x="${legX + 24}" y="${y + 12}" font-size="13" font-weight="700" fill="${theme.text}">${esc(lang.name)}</text>` +
-      `<text x="${W - 32}" y="${y + 12}" text-anchor="end" font-size="13" font-weight="700" fill="${theme.muted}">${lang.pct}%</text>` +
-      miniSquares +
-      `</g>`;
-  });
+  const fullName = String(config.fullName || config.headerName || config.username);
+  const roleLines = wrapText(config.role || '', 78, 2);
+  const roleSvg = roleLines
+    .map(
+      (line, idx) =>
+        `<text x="${rx0}" y="${152 + idx * 24}" font-size="16" font-weight="400" fill="${theme.muted}">${esc(line)}</text>`
+    )
+    .join('');
 
-  const headerSvg =
-    `<rect x="30" y="28" width="12" height="12" rx="3" fill="${sq[4]}"/>` +
-    `<text x="50" y="39" font-size="14" font-weight="700" fill="${theme.text}">LENGUAJES</text>` +
-    (data.isSample
-      ? sampleBadge(W - 28, 22, theme)
-      : `<text x="${W - 30}" y="39" text-anchor="end" font-size="11" font-weight="400" fill="${theme.muted}">1 cuadrado = 1%</text>`) +
-    `<line x1="30" y1="56" x2="${W - 30}" y2="56" stroke="${theme.border}" stroke-width="1"/>` +
-    `<text x="34" y="${H - 14}" font-size="10" font-weight="400" fill="${theme.muted}">distribución de código · 1% por cuadrado</text>`;
+  const dividerY = roleLines.length > 1 ? 204 : 186;
 
-  const body = cardFrame(W, H, theme) + headerSvg + gridSvg + legendSvg;
+  // Focus Pillars along bottom
+  const focusAreas = (config.focusAreas || []).slice(0, 3);
+  let pillarX = rx0;
+  const pillarY = dividerY + 26;
+  let pillarsSvg = '';
+  for (const area of focusAreas) {
+    const label = String(area);
+    const pw = Math.round(label.length * 7.5 + 34);
+    pillarsSvg +=
+      `<rect x="${pillarX}" y="${pillarY}" width="${pw}" height="32" rx="8" fill="${theme.surface}" stroke="${theme.border}" stroke-width="1"/>` +
+      `<rect x="${pillarX + 12}" y="${pillarY + 12.5}" width="7" height="7" rx="1.8" fill="${theme.accent}"/>` +
+      `<text x="${pillarX + 26}" y="${pillarY + 20.5}" font-size="12.5" font-weight="600" fill="${theme.text}">${esc(label)}</text>`;
+    pillarX += pw + 12;
+  }
+
+  // Subtle top accent hairline (2px x 64px) on the card's left edge for quiet signature branding
+  const accentBar = `<rect x="0.5" y="40" width="3" height="56" rx="1.5" fill="${theme.accent}"/>`;
+
+  const body =
+    cardFrame(W, H, theme) +
+    accentBar +
+    avatarSvg +
+    eyebrowSvg +
+    `<g class="h2">` +
+    `<text x="${rx0}" y="114" font-size="38" font-weight="700" letter-spacing="-0.8" fill="${theme.text}">${esc(fullName)}</text>` +
+    roleSvg +
+    `</g>` +
+    `<line x1="${rx0}" y1="${dividerY}" x2="${rightEdge}" y2="${dividerY}" stroke="${theme.border}" stroke-width="1"/>` +
+    `<g class="h3">${pillarsSvg}</g>`;
 
   return wrapSvg({
     width: W,
     height: H,
-    title: 'Lenguajes más usados',
+    title: `${fullName} — ${config.role}`,
+    desc: `Perfil profesional de ${fullName} (@${config.username}), ${config.role}, ${config.location}`,
+    css: cssParts.join(''),
+    body,
+  });
+}
+
+// ============================================================================
+// CARD 2: TECH STACK (1280 x 284, clean monochrome Swiss-grid tiles)
+// ============================================================================
+async function renderStackCard(config, mode) {
+  const W = 1280;
+  const tools = (config.stack || []).slice(0, 16);
+  const cols = 8;
+  const rows = Math.max(1, Math.ceil(tools.length / cols));
+  const padX = 36;
+  const gap = 14;
+  const tileW = Math.floor((W - padX * 2 - gap * (cols - 1)) / cols); // 138px
+  const tileH = 92;
+  const startY = 74;
+  const H = startY + rows * tileH + Math.max(0, rows - 1) * gap + 28;
+  const theme = config.theme[mode];
+
+  const cssParts = [
+    `@keyframes tileIn{0%{opacity:0;transform:translateY(6px)}100%{opacity:1;transform:translateY(0)}}`,
+  ];
+
+  let tilesSvg = '';
+  tools.forEach((tool, idx) => {
+    const r = Math.floor(idx / cols);
+    const c = idx % cols;
+    const x = padX + c * (tileW + gap);
+    const y = startY + r * (tileH + gap);
+    const delay = (idx * 0.045).toFixed(3);
+    cssParts.push(`.st${idx}{animation:tileIn 0.55s cubic-bezier(.22,1,.36,1) ${delay}s 1 both;}`);
+
+    const iconSvg = renderIconSvg(tool.icon, x + Math.floor((tileW - 28) / 2), y + 18, 28, theme.text);
+    const label = String(tool.name);
+
+    tilesSvg +=
+      `<g class="st${idx}">` +
+      `<rect x="${x}" y="${y}" width="${tileW}" height="${tileH}" rx="10" fill="${theme.surface}" stroke="${theme.border}" stroke-width="1"/>` +
+      iconSvg +
+      `<text x="${x + tileW / 2}" y="${y + 72}" text-anchor="middle" font-size="12.5" font-weight="600" fill="${theme.muted}">${esc(label)}</text>` +
+      `</g>`;
+  });
+
+  const headerSvg =
+    `<rect x="36" y="29" width="8" height="8" rx="2" fill="${theme.accent}"/>` +
+    `<text x="54" y="38" font-size="15" font-weight="700" fill="${theme.text}">Tech Stack</text>` +
+    `<text class="mono" x="${W - 36}" y="37" text-anchor="end" font-size="12" font-weight="400" fill="${theme.muted}">Full-Stack · AI &amp; Data · Cloud</text>` +
+    `<line x1="36" y1="54" x2="${W - 36}" y2="54" stroke="${theme.border}" stroke-width="1"/>`;
+
+  const body = cardFrame(W, H, theme) + headerSvg + tilesSvg;
+
+  return wrapSvg({
+    width: W,
+    height: H,
+    title: 'Tech Stack',
+    desc: `Tecnologías principales: ${tools.map((t) => t.name).join(', ')}`,
+    css: cssParts.join(''),
+    body,
+  });
+}
+
+// ============================================================================
+// CARD 3: CORE LANGUAGES BAR (1280 x 134, Linear-style segmented bar)
+// ============================================================================
+async function renderLanguagesCard(config, data, mode) {
+  const W = 1280;
+  const H = 134;
+  const theme = config.theme[mode];
+  const palette = LANG_BAR_PALETTES[mode];
+  const alloc = allocatePercentages(data.languages);
+
+  const barX = 36;
+  const barY = 58;
+  const barW = W - 72;
+  const barH = 12;
+  const gap = 3;
+
+  const cssParts = [
+    `@keyframes barGrow{0%{transform:scaleX(0);opacity:.4}100%{transform:scaleX(1);opacity:1}}`,
+    `.lbar{transform-box:fill-box;transform-origin:left center;animation:barGrow 1.1s cubic-bezier(.22,1,.36,1) 1 forwards;}`,
+    `@keyframes legIn{0%{opacity:0;transform:translateY(4px)}100%{opacity:1;transform:translateY(0)}}`,
+    `.lleg{animation:legIn 0.7s ease-out 0.35s 1 both;}`,
+  ];
+
+  // Segmented horizontal bar
+  const usableW = barW - Math.max(0, alloc.length - 1) * gap;
+  let cx = barX;
+  let segsSvg = '';
+  alloc.forEach((lang, idx) => {
+    const sw = idx === alloc.length - 1 ? Math.max(6, barX + barW - cx) : Math.max(6, Math.round((lang.pct / 100) * usableW));
+    const color = palette[idx % palette.length];
+    segsSvg += `<rect x="${cx}" y="${barY}" width="${sw}" height="${barH}" rx="4" fill="${color}"/>`;
+    cx += sw + gap;
+  });
+
+  // Clean horizontal legend below bar
+  let lx = barX;
+  const ly = 102;
+  let legendSvg = '';
+  alloc.forEach((lang, idx) => {
+    const color = palette[idx % palette.length];
+    const nameText = lang.name;
+    const pctText = `${lang.pct}%`;
+    const nameW = Math.round(nameText.length * 6.9);
+    legendSvg +=
+      `<rect x="${lx}" y="${ly - 9}" width="9" height="9" rx="2.5" fill="${color}"/>` +
+      `<text x="${lx + 16}" y="${ly}" font-size="13" font-weight="600" fill="${theme.text}">${esc(nameText)}</text>` +
+      `<text class="mono" x="${lx + 16 + nameW + 10}" y="${ly}" font-size="12" font-weight="400" fill="${theme.muted}">${pctText}</text>`;
+    lx += nameW + Math.round(pctText.length * 7.5) + 58;
+  });
+
+  const rightLabel = data.isSample ? 'Datos de muestra' : 'Repositorios públicos';
+  const headerSvg =
+    `<rect x="36" y="25" width="8" height="8" rx="2" fill="${theme.accent}"/>` +
+    `<text x="54" y="34" font-size="15" font-weight="700" fill="${theme.text}">Lenguajes Principales</text>` +
+    `<text class="mono" x="${W - 36}" y="33" text-anchor="end" font-size="12" font-weight="400" fill="${theme.muted}">${esc(rightLabel)}</text>`;
+
+  const body =
+    cardFrame(W, H, theme) +
+    headerSvg +
+    `<rect x="${barX}" y="${barY}" width="${barW}" height="${barH}" rx="4" fill="${theme.surface}"/>` +
+    `<g class="lbar">${segsSvg}</g>` +
+    `<g class="lleg">${legendSvg}</g>`;
+
+  return wrapSvg({
+    width: W,
+    height: H,
+    title: 'Lenguajes principales',
     desc: alloc.map((l) => `${l.name} ${l.pct}%`).join(', '),
     css: cssParts.join(''),
     body,
@@ -1211,319 +645,92 @@ async function renderLanguagesCard(config, data, mode) {
 }
 
 // ============================================================================
-// CARD 6: STREAK & FULL-YEAR GRAPH (1280 x 372)
-// ============================================================================
-async function renderStreakCard(config, data, mode) {
-  const W = 1280;
-  const H = 372;
-  const theme = config.theme[mode];
-  const sq = theme.squares;
-
-  const weeks = data.calendar.weeks || [];
-  const allDays = weeks.flat();
-  const maxDayCount = Math.max(1, ...allDays.map((d) => d.contributionCount || 0));
-  const streaks = data.calendar.streaks;
-
-  function levelForCount(c) {
-    if (c <= 0) return 0;
-    const ratio = c / maxDayCount;
-    if (ratio <= 0.25) return 1;
-    if (ratio <= 0.5) return 2;
-    if (ratio <= 0.75) return 3;
-    return 4;
-  }
-
-  // Identify dates belonging to the longest streak in chronological order
-  const longestDates = new Map();
-  if (streaks.longest.start && streaks.longest.end) {
-    let idx = 0;
-    for (const d of allDays) {
-      if (d.date >= streaks.longest.start && d.date <= streaks.longest.end && d.contributionCount > 0) {
-        longestDates.set(d.date, idx++);
-      }
-    }
-  }
-  const longestLen = Math.max(1, longestDates.size);
-
-  const numWeeks = Math.max(1, weeks.length);
-  const sqSize = 17;
-  const gap = 4.5;
-  const step = sqSize + gap; // 21.5px -> 53*21.5 = 1139.5px
-  const gridW = numWeeks * step - gap;
-  const x0 = Math.round((W - gridW) / 2) + 12;
-  const y0 = 92;
-
-  const cssParts = [];
-  // Stage 1: Full-year graph builds week-by-week in 18 buckets (0% -> 42% of 3.4s)
-  const weekBuckets = 18;
-  for (let b = 0; b < weekBuckets; b++) {
-    const tS = (b * 2.0).toFixed(1);
-    const tE = (b * 2.0 + 10).toFixed(1);
-    cssParts.push(
-      `@keyframes wk${b}{0%,${tS}%{opacity:0;transform:scale(.4)}${tE}%,100%{opacity:1;transform:scale(1)}}` +
-        `.wk${b}{transform-box:fill-box;transform-origin:center;animation:wk${b} 3.4s cubic-bezier(.22,1,.36,1) 1 forwards;}`
-    );
-  }
-
-  // Stage 2: Longest streak squares light up day-by-day (46% -> 94%) and remain highlighted permanently
-  const streakFill = mode === 'dark' ? '#7EF0F5' : '#062B2E';
-  const streakStroke = mode === 'dark' ? '#FFFFFF' : '#249FA6';
-  const maxAnimDays = Math.min(longestLen, 36);
-  for (let i = 0; i < maxAnimDays; i++) {
-    const frac = i / Math.max(1, maxAnimDays - 1);
-    const litStart = (46 + frac * 42).toFixed(1);
-    const litPeak = Math.min(96, 51 + frac * 42).toFixed(1);
-    const litHold = Math.min(100, 56 + frac * 42).toFixed(1);
-    cssParts.push(
-      `@keyframes sr${i}{` +
-        `0%,24%{opacity:0;transform:scale(.4);fill:var(--base);stroke:none}` +
-        `34%,${litStart}%{opacity:1;transform:scale(1);fill:var(--base);stroke:none}` +
-        `${litPeak}%{opacity:1;transform:scale(1.18);fill:${streakFill};stroke:${streakStroke};stroke-width:1.6}` +
-        `${litHold}%,100%{opacity:1;transform:scale(1);fill:${streakFill};stroke:${streakStroke};stroke-width:1.4}` +
-        `}` +
-        `.sr${i}{fill:${streakFill};stroke:${streakStroke};stroke-width:1.4;transform-box:fill-box;transform-origin:center;animation:sr${i} 3.4s ease-in-out 1 forwards;}`
-    );
-  }
-
-  // Month labels along top of graph
-  let monthsSvg = '';
-  let lastMonth = -1;
-  weeks.forEach((week, wIdx) => {
-    const firstDay = week[0];
-    if (!firstDay) return;
-    const m = Number(firstDay.date.split('-')[1]) - 1;
-    if (m !== lastMonth && wIdx < numWeeks - 1) {
-      lastMonth = m;
-      const mx = (x0 + wIdx * step).toFixed(1);
-      monthsSvg += `<text x="${mx}" y="${y0 - 10}" font-size="11" font-weight="400" fill="${theme.muted}">${MONTHS_ES[m]}</text>`;
-    }
-  });
-
-  // Weekday hints on left
-  const weekdayHints = [
-    { row: 1, label: 'L' },
-    { row: 3, label: 'X' },
-    { row: 5, label: 'V' },
-  ];
-  let daysAxisSvg = '';
-  for (const h of weekdayHints) {
-    daysAxisSvg += `<text x="${x0 - 12}" y="${(y0 + h.row * step + 13).toFixed(1)}" text-anchor="end" font-size="10" fill="${theme.muted}">${h.label}</text>`;
-  }
-
-  // Contribution squares
-  let cellsSvg = '';
-  weeks.forEach((week, wIdx) => {
-    const wb = Math.min(weekBuckets - 1, Math.floor((wIdx / numWeeks) * weekBuckets));
-    week.forEach((day) => {
-      const r = day.weekday ?? 0;
-      const cx = (x0 + wIdx * step).toFixed(1);
-      const cy = (y0 + r * step).toFixed(1);
-      const baseFill = sq[levelForCount(day.contributionCount)];
-      if (longestDates.has(day.date)) {
-        const sIdx = longestDates.get(day.date);
-        const animBucket = Math.min(maxAnimDays - 1, Math.floor((sIdx / longestLen) * maxAnimDays));
-        cellsSvg += `<rect class="sr${animBucket}" style="--base:${baseFill}" x="${cx}" y="${cy}" width="${sqSize}" height="${sqSize}" rx="3.5"/>`;
-      } else {
-        cellsSvg += `<rect class="wk${wb}" x="${cx}" y="${cy}" width="${sqSize}" height="${sqSize}" rx="3.5" fill="${baseFill}"/>`;
-      }
-    });
-  });
-
-  // 3 Summary Stat Panels along bottom
-  const panelY = 264;
-  const panelH = 84;
-  const panelGap = 18;
-  const panelW = Math.floor((W - 80 - panelGap * 2) / 3); // 388px
-
-  const firstIso = allDays[0]?.date;
-  const lastIso = allDays[allDays.length - 1]?.date;
-
-  const summaryItems = [
-    {
-      title: 'CONTRIBUCIONES TOTALES',
-      value: formatNumber(data.calendar.totalContributions),
-      sub: formatDateRangeEs(firstIso, lastIso),
-      highlight: false,
-    },
-    {
-      title: 'RACHA ACTUAL',
-      value: `${streaks.current.count} días`,
-      sub: formatDateRangeEs(streaks.current.start, streaks.current.end),
-      highlight: false,
-    },
-    {
-      title: 'RACHA MÁS LARGA',
-      value: `${streaks.longest.count} días`,
-      sub: formatDateRangeEs(streaks.longest.start, streaks.longest.end),
-      highlight: true,
-    },
-  ];
-
-  let summarySvg = '';
-  summaryItems.forEach((item, idx) => {
-    const px = 40 + idx * (panelW + panelGap);
-    const stroke = item.highlight ? theme.accent : theme.border;
-    const valColor = item.highlight ? theme.accent : theme.text;
-    const tS = (38 + idx * 14).toFixed(1);
-    const tE = Math.min(100, 62 + idx * 14).toFixed(1);
-    cssParts.push(
-      `@keyframes sp${idx}{0%,${tS}%{opacity:0;transform:translateY(6px)}${tE}%,100%{opacity:1;transform:translateY(0)}}` +
-        `.sp${idx}{animation:sp${idx} 3.4s ease-out 1 forwards;}`
-    );
-
-    summarySvg +=
-      `<g class="sp${idx}">` +
-      `<rect x="${px}" y="${panelY}" width="${panelW}" height="${panelH}" rx="12" fill="${theme.surface}" stroke="${stroke}" stroke-width="${item.highlight ? '1.8' : '1.2'}"/>` +
-      `<rect x="${px + 18}" y="${panelY + 16}" width="8" height="8" rx="2" fill="${item.highlight ? streakFill : sq[3]}"/>` +
-      `<text x="${px + 34}" y="${panelY + 24}" font-size="11" font-weight="700" fill="${theme.muted}">${esc(item.title)}</text>` +
-      `<text x="${px + 18}" y="${panelY + 56}" font-size="24" font-weight="700" fill="${valColor}">${esc(item.value)}</text>` +
-      `<text x="${px + panelW - 18}" y="${panelY + 56}" text-anchor="end" font-size="12" font-weight="400" fill="${theme.muted}">${esc(item.sub)}</text>` +
-      `</g>`;
-  });
-
-  // Legend top right (Menos [][][][][] Más)
-  const legendX = data.isSample ? W - 340 : W - 196;
-  let legendSvg = `<text x="${legendX}" y="40" font-size="11" fill="${theme.muted}">Menos</text>`;
-  for (let i = 0; i < 5; i++) {
-    legendSvg += `<rect x="${legendX + 42 + i * 16}" y="30" width="12" height="12" rx="2.5" fill="${sq[i]}"/>`;
-  }
-  legendSvg += `<text x="${legendX + 128}" y="40" font-size="11" fill="${theme.muted}">Más</text>`;
-
-  const headerSvg =
-    `<rect x="40" y="30" width="12" height="12" rx="3" fill="${sq[4]}"/>` +
-    `<text x="62" y="41" font-size="14" font-weight="700" fill="${theme.text}">ACTIVIDAD Y RACHA ANUAL</text>` +
-    legendSvg +
-    (data.isSample ? sampleBadge(W - 40, 24, theme) : '') +
-    `<line x1="40" y1="58" x2="${W - 40}" y2="58" stroke="${theme.border}" stroke-width="1"/>`;
-
-  const body = cardFrame(W, H, theme) + headerSvg + monthsSvg + daysAxisSvg + cellsSvg + summarySvg;
-
-  return wrapSvg({
-    width: W,
-    height: H,
-    title: 'Gráfico anual de contribuciones y racha',
-    desc: `Total: ${data.calendar.totalContributions}, racha actual: ${streaks.current.count} días, racha más larga: ${streaks.longest.count} días`,
-    css: cssParts.join(''),
-    body,
-  });
-}
-
-// ============================================================================
-// CARD 7A: PROJECTS HEADER (1280 x 84)
+// CARD 4A: PROJECTS HEADER (1280 x 62)
 // ============================================================================
 async function renderProjectsHeaderCard(config, mode) {
   const W = 1280;
-  const H = 84;
+  const H = 62;
   const theme = config.theme[mode];
-  const sq = theme.squares;
+  const count = (config.projects || []).slice(0, 4).length;
 
-  const cssParts = [];
-  let squaresSvg = '';
-  const count = 16;
-  for (let i = 0; i < count; i++) {
-    const tS = (5 + i * 4.5).toFixed(1);
-    const tE = Math.min(100, 22 + i * 4.5).toFixed(1);
-    cssParts.push(
-      `@keyframes ph${i}{0%,${tS}%{opacity:.15;transform:scale(.5)}${tE}%,100%{opacity:1;transform:scale(1)}}` +
-        `.ph${i}{transform-box:fill-box;transform-origin:center;animation:ph${i} 2.0s ease-out 1 forwards;}`
-    );
-    const fill = sq[1 + (i % 4)];
-    squaresSvg += `<rect class="ph${i}" x="${W - 40 - (count - i) * 18}" y="35" width="13" height="13" rx="3" fill="${fill}"/>`;
-  }
+  const cssParts = [
+    `@keyframes secIn{0%{opacity:0}100%{opacity:1}}`,
+    `.sec{animation:secIn 0.6s ease-out 1 forwards;}`,
+  ];
 
   const body =
     cardFrame(W, H, theme) +
-    `<rect x="38" y="28" width="28" height="28" rx="7" fill="${theme.surface}" stroke="${theme.border}" stroke-width="1.2"/>` +
-    `<rect x="44" y="34" width="7" height="7" rx="1.5" fill="${sq[4]}"/>` +
-    `<rect x="53" y="34" width="7" height="7" rx="1.5" fill="${sq[2]}"/>` +
-    `<rect x="44" y="43" width="7" height="7" rx="1.5" fill="${sq[3]}"/>` +
-    `<rect x="53" y="43" width="7" height="7" rx="1.5" fill="${sq[1]}"/>` +
-    `<text x="80" y="47" font-size="16" font-weight="700" fill="${theme.text}">PROYECTOS DESTACADOS</text>` +
-    `<text x="310" y="47" font-size="13" font-weight="400" fill="${theme.muted}">// selección destacada · clic para abrir</text>` +
-    squaresSvg;
+    `<g class="sec">` +
+    `<rect x="36" y="27" width="8" height="8" rx="2" fill="${theme.accent}"/>` +
+    `<text x="54" y="36" font-size="15" font-weight="700" fill="${theme.text}">Proyectos Destacados</text>` +
+    `<text class="mono" x="${W - 36}" y="35" text-anchor="end" font-size="12" font-weight="400" fill="${theme.muted}">${count} repositorios seleccionados</text>` +
+    `</g>`;
 
   return wrapSvg({
     width: W,
     height: H,
-    title: 'Proyectos destacados',
-    desc: 'Encabezado de la sección de proyectos',
+    title: 'Proyectos Destacados',
+    desc: 'Sección de proyectos destacados',
     css: cssParts.join(''),
     body,
   });
 }
 
 // ============================================================================
-// CARD 7B: INDIVIDUAL PROJECT CARD (Half width 630 x 216)
+// CARD 4B: INDIVIDUAL PROJECT CARD (Half width 630 x 198, Linear/Vercel style)
 // ============================================================================
 async function renderProjectCard(config, project, index, mode) {
   const W = 630;
-  const H = 216;
+  const H = 198;
   const theme = config.theme[mode];
-  const sq = theme.squares;
-  const rand = seededRandom(`proj:${project.name}`);
 
-  const cssParts = [];
-  // Decorative 4x2 mini contribution matrix in top-right corner
-  let matrixSvg = '';
-  for (let r = 0; r < 2; r++) {
-    for (let c = 0; c < 4; c++) {
-      const idx = r * 4 + c;
-      const tS = (8 + idx * 9).toFixed(1);
-      const tE = Math.min(100, 28 + idx * 9).toFixed(1);
-      cssParts.push(
-        `@keyframes pm${idx}{0%,${tS}%{opacity:.12;transform:scale(.4)}${tE}%,100%{opacity:1;transform:scale(1)}}` +
-          `.pm${idx}{transform-box:fill-box;transform-origin:center;animation:pm${idx} 2.0s cubic-bezier(.22,1,.36,1) 1 forwards;}`
-      );
-      const lvl = 1 + Math.floor(rand() * 4);
-      matrixSvg += `<rect class="pm${idx}" x="${W - 102 + c * 17}" y="${28 + r * 17}" width="13" height="13" rx="3" fill="${sq[lvl]}"/>`;
-    }
-  }
+  const delay = (index * 0.08).toFixed(2);
+  const cssParts = [
+    `@keyframes pFade{0%{opacity:0;transform:translateY(6px)}100%{opacity:1;transform:translateY(0)}}`,
+    `.pcard{animation:pFade 0.65s cubic-bezier(.22,1,.36,1) ${delay}s 1 both;}`,
+  ];
 
-  cssParts.push(
-    `@keyframes pcIn{0%,10%{opacity:0;transform:translateY(6px)}55%,100%{opacity:1;transform:translateY(0)}}` +
-      `.pcin{animation:pcIn 2.0s ease-out 1 forwards;}`
-  );
+  // Top-right crisp vector arrow-up-right icon
+  const arrowIcon =
+    `<g transform="translate(${W - 46}, 26)" stroke="${theme.subtle}" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round">` +
+    `<path d="M4 12L12 4M6 4h6v6"/>` +
+    `</g>`;
 
-  // Repo icon (square-styled folder/book glyph)
-  const repoIcon =
-    `<rect x="30" y="28" width="34" height="34" rx="8" fill="${theme.surface}" stroke="${theme.border}" stroke-width="1.2"/>` +
-    `<path d="M40 39h14v12H40z" fill="none" stroke="${theme.accent}" stroke-width="1.8" stroke-linejoin="round"/>` +
-    `<line x1="44" y1="39" x2="44" y2="51" stroke="${theme.accent}" stroke-width="1.8"/>`;
-
-  const descLines = wrapText(project.description, 56, 2);
+  const descLines = wrapText(project.description, 62, 2);
   const descSvg = descLines
-    .map((line, i) => `<text x="32" y="${102 + i * 23}" font-size="14" font-weight="400" fill="${theme.muted}">${esc(line)}</text>`)
+    .map(
+      (line, i) =>
+        `<text x="28" y="${90 + i * 22}" font-size="14" font-weight="400" fill="${theme.muted}">${esc(line)}</text>`
+    )
     .join('');
 
-  // Language dot + label
   const langColorEntry = PROJECT_LANG_COLORS[project.language];
   const langColor = langColorEntry ? langColorEntry[mode] : theme.accent;
 
-  // Tags on bottom right
+  // Minimalist neutral pill tags bottom-right
   const tags = (project.tags || []).slice(0, 3);
-  let tagCursorX = W - 30;
+  let tagCursorX = W - 28;
   let tagsSvg = '';
   for (let i = tags.length - 1; i >= 0; i--) {
-    const label = `#${tags[i]}`;
-    const pillW = Math.max(60, label.length * 7.8 + 18);
+    const label = String(tags[i]);
+    const pillW = Math.max(54, Math.round(label.length * 7.2 + 20));
     tagCursorX -= pillW;
     tagsSvg +=
-      `<rect x="${tagCursorX}" y="162" width="${pillW}" height="24" rx="6" fill="${theme.surface}" stroke="${theme.border}" stroke-width="1"/>` +
-      `<text x="${tagCursorX + pillW / 2}" y="178" text-anchor="middle" font-size="11" font-weight="700" fill="${theme.muted}">${esc(label)}</text>`;
+      `<rect x="${tagCursorX}" y="150" width="${pillW}" height="24" rx="6" fill="${theme.surface}" stroke="${theme.border}" stroke-width="1"/>` +
+      `<text class="mono" x="${tagCursorX + pillW / 2}" y="166" text-anchor="middle" font-size="11" font-weight="400" fill="${theme.muted}">${esc(label)}</text>`;
     tagCursorX -= 8;
   }
 
   const body =
     cardFrame(W, H, theme) +
-    repoIcon +
-    matrixSvg +
-    `<g class="pcin">` +
-    `<text x="76" y="44" font-size="11" font-weight="700" fill="${theme.muted}">0${index + 1} / REPOSITORIO</text>` +
-    `<text x="76" y="64" font-size="18" font-weight="700" fill="${theme.text}">${esc(project.name)}</text>` +
+    `<g class="pcard">` +
+    `<rect x="28" y="24" width="24" height="3" rx="1.5" fill="${theme.accent}"/>` +
+    arrowIcon +
+    `<text x="28" y="56" font-size="18" font-weight="700" letter-spacing="-0.3" fill="${theme.text}">${esc(project.name)}</text>` +
     descSvg +
-    `<line x1="30" y1="146" x2="${W - 30}" y2="146" stroke="${theme.border}" stroke-width="1"/>` +
-    `<rect x="32" y="167" width="12" height="12" rx="3" fill="${langColor}"/>` +
-    `<text x="52" y="178" font-size="13" font-weight="700" fill="${theme.text}">${esc(project.language)}</text>` +
+    `<line x1="28" y1="136" x2="${W - 28}" y2="136" stroke="${theme.border}" stroke-width="1"/>` +
+    `<circle cx="34" cy="162" r="4.5" fill="${langColor}"/>` +
+    `<text x="46" y="166" font-size="13" font-weight="600" fill="${theme.text}">${esc(project.language)}</text>` +
     tagsSvg +
     `</g>`;
 
@@ -1538,198 +745,146 @@ async function renderProjectCard(config, project, index, mode) {
 }
 
 // ============================================================================
-// CARD 7C: PROJECTS "VER MÁS" CTA BUTTON (1280 x 72)
+// CARD 4C: PROJECTS "VER MÁS" CTA BAR (1280 x 62)
 // ============================================================================
 async function renderProjectsMoreCard(config, mode) {
   const W = 1280;
-  const H = 72;
+  const H = 62;
   const theme = config.theme[mode];
-  const sq = theme.squares;
   const more = config.projectsMore || {};
   const label = more.label || 'Todos los repositorios';
-  const sublabel = more.sublabel || `Explorar el portafolio completo en @${config.username}`;
+  const sublabel = more.sublabel || `github.com/${config.username}`;
   const buttonText = more.buttonText || 'Ver más';
 
-  const cssParts = [];
-  const dots = 8;
-  for (let i = 0; i < dots; i++) {
-    const tS = (8 + i * 7).toFixed(1);
-    const tE = Math.min(100, 26 + i * 7).toFixed(1);
-    cssParts.push(
-      `@keyframes pmr${i}{0%,${tS}%{opacity:.15;transform:scale(.5)}${tE}%,100%{opacity:1;transform:scale(1)}}` +
-        `.pmr${i}{transform-box:fill-box;transform-origin:center;animation:pmr${i} 2.0s ease-out 1 forwards;}`
-    );
-  }
-  cssParts.push(
-    `@keyframes pmrIn{0%,12%{opacity:0;transform:translateX(-6px)}60%,100%{opacity:1;transform:translateX(0)}}` +
-      `.pmrin{animation:pmrIn 2.0s ease-out 1 forwards;}`
-  );
+  const cssParts = [
+    `@keyframes mIn{0%{opacity:0;transform:translateY(4px)}100%{opacity:1;transform:translateY(0)}}`,
+    `.mbar{animation:mIn 0.65s ease-out 1 forwards;}`,
+  ];
 
-  let trailSvg = '';
-  for (let i = 0; i < dots; i++) {
-    trailSvg += `<rect class="pmr${i}" x="${W - 310 + i * 16}" y="30" width="11" height="11" rx="2.5" fill="${sq[1 + (i % 4)]}"/>`;
-  }
-
-  const ctaX = W - 166;
+  const btnW = 112;
+  const btnX = W - 28 - btnW;
   const body =
     cardFrame(W, H, theme) +
-    `<g class="pmrin">` +
-    `<rect x="38" y="22" width="28" height="28" rx="7" fill="${theme.surface}" stroke="${theme.accent}" stroke-width="1.4"/>` +
-    `<line x1="52" y1="29" x2="52" y2="43" stroke="${theme.accent}" stroke-width="2" stroke-linecap="round"/>` +
-    `<line x1="45" y1="36" x2="59" y2="36" stroke="${theme.accent}" stroke-width="2" stroke-linecap="round"/>` +
-    `<text x="80" y="41" font-size="15" font-weight="700" fill="${theme.text}">${esc(label)}</text>` +
-    `<text x="308" y="41" font-size="13" font-weight="400" fill="${theme.muted}">// ${esc(sublabel)}</text>` +
-    `</g>` +
-    trailSvg +
-    `<g class="pmrin">` +
-    `<rect x="${ctaX}" y="19" width="128" height="34" rx="8" fill="${theme.surface}" stroke="${theme.accent}" stroke-width="1.4"/>` +
-    `<text x="${ctaX + 18}" y="41" font-size="13" font-weight="700" fill="${theme.accent}">${esc(buttonText)}</text>` +
-    `<path d="M${ctaX + 94} 36h14m-5-5l5 5-5 5" fill="none" stroke="${theme.accent}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>` +
+    `<g class="mbar">` +
+    `<text x="36" y="36" font-size="14" font-weight="600" fill="${theme.text}">${esc(label)}</text>` +
+    `<text class="mono" x="218" y="36" font-size="12.5" font-weight="400" fill="${theme.muted}">${esc(sublabel)}</text>` +
+    `<rect x="${btnX}" y="15" width="${btnW}" height="32" rx="8" fill="${theme.accentSoft}" stroke="${theme.accentBorder}" stroke-width="1"/>` +
+    `<text x="${btnX + 18}" y="35" font-size="13" font-weight="600" fill="${theme.accent}">${esc(buttonText)}</text>` +
+    `<path d="M${btnX + 82} 31h12m-4.5-4.5L94 31l-4.5 4.5" transform="translate(${btnX + 82 - 82}, 0)" fill="none" stroke="${theme.accent}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>` +
+    `</g>`;
+
+  // Fix arrow path coordinates directly (no offset math ambiguity)
+  const cleanBody =
+    cardFrame(W, H, theme) +
+    `<g class="mbar">` +
+    `<text x="36" y="36" font-size="14" font-weight="600" fill="${theme.text}">${esc(label)}</text>` +
+    `<text class="mono" x="218" y="36" font-size="12.5" font-weight="400" fill="${theme.muted}">${esc(sublabel)}</text>` +
+    `<rect x="${btnX}" y="15" width="${btnW}" height="32" rx="8" fill="${theme.accentSoft}" stroke="${theme.accentBorder}" stroke-width="1"/>` +
+    `<text x="${btnX + 18}" y="35" font-size="13" font-weight="600" fill="${theme.accent}">${esc(buttonText)}</text>` +
+    `<path d="M${btnX + 82} 31h12m-4.5-4.5l4.5 4.5-4.5 4.5" fill="none" stroke="${theme.accent}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>` +
     `</g>`;
 
   return wrapSvg({
     width: W,
     height: H,
     title: `${label} - ${buttonText}`,
-    desc: `${label} - ${sublabel}`,
+    desc: `${label} (${sublabel})`,
     css: cssParts.join(''),
-    body,
+    body: cleanBody,
   });
 }
 
 // ============================================================================
-// CARD 8: LINK BUTTON CARD (248 x 86 for 5 links, 304 x 96 for <=4 links)
+// CARD 5: CONTACT & SOCIAL LINK BUTTONS (Row 1: 416x82 x3 | Row 2: 630x76 x2)
 // ============================================================================
-async function renderLinkCard(config, link, index, totalLinks, mode) {
-  const compact = totalLinks >= 5;
-  const W = compact ? 248 : 304;
-  const H = compact ? 86 : 96;
+async function renderLinkCard(config, link, { width, height, index, mode }) {
+  const W = width;
+  const H = height;
   const theme = config.theme[mode];
-  const sq = theme.squares;
+  const delay = (index * 0.06).toFixed(2);
 
-  const cssParts = [];
-  const tS = (10 + index * 12).toFixed(1);
-  const tE = Math.min(100, 38 + index * 12).toFixed(1);
-  cssParts.push(
-    `@keyframes lkDot{0%,${tS}%{opacity:.15;transform:scale(.45)}${tE}%,100%{opacity:1;transform:scale(1)}}` +
-      `.lkdot{transform-box:fill-box;transform-origin:center;animation:lkDot 1.8s ease-out 1 forwards;}` +
-      `@keyframes lBody{0%,10%{opacity:0;transform:translateX(-5px)}55%,100%{opacity:1;transform:translateX(0)}}` +
-      `.lbody{animation:lBody 1.8s ease-out 1 forwards;}`
-  );
+  const cssParts = [
+    `@keyframes lkIn{0%{opacity:0;transform:translateY(5px)}100%{opacity:1;transform:translateY(0)}}`,
+    `.lk{animation:lkIn 0.55s ease-out ${delay}s 1 both;}`,
+  ];
 
-  const badgeSize = compact ? 48 : 56;
-  const badgeX = compact ? 16 : 18;
+  const badgeSize = 44;
+  const badgeX = 18;
   const badgeY = Math.round((H - badgeSize) / 2);
-  const iconSize = compact ? 24 : 28;
+  const iconSize = 21;
   const iconX = badgeX + Math.round((badgeSize - iconSize) / 2);
   const iconY = badgeY + Math.round((badgeSize - iconSize) / 2);
-  const textX = badgeX + badgeSize + (compact ? 14 : 16);
+  const textX = badgeX + badgeSize + 16;
 
-  const iconBadge =
-    `<rect x="${badgeX}" y="${badgeY}" width="${badgeSize}" height="${badgeSize}" rx="10" fill="${theme.surface}" stroke="${theme.border}" stroke-width="1"/>` +
-    renderIconSvg(link.icon, iconX, iconY, iconSize, theme.accent);
-
-  const cornerDot =
-    `<rect class="lkdot" x="${W - 22}" y="14" width="7" height="7" rx="1.8" fill="${sq[3]}"/>`;
-
-  const maxHandle = compact ? 21 : 22;
   const rawHandle = String(link.handle || '');
+  const maxHandle = W >= 500 ? 38 : 32;
   const handle = rawHandle.length > maxHandle ? rawHandle.slice(0, maxHandle - 1) + '.' : rawHandle;
-  const handleFontSize = compact && handle.length > 16 ? 10.5 : compact ? 11.5 : 12;
+
+  const tagPill = link.tag
+    ? (() => {
+        const tw = Math.round(link.tag.length * 7 + 20);
+        const tx = W - 44 - tw;
+        return (
+          `<rect x="${tx}" y="${Math.round((H - 22) / 2)}" width="${tw}" height="22" rx="6" fill="${theme.surface}" stroke="${theme.border}" stroke-width="1"/>` +
+          `<text class="mono" x="${tx + tw / 2}" y="${Math.round(H / 2 + 4)}" text-anchor="middle" font-size="10.5" fill="${theme.muted}">${esc(link.tag)}</text>`
+        );
+      })()
+    : '';
+
+  const arrowIcon =
+    `<g transform="translate(${W - 32}, ${Math.round((H - 14) / 2)})" stroke="${theme.subtle}" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round">` +
+    `<path d="M3 11L11 3M5 3h6v6"/>` +
+    `</g>`;
 
   const body =
     cardFrame(W, H, theme) +
-    iconBadge +
-    cornerDot +
-    `<g class="lbody">` +
-    `<text x="${textX}" y="${compact ? 40 : 45}" font-size="${compact ? 14.5 : 16}" font-weight="700" fill="${theme.text}">${esc(link.label)}</text>` +
-    `<text x="${textX}" y="${compact ? 59 : 66}" font-size="${handleFontSize}" font-weight="400" fill="${theme.muted}">${esc(handle)}</text>` +
+    `<g class="lk">` +
+    `<rect x="${badgeX}" y="${badgeY}" width="${badgeSize}" height="${badgeSize}" rx="10" fill="${theme.surface}" stroke="${theme.border}" stroke-width="1"/>` +
+    renderIconSvg(link.icon, iconX, iconY, iconSize, theme.accent) +
+    `<text x="${textX}" y="${Math.round(H / 2 - 4)}" font-size="14.5" font-weight="700" fill="${theme.text}">${esc(link.label)}</text>` +
+    `<text class="mono" x="${textX}" y="${Math.round(H / 2 + 15)}" font-size="12" font-weight="400" fill="${theme.muted}">${esc(handle)}</text>` +
+    tagPill +
+    arrowIcon +
     `</g>`;
 
   return wrapSvg({
     width: W,
     height: H,
     title: `${link.label} - ${link.handle}`,
-    desc: `Botón de enlace a ${link.label} (${link.handle})`,
+    desc: `Enlace de contacto: ${link.label} (${link.handle})`,
     css: cssParts.join(''),
     body,
   });
 }
 
 // ============================================================================
-// CARD 9: FOOTER (1280 x 118, git push origin main -> square bar -> Todo actualizado)
+// CARD 6: MINIMALIST FOOTER (1280 x 56)
 // ============================================================================
 async function renderFooterCard(config, mode) {
   const W = 1280;
-  const H = 118;
+  const H = 56;
   const theme = config.theme[mode];
-  const sq = theme.squares;
-  const command = config.footer?.command || 'git push origin main';
-  const doneText = config.footer?.doneText || 'Todo actualizado';
-
-  const barCount = 30;
-  const sqSize = 18;
-  const gap = 5;
-  const step = sqSize + gap; // 23px -> 30*23 - 5 = 685px
-  const barX0 = 330;
-  const barY = 50;
-
-  const cssParts = [];
-  for (let i = 0; i < barCount; i++) {
-    const frac = i / (barCount - 1);
-    const tS = (6 + frac * 68).toFixed(1);
-    const tE = Math.min(82, 14 + frac * 68).toFixed(1);
-    const activeFill = sq[1 + Math.min(3, Math.floor(frac * 4))];
-    cssParts.push(
-      `@keyframes fb${i}{` +
-        `0%,${tS}%{fill:${sq[0]};transform:scale(.85)}` +
-        `${tE}%,100%{fill:${activeFill};transform:scale(1)}` +
-        `}` +
-        `.fb${i}{fill:${activeFill};transform-box:fill-box;transform-origin:center;animation:fb${i} 2.8s ease-out 1 forwards;}`
-    );
-  }
-
-  // "Todo actualizado" pops in right as the progress bar finishes and stays permanently
-  cssParts.push(
-    `@keyframes fDone{0%,78%{opacity:0;transform:translateX(-6px)}96%,100%{opacity:1;transform:translateX(0)}}` +
-      `.fdone{animation:fDone 2.8s ease-out 1 forwards;}`
-  );
-
-  let barSvg = '';
-  for (let i = 0; i < barCount; i++) {
-    barSvg += `<rect class="fb${i}" x="${barX0 + i * step}" y="${barY}" width="${sqSize}" height="${sqSize}" rx="4"/>`;
-  }
-
-  const doneX = barX0 + barCount * step + 22;
-  const doneBadge =
-    `<g class="fdone">` +
-    `<rect x="${doneX}" y="42" width="198" height="34" rx="8" fill="${theme.surface}" stroke="${theme.accent}" stroke-width="1.4"/>` +
-    `<rect x="${doneX + 12}" y="51" width="16" height="16" rx="4" fill="${theme.accent}"/>` +
-    `<path d="M${doneX + 16} 59l2.6 2.8 5.2-5.4" fill="none" stroke="${theme.card}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>` +
-    `<text x="${doneX + 38}" y="64" font-size="13" font-weight="700" fill="${theme.text}">${esc(doneText)}</text>` +
-    `</g>`;
+  const leftText = config.footer?.left || `${config.fullName || config.username} · Software Engineering`;
+  const rightText = config.footer?.right || config.location || '';
 
   const body =
     cardFrame(W, H, theme) +
-    `<rect x="38" y="42" width="270" height="34" rx="8" fill="${theme.surface}" stroke="${theme.border}" stroke-width="1.2"/>` +
-    `<text x="54" y="64" font-size="14" font-weight="700" fill="${theme.accent}">$</text>` +
-    `<text x="72" y="64" font-size="14" font-weight="700" fill="${theme.text}">${esc(command)}</text>` +
-    barSvg +
-    doneBadge;
+    `<rect x="36" y="24" width="8" height="8" rx="2" fill="${theme.accent}"/>` +
+    `<text x="54" y="32" font-size="13" font-weight="600" fill="${theme.muted}">${esc(leftText)}</text>` +
+    `<text class="mono" x="${W - 36}" y="32" text-anchor="end" font-size="12" font-weight="400" fill="${theme.subtle}">${esc(rightText)}</text>`;
 
   return wrapSvg({
     width: W,
     height: H,
-    title: `${command} - ${doneText}`,
-    desc: `Pie de página: ${command}, ${doneText}`,
-    css: cssParts.join(''),
+    title: leftText,
+    desc: `${leftText} - ${rightText}`,
+    css: '',
     body,
   });
 }
 
 // ============================================================================
-// README.md GENERATOR (<picture> with prefers-color-scheme, 100% / 49% / 23%)
-// Uses content-hashed filenames so GitHub CDN/Camo updates immediately on change
+// README.md GENERATOR (<picture> with prefers-color-scheme + hashed filenames)
 // ============================================================================
 function pictureTag(name, alt, width, filesMap) {
   const darkFile = filesMap.get(`${name}-dark`) || `${name}-dark.svg`;
@@ -1743,14 +898,16 @@ function pictureTag(name, alt, width, filesMap) {
   );
 }
 
-function linkedPictureTag(url, name, alt, width, versions) {
-  return `<a href="${url}">${pictureTag(name, alt, width, versions)}</a>`;
+function linkedPictureTag(url, name, alt, width, filesMap) {
+  return `<a href="${url}">${pictureTag(name, alt, width, filesMap)}</a>`;
 }
 
-function buildReadme(config, versions) {
+function buildReadme(config, filesMap) {
   const projects = (config.projects || []).slice(0, 4);
-  const links = (config.links || []).slice(0, 5);
-  const linkWidth = links.length >= 5 ? '19%' : '23%';
+  const primaryLinks = (config.primaryLinks || []).slice(0, 3);
+  const socialLinks = (config.socialLinks || []).slice(0, 2);
+  const showLanguages = config.sections?.languages !== false;
+  const hasProjectsMore = Boolean(config.projectsMore && config.projectsMore.url);
 
   const projectRows = [];
   for (let i = 0; i < projects.length; i += 2) {
@@ -1761,65 +918,63 @@ function buildReadme(config, versions) {
         `project-${idx}`,
         `Proyecto ${p.name} (${p.language}): ${p.description}`,
         '49%',
-        versions
+        filesMap
       );
     });
     projectRows.push(`<p align="center">\n  ${pair.join('&nbsp;\n  ')}\n</p>`);
   }
 
-  const linkRow = links
+  const primaryLinkRow = primaryLinks
     .map((l, idx) =>
-      linkedPictureTag(l.url, `link-${idx + 1}`, `${l.label} (${l.handle})`, linkWidth, versions)
+      linkedPictureTag(l.url, `contact-${idx + 1}`, `${l.label} (${l.handle})`, '32%', filesMap)
     )
     .join('&nbsp;\n  ');
 
-  const hasAbout = Array.isArray(config.about) && config.about.length > 0;
-  const hasProjectsMore = Boolean(config.projectsMore && config.projectsMore.url);
+  const socialLinkRow = socialLinks
+    .map((l, idx) =>
+      linkedPictureTag(l.url, `social-${idx + 1}`, `${l.label} (${l.handle})`, '49%', filesMap)
+    )
+    .join('&nbsp;\n  ');
+
   return [
     `<p align="center">`,
-    `  ${pictureTag('header', `${config.headerName} — ${config.role} (${config.location})`, '100%', versions)}`,
+    `  ${pictureTag('header', `${config.fullName || config.headerName} — ${config.role}`, '100%', filesMap)}`,
     `</p>`,
     ``,
-    ...(hasAbout
+    `<p align="center">`,
+    `  ${pictureTag('stack', `Tech Stack de ${config.fullName || config.headerName}`, '100%', filesMap)}`,
+    `</p>`,
+    ``,
+    ...(showLanguages
       ? [
           `<p align="center">`,
-          `  ${pictureTag('about', `Acerca de ${config.headerName} en formato git log`, '100%', versions)}`,
+          `  ${pictureTag('languages', `Lenguajes principales de ${config.username}`, '100%', filesMap)}`,
           `</p>`,
           ``,
         ]
       : []),
     `<p align="center">`,
-    `  ${pictureTag('stack', `Stack tecnológico de ${config.headerName}`, '100%', versions)}`,
-    `</p>`,
-    ``,
-    `<p align="center">`,
-    `  ${pictureTag('stats', `Estadísticas de GitHub de ${config.username}`, '49%', versions)}&nbsp;`,
-    `  ${pictureTag('languages', `Lenguajes más usados por ${config.username}`, '49%', versions)}`,
-    `</p>`,
-    ``,
-    `<p align="center">`,
-    `  ${pictureTag('streak', `Calendario anual de contribuciones y racha más larga de ${config.username}`, '100%', versions)}`,
-    `</p>`,
-    ``,
-    `<p align="center">`,
-    `  ${pictureTag('projects-header', `Proyectos destacados de ${config.headerName}`, '100%', versions)}`,
+    `  ${pictureTag('projects-header', `Proyectos destacados de ${config.fullName || config.headerName}`, '100%', filesMap)}`,
     `</p>`,
     ``,
     ...projectRows.flatMap((row) => [row, ``]),
     ...(hasProjectsMore
       ? [
           `<p align="center">`,
-          `  ${linkedPictureTag(config.projectsMore.url, 'projects-more', `${config.projectsMore.label || 'Ver más proyectos'} en GitHub`, '100%', versions)}`,
+          `  ${linkedPictureTag(config.projectsMore.url, 'projects-more', `${config.projectsMore.label || 'Ver más proyectos'} en GitHub`, '100%', filesMap)}`,
           `</p>`,
           ``,
         ]
       : []),
     `<p align="center">`,
-    `  ${linkRow}`,
+    `  ${primaryLinkRow}`,
     `</p>`,
     ``,
+    ...(socialLinks.length > 0
+      ? [`<p align="center">`, `  ${socialLinkRow}`, `</p>`, ``]
+      : []),
     `<p align="center">`,
-    `  ${pictureTag('footer', `${config.footer?.command || 'git push origin main'} — ${config.footer?.doneText || 'Todo actualizado'}`, '100%', versions)}`,
+    `  ${pictureTag('footer', config.footer?.left || config.fullName || config.username, '100%', filesMap)}`,
     `</p>`,
     ``,
   ].join('\n');
@@ -1829,13 +984,15 @@ function buildReadme(config, versions) {
 // MAIN
 // ============================================================================
 async function main() {
-  const [configRaw, regFont, boldFont] = await Promise.all([
+  const [configRaw, inter400, inter600, inter700, mono400, mono700] = await Promise.all([
     readFile(CONFIG_PATH, 'utf8'),
-    readFile(FONT_REGULAR_PATH),
-    readFile(FONT_BOLD_PATH),
+    readFile(INTER_400_PATH),
+    readFile(INTER_600_PATH),
+    readFile(INTER_700_PATH),
+    readFile(MONO_400_PATH),
+    readFile(MONO_700_PATH),
   ]);
-  fontRegularBuf = regFont;
-  fontBoldBuf = boldFont;
+  fonts = { inter400, inter600, inter700, mono400, mono700 };
 
   const config = JSON.parse(configRaw);
   const [portraitGrid, ghData] = await Promise.all([
@@ -1845,20 +1002,21 @@ async function main() {
 
   await mkdir(CARDS_DIR, { recursive: true });
 
-  const hasAbout = Array.isArray(config.about) && config.about.length > 0;
+  const showLanguages = config.sections?.languages !== false;
+  const projects = (config.projects || []).slice(0, 4);
+  const primaryLinks = (config.primaryLinks || []).slice(0, 3);
+  const socialLinks = (config.socialLinks || []).slice(0, 2);
+
   const jobs = [];
   for (const mode of ['light', 'dark']) {
     jobs.push(['header', mode, () => renderHeaderCard(config, portraitGrid, mode)]);
-    if (hasAbout) {
-      jobs.push(['about', mode, () => renderAboutCard(config, mode)]);
-    }
     jobs.push(['stack', mode, () => renderStackCard(config, mode)]);
-    jobs.push(['stats', mode, () => renderStatsCard(config, ghData, mode)]);
-    jobs.push(['languages', mode, () => renderLanguagesCard(config, ghData, mode)]);
-    jobs.push(['streak', mode, () => renderStreakCard(config, ghData, mode)]);
+    if (showLanguages) {
+      jobs.push(['languages', mode, () => renderLanguagesCard(config, ghData, mode)]);
+    }
     jobs.push(['projects-header', mode, () => renderProjectsHeaderCard(config, mode)]);
 
-    (config.projects || []).slice(0, 4).forEach((proj, idx) => {
+    projects.forEach((proj, idx) => {
       jobs.push([`project-${idx + 1}`, mode, () => renderProjectCard(config, proj, idx, mode)]);
     });
 
@@ -1866,9 +1024,20 @@ async function main() {
       jobs.push(['projects-more', mode, () => renderProjectsMoreCard(config, mode)]);
     }
 
-    const linkList = (config.links || []).slice(0, 5);
-    linkList.forEach((link, idx) => {
-      jobs.push([`link-${idx + 1}`, mode, () => renderLinkCard(config, link, idx, linkList.length, mode)]);
+    primaryLinks.forEach((link, idx) => {
+      jobs.push([
+        `contact-${idx + 1}`,
+        mode,
+        () => renderLinkCard(config, link, { width: 416, height: 82, index: idx, mode }),
+      ]);
+    });
+
+    socialLinks.forEach((link, idx) => {
+      jobs.push([
+        `social-${idx + 1}`,
+        mode,
+        () => renderLinkCard(config, link, { width: 630, height: 74, index: idx + primaryLinks.length, mode }),
+      ]);
     });
 
     jobs.push(['footer', mode, () => renderFooterCard(config, mode)]);
@@ -1888,7 +1057,7 @@ async function main() {
     writtenFiles.add(filename);
   }
 
-  // Remove stale SVG files from previous builds so profile/cards/ stays clean
+  // Clean up old hashed SVG files
   for (const existing of await readdir(CARDS_DIR)) {
     if (existing.endsWith('.svg') && !writtenFiles.has(existing)) {
       await unlink(resolve(CARDS_DIR, existing));

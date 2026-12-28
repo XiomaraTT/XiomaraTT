@@ -1,9 +1,20 @@
 {
   "username": "XiomaraTT",
+  "fullName": "Xiomara Victoria Torres Tupia",
   "headerName": "XIOMARA",
-  "statusBadge": "OPEN TO WORK",
-  "role": "Software Engineering Student | Full-Stack Developer | Machine Learning & Data Analytics",
+  "statusBadge": "Open to Work",
+  "role": "Software Engineering Student · Full-Stack Developer · ML & Data Analytics",
   "location": "Lima, Perú",
+  "focusAreas": [
+    "Full-Stack Engineering",
+    "Machine Learning & Data Analytics",
+    "AI Prototyping & Hackathons"
+  ],
+  "sections": {
+    "stats": false,
+    "streak": false,
+    "languages": true
+  },
   "avatar": {
     "path": "profile/avatar.png",
     "fit": "contain",
@@ -33,30 +44,30 @@
     {
       "name": "SUNASS_EPS-SRT",
       "url": "https://github.com/XiomaraTT/SUNASS_EPS-SRT",
-      "description": "AquaTraza 360: trazabilidad regulatoria y analítica hídrica para EPS (Hackathon Sunass).",
+      "description": "AquaTraza 360: plataforma de trazabilidad regulatoria y analítica hídrica para EPS (Hackathon Sunass).",
       "language": "TypeScript",
-      "tags": ["sunass", "typescript", "python"]
+      "tags": ["Sunass", "TypeScript", "Python"]
     },
     {
       "name": "OradorIA",
       "url": "https://github.com/XiomaraTT/OradorIA",
-      "description": "Entrenador de oratoria con IA que evalúa lenguaje verbal y no verbal en tiempo real.",
+      "description": "Entrenador de oratoria con IA que evalúa comunicación verbal y no verbal en tiempo real.",
       "language": "TypeScript",
-      "tags": ["ia", "typescript", "python"]
+      "tags": ["AI", "TypeScript", "Python"]
     },
     {
       "name": "Consultoria-ClinIA",
       "url": "https://github.com/XiomaraTT/Consultoria-ClinIA",
-      "description": "HealthSignal LATAM: vigilancia clínica temprana con IA (Hackathon UPADI 2026).",
+      "description": "HealthSignal LATAM: solución de vigilancia clínica temprana con IA (Hackathon UPADI 2026).",
       "language": "Jupyter Notebook",
-      "tags": ["ia", "salud", "data"]
+      "tags": ["AI", "HealthTech", "Data"]
     },
     {
       "name": "Cangreburger_CrustaceoCascarudo",
       "url": "https://github.com/XiomaraTT/Cangreburger_CrustaceoCascarudo",
-      "description": "Sistema de gestión en Java y Spring Boot con árboles, colas, listas, pilas y MVC.",
+      "description": "Sistema de gestión en Java y Spring Boot aplicando árboles, colas, listas, pilas y arquitectura MVC.",
       "language": "Java",
-      "tags": ["java", "spring-boot", "mvc"]
+      "tags": ["Java", "Spring Boot", "MVC"]
     }
   ],
   "projectsMore": {
@@ -65,10 +76,10 @@
     "buttonText": "Ver más",
     "url": "https://github.com/XiomaraTT?tab=repositories"
   },
-  "links": [
+  "primaryLinks": [
     {
       "label": "LinkedIn",
-      "handle": "xiomara-torres",
+      "handle": "xiomara-victoria-torres-tupia",
       "url": "https://www.linkedin.com/in/xiomara-victoria-torres-tupia",
       "icon": "linkedin"
     },
@@ -83,46 +94,57 @@
       "handle": "xiomara.vtt@gmail.com",
       "url": "mailto:xiomara.vtt@gmail.com",
       "icon": "mail"
-    },
+    }
+  ],
+  "socialLinks": [
     {
       "label": "Instagram",
       "handle": "@kio_saurus",
+      "tag": "Personal",
       "url": "https://www.instagram.com/kio_saurus/",
       "icon": "instagram"
     },
     {
       "label": "Comunidad",
       "handle": "@kokono.world",
+      "tag": "Community",
       "url": "https://www.instagram.com/kokono.world/",
       "icon": "instagram"
     }
   ],
   "footer": {
-    "command": "git push origin main",
-    "doneText": "Todo actualizado"
+    "left": "Xiomara Victoria Torres Tupia · Software Engineering",
+    "right": "Lima, Perú"
   },
   "theme": {
     "light": {
-      "card": "#F0F8F8",
-      "border": "#C7E1E3",
-      "text": "#092224",
-      "muted": "#446A6D",
-      "surface": "#E4F2F3",
-      "squares": ["#DFEFF0", "#9AD8DC", "#45B2B8", "#10676C", "#084145"],
-      "portraitShades": ["#DFEFF0", "#BFE8EA", "#82CFD4", "#3BA6AC", "#10676C", "#0B4A4E", "#062B2E"],
+      "card": "#FFFFFF",
+      "surface": "#F6F8FA",
+      "surfaceAlt": "#F1F5F9",
+      "border": "#E2E8F0",
+      "borderStrong": "#CBD5E1",
+      "text": "#0F172A",
+      "muted": "#57606A",
+      "subtle": "#8C959F",
       "accent": "#10676C",
-      "accentGlow": "#25A3AA"
+      "accentSoft": "#EAF4F4",
+      "accentBorder": "#B7D9DB",
+      "portraitShades": ["#F1F5F9", "#D2E6E7", "#9CC8CB", "#549DA2", "#10676C", "#0B4B4F", "#073235"]
     },
     "dark": {
-      "card": "#071314",
-      "border": "#163235",
-      "text": "#EAF7F7",
-      "muted": "#7DA8AC",
-      "surface": "#0D2022",
-      "squares": ["#11272A", "#0C4549", "#10676C", "#1CA1A8", "#34D1D9"],
-      "portraitShades": ["#11272A", "#0A2E31", "#0D4E53", "#10676C", "#1BA1A8", "#34D1D9", "#8CF0F5"],
-      "accent": "#2BC4CC",
-      "accentGlow": "#6CE8EE"
+      "card": "#0D1117",
+      "surface": "#161B22",
+      "surfaceAlt": "#1C2128",
+      "border": "#262C36",
+      "borderStrong": "#343B46",
+      "text": "#F0F6FC",
+      "muted": "#8B949E",
+      "subtle": "#6E7681",
+      "accent": "#1B8A90",
+      "accentDeep": "#10676C",
+      "accentSoft": "#102427",
+      "accentBorder": "#1C4B4F",
+      "portraitShades": ["#161B22", "#13292C", "#134347", "#10676C", "#1B8A90", "#2FA5AC", "#73CED4"]
     }
   }
 }
